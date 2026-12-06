@@ -1,10 +1,46 @@
 {
-  "generated_at": "2026-11-22T00:00:00Z",
-  "results": [
-    {"athlete":"Alex Runner","athlete_id":"1234567","event":"Torrens parkrun","date":"2026-11-01","run_number":50,"position":12,"time":"22:31","age_grade":"64.20%","pb":true,"milestone":"50 parkruns"},
-    {"athlete":"Sam Strider","athlete_id":"2345678","event":"Torrens parkrun","date":"2026-11-08","run_number":101,"position":8,"time":"20:45","age_grade":"71.10%","pb":false},
-    {"athlete":"Alex Runner","athlete_id":"1234567","event":"Pakapakanthi parkrun","date":"2026-11-15","run_number":51,"position":19,"time":"23:02","age_grade":"62.80%","pb":false},
-    {"athlete":"Jamie Pace","athlete_id":"3456789","event":"Torrens parkrun","date":"2026-10-25","run_number":25,"position":31,"time":"25:18","age_grade":"58.40%","pb":true,"milestone":"25 volunteer occasions","milestone_type":"volunteer"},
-    {"athlete":"Sam Strider","athlete_id":"2345678","event":"Torrens parkrun","date":"2026-10-18","run_number":100,"position":9,"time":"20:59","age_grade":"70.20%","pb":false,"milestone":"100 parkruns","milestone_type":"run"}
-  ]
+    "6683490": [
+        {
+            "parkrun_id": "6683490",
+            "event": "University of Western Australia",
+            "run_date": "2026-12-05",
+            "run_number": 223,
+            "position": 5,
+            "time_seconds": 1251,
+            "age_grade": 0.6259,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6683490",
+            "event": "Carisbrooke",
+            "run_date": "2026-11-28",
+            "run_number": 444,
+            "position": 10,
+            "time": 1111,
+            "age_grade": 0.6574,
+            "pb": false
+        }
+    ],
+    "1234": [
+        {
+            "athlete_id": "1234",
+            "event": "Torrens",
+            "run_date": "2026-11-21",
+            "run_number": 705,
+            "position": 15,
+            "time": 1137,
+            "age_grade": 0.6541,
+            "pb": false
+        },
+        {
+            "athlete_id": "1234",
+            "event": "Drage Reserve",
+            "run_date": "2026-11-14",
+            "run_number": 91,
+            "position": 9,
+            "time_seconds": 1176,
+            "age_grade": 0.6658,
+            "pb": true
+        }
+    ]
 }

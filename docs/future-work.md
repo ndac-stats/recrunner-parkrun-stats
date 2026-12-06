@@ -1,6 +1,9 @@
 # Future Work
 
 ## To do
+* Include display name in results output
+* Move configs and outputs to `src/` directory e.g. `athletes.json`, `results.json`
+* remove over-engineered import since it is all local
 * improve HTTP error handling
 * GitHub Actions for site deployment
 * website interface
@@ -11,7 +14,7 @@
 * yellow top tracking
 * transfer of existing stats
 
-## Boudnaries
+## Boundaries
 ```python
 import geopandas as gpd
 

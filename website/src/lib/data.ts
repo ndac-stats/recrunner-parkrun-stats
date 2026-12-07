@@ -65,7 +65,7 @@ function unwrap(payload: unknown): Record<string, unknown>[] {
 
 export function normaliseResults(payload: unknown): ParkrunResult[] {
   return unwrap(payload).map((row, index) => {
-    const time = asString(first(row, ['time', 'result', 'finish_time', 'elapsed_time']));
+    const time = asString(first(row, ['time', 'result', 'finish_time', 'elapsed_time', 'time_seconds']));
     const athleteId = asString(
       first(row, ['parkrun_id', 'athlete_id', 'athleteId', 'id_parkrunner'])
     );

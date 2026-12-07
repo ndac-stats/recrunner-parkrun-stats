@@ -5,7 +5,7 @@ from pathlib import Path
 
 # Project paths
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / "data"
+DATA_DIR = ROOT / "website" / "src" / "data"
 
 
 @dataclass(frozen=True)

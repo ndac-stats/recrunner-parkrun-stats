@@ -1,7 +1,7 @@
 import type { Milestone, ParkrunResult } from '../types';
-import athletesData from '../../public/data/athletes.json';
+import athletesData from '../../src/data/athletes.json';
 
-const DATA_URL = `${import.meta.env.BASE_URL}../data/results.json`;
+const DATA_URL = `../../src/data/results.json`;
 
 console.log(`Using data from ${DATA_URL}`)
 

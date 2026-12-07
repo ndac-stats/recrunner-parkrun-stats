@@ -2,7 +2,7 @@
 
 ## To do
 * Include display name in results output
-* Move configs and outputs to `src/` directory e.g. `athletes.json`, `results.json`
+* Correctly format time in results search
 * remove over-engineered import since it is all local
 * improve HTTP error handling
 * GitHub Actions for site deployment

@@ -1,3 +1,12 @@
+export interface Athlete {
+  parkrun_id: string;
+  first_name: string;
+  last_name: string;
+  display_name: string;
+  parkrun_join_date: string;
+  active: boolean;
+}
+
 export interface ParkrunResult {
   id: string;
   athlete: string;
@@ -8,7 +17,7 @@ export interface ParkrunResult {
   position?: number;
   time?: string;
   timeSeconds?: number;
-  ageGrade?: string | number;
+  ageGrade?: number;
   pb?: boolean;
   milestone?: string;
   milestoneType?: string;

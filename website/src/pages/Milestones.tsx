@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Award, CalendarDays } from 'lucide-react';
 
-import type { Milestone, ParkrunResult } from '../types';
+import type { Milestone } from '../types';
 import { formatDate } from '../lib/utils';
 import { Empty } from '../components/Status';
 
 import milestoneData from '../data/statistics/milestones.json';
 
 
-export default function Milestones({}: { results: ParkrunResult[] }) {
+export default function Milestones() {
   const getMonthKey = (date: string) => {
     const [day, month, year] = date.split('/');
     return `${year}-${month}`;
@@ -34,7 +34,6 @@ export default function Milestones({}: { results: ParkrunResult[] }) {
       );
   }, [milestoneData, month]);
   
-  console.log(shown)
 
   const grouped = shown.reduce<Record<string, Milestone[]>>(
     (acc, m) => {

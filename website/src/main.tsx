@@ -10,7 +10,7 @@ import Overview from './pages/Overview';
 import Milestones from './pages/Milestones';
 import Results from './pages/Results';
 
-import { loadResults } from './lib/data';
+import { loadResults } from './lib/results';
 
 import type { ParkrunResult } from './types';
 
@@ -21,8 +21,12 @@ function App() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    loadResults().then(setResults).catch(e => setError(e instanceof Error ? e.message : String(e)));
-  }, []);
+  try {
+    setResults(loadResults());
+  } catch (e) {
+    setError(e instanceof Error ? e.message : String(e));
+  }
+}, []);
 
   return <HashRouter>
     <Routes>

@@ -144,10 +144,12 @@ if __name__ == "__main__":
         output_df = milestones.copy()
         output_df["run_date"] = output_df["run_date"].dt.strftime(CONFIG.parsing.date_format)
 
-        output_df.to_json(
-            CONFIG.storage.milestones_file,
+        json_str = output_df.to_json(
             orient="records",
             indent=CONFIG.storage.json_indent,
-        )
+        ).replace(r"\/", "/")
+
+        with open(CONFIG.storage.milestones_file, mode="w") as milestone_fp:
+            milestone_fp.write(json_str)
 
         logger.info(f"JSON report saved to: {CONFIG.storage.milestones_file}")

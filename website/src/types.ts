@@ -26,6 +26,5 @@ export interface Milestone {
   id: string;
   athlete: string;
   athleteId?: string;
-  date: string;
   value: number;
 }

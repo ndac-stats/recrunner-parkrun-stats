@@ -17,7 +17,7 @@ export interface ParkrunResult {
   position?: number;
   time?: string;
   timeSeconds?: number;
-  ageGrade?: string | number;
+  ageGrade?: number;
   pb?: boolean;
   milestone?: string;
   milestoneType?: string;

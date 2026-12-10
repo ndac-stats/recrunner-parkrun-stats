@@ -4,7 +4,7 @@ from typing import Optional
 
 import pandas as pd
 
-from config import StorageConfig
+from .config import StorageConfig
 
 
 class ParkrunAnalysis:

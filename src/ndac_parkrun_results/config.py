@@ -39,11 +39,17 @@ class ParsingConfig:
 
 
 @dataclass(frozen=True)
+class AnalysisConfig:
+    milestones: list[int] = field(default_factory=lambda: [25] + [milestone for milestone in range(50, 1000, 50)])
+
+
+@dataclass(frozen=True)
 class AppConfig:
     website: WebsiteConfig = field(default_factory=WebsiteConfig)
     requests: RequestConfig = field(default_factory=RequestConfig)
     storage: StorageConfig = field(default_factory=StorageConfig)
     parsing: ParsingConfig = field(default_factory=ParsingConfig)
+    analysis: AnalysisConfig = field(default_factory=AnalysisConfig)
 
 
 # Default application configuration

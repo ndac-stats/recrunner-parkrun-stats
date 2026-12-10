@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 
 import type { ParkrunResult } from '../types';
@@ -15,6 +15,8 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
   const [eventSearch, setEventSearch] = useState('');
   const [eventDropdownOpen, setEventDropdownOpen] = useState(false);
 
+  const eventFilterRef = useRef<HTMLDivElement>(null);
+
   const pageSize = 30;
 
   const events = useMemo(() => [...new Set(results.map(r => r.event).filter(Boolean))].sort(), [results]);
@@ -25,6 +27,23 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
       event.toLowerCase().includes(search)
     );
   }, [events, eventSearch]);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        eventFilterRef.current &&
+        !eventFilterRef.current.contains(event.target as Node)
+      ) {
+        setEventDropdownOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   function toggleEvent(event: string) {
     setSelectedEvents(current =>
@@ -145,7 +164,7 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
         </div>
       </label>
 
-      <div className="field event-filter">
+      <div className="field event-filter" ref={eventFilterRef}>
         <span>Event locations</span>
 
         <button

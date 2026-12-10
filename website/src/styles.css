@@ -971,6 +971,8 @@ tbody tr:hover {
 
 .event-option input {
     cursor: pointer;
+    width: 14px;
+    height: 14px;
 }
 
 .event-no-results {

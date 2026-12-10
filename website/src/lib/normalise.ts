@@ -6,8 +6,6 @@ import {
   asString,
   asBoolean,
   asNumber,
-  parseDate,
-  secondsFromTime,
   timeFromSeconds,
 } from './utils';
 
@@ -46,7 +44,7 @@ export function normaliseResults(payload: unknown): ParkrunResult[] {
     .map((row, index) => {
       const athleteId = asString(row["parkrun_id"]);
       const athlete = getAthleteName(athleteId);
-      const date = parseDate(row["run_date"]);
+      const date = asString(row["run_date"]);
       const resultId = `${athlete}-${date}-${index}`
       const event = asString(row["event"]);
       const runNumber = asNumber(row["run_number"]);

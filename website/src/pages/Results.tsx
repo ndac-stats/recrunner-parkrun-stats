@@ -7,15 +7,44 @@ import { Empty } from '../components/Status';
 
 export default function Results({ results }: { results: ParkrunResult[] }) {
   const [query, setQuery] = useState('');
-  const [event, setEvent] = useState('all');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [pbOnly, setPbOnly] = useState(false);
   const [page, setPage] = useState(1);
+  const [selectedEvents, setSelectedEvents] = useState<string[]>([]);
+  const [eventSearch, setEventSearch] = useState('');
+  const [eventDropdownOpen, setEventDropdownOpen] = useState(false);
 
   const pageSize = 30;
 
   const events = useMemo(() => [...new Set(results.map(r => r.event).filter(Boolean))].sort(), [results]);
+  const filteredEvents = useMemo(() => {
+    const search = eventSearch.trim().toLowerCase();
+
+    return events.filter(event =>
+      event.toLowerCase().includes(search)
+    );
+  }, [events, eventSearch]);
+
+  function toggleEvent(event: string) {
+    setSelectedEvents(current =>
+      current.includes(event)
+        ? current.filter(e => e !== event)
+        : [...current, event]
+    );
+
+    setPage(1);
+  }
+
+  function selectAllEvents() {
+    setSelectedEvents(events);
+    setPage(1);
+  }
+
+  function clearEvents() {
+    setSelectedEvents([]);
+    setPage(1);
+  }
 
   const filtered = useMemo(() => {
     const searchTerm = query.trim().toLowerCase();
@@ -38,8 +67,8 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
           );
       
         // Apply filters
-        const matchesEvent =
-          event === 'all' || result.event === event;
+        const matchesEvent = selectedEvents.length === 0 ||
+          selectedEvents.includes(result.event);
 
         const matchesDateRange =
           (!from || result.date >= from) &&
@@ -60,7 +89,7 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
         b.date.localeCompare(a.date) ||
         a.athlete.localeCompare(b.athlete)
       );
-  }, [results, query, event, from, to, pbOnly]);
+  }, [results, query, selectedEvents, from, to, pbOnly]);
 
   // Pagination
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -73,7 +102,9 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
   // Reset all filters
   function reset() {
     setQuery('');
-    setEvent('all');
+    setSelectedEvents([]);
+    setEventSearch('');
+    setEventDropdownOpen(false);
     setFrom('');
     setTo('');
     setPbOnly(false);
@@ -114,22 +145,87 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
         </div>
       </label>
 
-      <label className="field">
-        <span>Event</span>
-        <select
-          id="eventParam"
-          value={event}
-          onChange={e => {
-            setEvent(e.target.value);
-            setPage(1);
-          }}
+      <div className="field event-filter">
+        <span>Event locations</span>
+
+        <button
+          type="button"
+          className="event-select-trigger"
+          onClick={() => setEventDropdownOpen(open => !open)}
         >
-          <option value="all">All events</option>
-          {events.map(e => (
-            <option key={e}>{e}</option>
-          ))}
-        </select>
-      </label>
+          <span>
+            {selectedEvents.length === 0
+              ? 'All events'
+              : `${selectedEvents.length} event${selectedEvents.length === 1 ? '' : 's'} selected`}
+          </span>
+
+          <span className="dropdown-arrow">
+            {eventDropdownOpen ? '▲' : '▼'}
+          </span>
+        </button>
+
+        {eventDropdownOpen && (
+          <div className="event-dropdown">
+            <div className="event-search">
+              <Search size={16} />
+
+              <input
+                type="text"
+                placeholder="Search locations..."
+                value={eventSearch}
+                onChange={e => setEventSearch(e.target.value)}
+                autoFocus
+              />
+            </div>
+
+            <div className="event-dropdown-actions">
+              <button type="button" onClick={selectAllEvents}>
+                Select all
+              </button>
+
+              <button type="button" onClick={clearEvents}>
+                Clear
+              </button>
+            </div>
+
+            <div className="event-options">
+              {filteredEvents.map(eventName => (
+                <label key={eventName} className="event-option">
+                  <input
+                    type="checkbox"
+                    checked={selectedEvents.includes(eventName)}
+                    onChange={() => toggleEvent(eventName)}
+                  />
+
+                  <span>{eventName}</span>
+                </label>
+              ))}
+
+              {filteredEvents.length === 0 && (
+                <p className="event-no-results">
+                  No matching locations found.
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {selectedEvents.length > 0 && (
+          <div className="selected-event-chips">
+            {selectedEvents.map(eventName => (
+              <button
+                key={eventName}
+                type="button"
+                className="event-chip"
+                onClick={() => toggleEvent(eventName)}
+              >
+                {eventName}
+                <X size={13} />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
       <label className="field">
         <span>From</span>

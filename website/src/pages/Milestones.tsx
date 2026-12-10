@@ -28,10 +28,16 @@ export default function Milestones() {
   const shown = useMemo(() => {
     return milestoneData
       .filter(m => getMonthKey(m.run_date) === month)
-      .sort((a, b) =>
-        a.run_date.localeCompare(b.run_date) ||
-        a.display_name.localeCompare(b.display_name)
-      );
+      .sort((a, b) => {
+        const [dayA, monthA, yearA] = a.run_date.split('/').map(Number);
+        const [dayB, monthB, yearB] = b.run_date.split('/').map(Number);
+
+        const dateA = new Date(yearA, monthA - 1, dayA);
+        const dateB = new Date(yearB, monthB - 1, dayB);
+
+        return (dateB.getTime() - dateA.getTime()) ||
+          a.display_name.localeCompare(b.display_name);
+      });
   }, [milestoneData, month]);
   
 

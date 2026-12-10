@@ -1,3 +1,12 @@
+export interface Athlete {
+  parkrun_id: string;
+  first_name: string;
+  last_name: string;
+  display_name: string;
+  parkrun_join_date: string;
+  active: boolean;
+}
+
 export interface ParkrunResult {
   id: string;
   athlete: string;

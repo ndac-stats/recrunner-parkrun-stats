@@ -1,4 +1,3 @@
-
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -29,6 +28,7 @@ class RequestConfig:
 class StorageConfig:
     athletes_file: Path = DATA_DIR / "athletes.json"
     results_file: Path = DATA_DIR / "results.json"
+    events_file: Path = DATA_DIR / "events.json"
     json_indent: int = 4
     ensure_ascii: bool = False
 

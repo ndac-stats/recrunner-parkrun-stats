@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Award, CalendarDays, Footprints, Search, TrendingUp } from 'lucide-react';
 import type { ParkrunResult } from '../types';
-import { formatDate } from '../lib/data';
+import { formatDate } from '../lib/utils';
 
 export default function Overview({ results }: { results: ParkrunResult[] }) {
   const athletes = new Set(results.map(r => r.athlete)).size;

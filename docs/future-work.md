@@ -1,6 +1,12 @@
 # Future Work
 
 ## To do
+* clean up milestones
+    * correct location of import of files, functions, etc
+    * better interfaces e.g. date format
+    * fix export of milestone date from python and escaped backslashes
+    * remove dropdown for type of milestone (only support runs)
+    * decide whether date should be in milestone interface
 * improve HTTP error handling
 * GitHub Actions for site deployment
 * website interface

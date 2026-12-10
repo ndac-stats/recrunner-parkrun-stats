@@ -5,8 +5,8 @@ from typing import Any
 
 from loguru import logger
 
-from config import StorageConfig
-from parkrun_types import ParkrunID, Parkrunner, ParkrunnerResultHistory
+from .config import ParsingConfig, StorageConfig
+from .parkrun_types import ParkrunID, Parkrunner, ParkrunnerResultHistory
 
 
 def read_athletes(config: StorageConfig) -> list[Parkrunner]:
@@ -35,7 +35,9 @@ def read_athletes(config: StorageConfig) -> list[Parkrunner]:
 
     return athletes
 
-def update_athlete_results(new_results: dict[ParkrunID, ParkrunnerResultHistory], config: StorageConfig) -> None:
+def update_athlete_results(new_results: dict[ParkrunID, ParkrunnerResultHistory],
+                           storage_config: StorageConfig,
+                           parsing_config: ParsingConfig) -> None:
     """Updates the results file with the provided, new results
 
     Args:
@@ -43,7 +45,7 @@ def update_athlete_results(new_results: dict[ParkrunID, ParkrunnerResultHistory]
         config (StorageConfig): storage configuration
     """
     existing_results: dict[ParkrunID, list[Any]]
-    results_file = config.results_file
+    results_file = storage_config.results_file
 
     if results_file.exists():
         with results_file.open(mode="r", encoding="utf-8") as results_fp:
@@ -55,7 +57,7 @@ def update_athlete_results(new_results: dict[ParkrunID, ParkrunnerResultHistory]
     for athlete_id, results in new_results.items():
         existing_results[athlete_id] = []
         for result in results:
-            existing_results[athlete_id].append(result.to_dict())
+            existing_results[athlete_id].append(result.to_dict(parsing_config))
 
     # Save merged results
     write_json_atomic(existing_results, results_file)

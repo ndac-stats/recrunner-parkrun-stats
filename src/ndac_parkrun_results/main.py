@@ -5,10 +5,10 @@ import time
 
 from loguru import logger
 
-from config import CONFIG
-from parkrun_types import ParkrunID, ParkrunnerResultHistory
-from scraper import create_session, fetch_athlete
-from storage import read_athletes, update_athlete_results
+from .config import CONFIG
+from .parkrun_types import ParkrunID, ParkrunnerResultHistory
+from .scraper import create_session, fetch_athlete
+from .storage import read_athletes, update_athlete_results
 
 def main():
     athletes = read_athletes(CONFIG.storage)
@@ -50,7 +50,7 @@ def main():
     if not new_results:
         raise SystemExit("Every athlete request failed; existing data was left untouched.")
 
-    update_athlete_results(new_results, CONFIG.storage)
+    update_athlete_results(new_results, CONFIG.storage, CONFIG.parsing)
 
     logger.info("Results update complete")
     logger.info(f"Successfully updated results for {len(new_results)} athlete(s)")

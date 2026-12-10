@@ -104,10 +104,16 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
 
       })
       // Sort newest first, then alphabetically by athlete
-      .sort((a, b) =>
-        b.date.localeCompare(a.date) ||
-        a.athlete.localeCompare(b.athlete)
-      );
+      .sort((a, b) => {
+        const [dayA, monthA, yearA] = a.date.split('/').map(Number);;
+        const [dayB, monthB, yearB] = b.date.split('/').map(Number);;
+
+        const dateA = new Date(yearA, monthA - 1, dayA);
+        const dateB = new Date(yearB, monthB - 1, dayB);
+
+        return (dateB.getTime() - dateA.getTime()) ||
+          a.athlete.localeCompare(b.athlete);
+      });
   }, [results, query, selectedEvents, from, to, pbOnly]);
 
   // Pagination

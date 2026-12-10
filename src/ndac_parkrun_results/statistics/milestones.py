@@ -1,6 +1,6 @@
 import pandas as pd
 
-from . import CONFIG, AnalysisConfig
+from . import AnalysisConfig
 
 
 def get_milestones(df: pd.DataFrame, milestones: list[int]):
@@ -36,8 +36,6 @@ def get_milestones(df: pd.DataFrame, milestones: list[int]):
         "display_name",
         "run_count",
         "run_date",
-        "event",
-        "time_seconds",
     ]
 
     return milestone_results[columns].reset_index(
@@ -68,13 +66,45 @@ def get_monthly_milestones(
     ).reset_index(drop=True)
 
 if __name__ == "__main__":
+    import argparse
+
     from loguru import logger
 
-    from . import ParkrunAnalysis
+    from . import CONFIG, ParkrunAnalysis
 
 
-    YEAR = 2026
-    MONTH = 12
+    parser = argparse.ArgumentParser(
+        description="Find monthly parkrun milestones"
+    )
+
+    parser.add_argument(
+        "--year",
+        type=int,
+        required=True,
+        help="Year to filter milestones to"
+    )
+
+    parser.add_argument(
+        "--month",
+        type=int,
+        required=True,
+        choices=range(1, 13),
+        help="Month to filter milestones to"
+    )
+
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Generate json output of milestones"
+    )
+
+    parser.add_argument(
+        "--text",
+        action="store_true",
+        help="Generate console output of milestones"
+    )
+
+    args = parser.parse_args()
 
     analysis = ParkrunAnalysis(CONFIG.storage)
 
@@ -83,22 +113,43 @@ if __name__ == "__main__":
     # Find monthly milestones
     milestones = get_monthly_milestones(
         df,
-        year=YEAR,
-        month=MONTH,
+        year=args.year,
+        month=args.month,
         analysis_config=CONFIG.analysis
     )
 
     # Display results
-    if milestones.empty:
-        logger.info(f"No milestones achieved in {YEAR}-{MONTH:02d}")
+    if args.text:
+        if milestones.empty:
+            logger.info(f"No milestones achieved in {args.year}-{args.month:02d}")
 
-    else:
-        logger.info(f"Parkrun milestones for {YEAR}-{MONTH:02d}")
+        else:
+            logger.info(f"Parkrun milestones for {args.year}-{args.month:02d}")
 
-        for _, row in milestones.iterrows():
-            logger.info(
-                f"{row['display_name']:<25} "
-                f"{row['run_count']:>3} runs  "
-            )
+            for _, row in milestones.iterrows():
+                logger.info(
+                    f"{row['display_name']:<25} "
+                    f"{row['run_count']:>3} runs  "
+                )
 
-        logger.info(f"Total milestones achieved: {len(milestones)}")
+            logger.info(f"Total milestones achieved: {len(milestones)}")
+
+    if args.json:
+        output_columns = [
+            "parkrun_id",
+            "display_name",
+            "run_count",
+        ]
+        
+        output_df = milestones.copy()
+        output_df = output_df[output_columns].reset_index(
+            drop=True
+        )
+
+        output_df.to_json(
+            CONFIG.storage.milestones_file,
+            orient="records",
+            indent=CONFIG.storage.json_indent,
+        )
+
+        logger.info(f"JSON report saved to: {CONFIG.storage.milestones_file}")

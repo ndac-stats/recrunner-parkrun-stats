@@ -1,8 +1,9 @@
 from ..analysis import ParkrunAnalysis
-from ..config import CONFIG, AnalysisConfig
+from ..config import CONFIG, AnalysisConfig, StorageConfig
 
 __all__ = [
     "ParkrunAnalysis",
     "CONFIG",
-    "AnalysisConfig"
+    "AnalysisConfig",
+    "StorageConfig",
 ]

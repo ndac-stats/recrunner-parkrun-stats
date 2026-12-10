@@ -142,9 +142,7 @@ if __name__ == "__main__":
         ]
         
         output_df = milestones.copy()
-        output_df = output_df[output_columns].reset_index(
-            drop=True
-        )
+        output_df["run_date"] = output_df["run_date"].dt.strftime(CONFIG.parsing.date_format)
 
         output_df.to_json(
             CONFIG.storage.milestones_file,

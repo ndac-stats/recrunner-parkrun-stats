@@ -206,6 +206,29 @@ def filter_by_athlete_ids(df: pd.DataFrame, athletes: list[ParkrunID]) -> pd.Dat
 def filter_by_not_athlete_ids(df: pd.DataFrame, athletes: list[ParkrunID]) -> pd.DataFrame:
     return df[~df["parkrun_id"].isin(athletes)]
 
+def filter_by_parkrun_join_date_period(df: pd.DataFrame, period_start: str, period_end: str) -> pd.DataFrame:
+    period_start_day, period_start_month, period_start_year = period_start.split("/")
+    period_end_day, period_end_month, period_end_year = period_end.split("/")
+    # TODO: validation of date
+
+    return df[df["parkrun_join_date"].between(
+        f"{period_start_year}-{period_start_month}-{period_start_day}",
+        f"{period_end_year}-{period_end_month}-{period_end_day}"
+    )]
+
+def filter_by_not_parkrun_join_date_period(df: pd.DataFrame, period_start: str, period_end: str) -> pd.DataFrame:
+    period_start_day, period_start_month, period_start_year = period_start.split("/")
+    period_end_day, period_end_month, period_end_year = period_end.split("/")
+    # TODO: validation of date
+
+    return df[~df["parkrun_join_date"].between(
+        f"{period_start_year}-{period_start_month}-{period_start_day}",
+        f"{period_end_year}-{period_end_month}-{period_end_day}"
+    )]
+
+def sort_by_parkrun_join_date(df: pd.DataFrame, oldest_to_newest=True) -> pd.DataFrame:
+    return df.sort_values(by="parkrun_join_date", ascending=oldest_to_newest)
+
 
 if __name__ == "__main__":
     from .config import CONFIG

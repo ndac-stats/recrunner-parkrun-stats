@@ -3,8 +3,8 @@ from datetime import datetime
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from config import ParsingConfig
-from parkrun_types import ParkrunID, ParkrunResult, ParkrunnerResultHistory
+from .config import ParsingConfig
+from .parkrun_types import ParkrunID, ParkrunResult, ParkrunnerResultHistory
 
 
 def parse_results(soup: BeautifulSoup, athlete_id: ParkrunID, config: ParsingConfig) -> ParkrunnerResultHistory:

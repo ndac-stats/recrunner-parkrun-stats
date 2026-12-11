@@ -19,10 +19,6 @@ export interface ParkrunResult {
   timeSeconds?: number;
   ageGrade?: number;
   pb?: boolean;
-  milestone?: string;
-  milestoneType?: string;
-  milestoneName?: string;
-  volunteerMilestone?: string;
   raw: Record<string, unknown>;
 }
 
@@ -30,8 +26,5 @@ export interface Milestone {
   id: string;
   athlete: string;
   athleteId?: string;
-  date: string;
-  title: string;
-  category: 'run' | 'volunteer' | 'other';
-  event?: string;
+  value: number;
 }

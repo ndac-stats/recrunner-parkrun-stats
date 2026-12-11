@@ -1,4 +1,3 @@
-
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -6,7 +5,7 @@ from pathlib import Path
 # Project paths
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "website" / "src" / "data"
-
+STATS_DIR = DATA_DIR / "statistics"
 
 @dataclass(frozen=True)
 class WebsiteConfig:
@@ -29,6 +28,8 @@ class RequestConfig:
 class StorageConfig:
     athletes_file: Path = DATA_DIR / "athletes.json"
     results_file: Path = DATA_DIR / "results.json"
+    events_file: Path = DATA_DIR / "events.json"
+    milestones_file: Path = STATS_DIR / "milestones.json"
     json_indent: int = 4
     ensure_ascii: bool = False
 
@@ -39,11 +40,17 @@ class ParsingConfig:
 
 
 @dataclass(frozen=True)
+class AnalysisConfig:
+    milestones: list[int] = field(default_factory=lambda: [25, 182] + [milestone for milestone in range(50, 1000, 50)])
+
+
+@dataclass(frozen=True)
 class AppConfig:
     website: WebsiteConfig = field(default_factory=WebsiteConfig)
     requests: RequestConfig = field(default_factory=RequestConfig)
     storage: StorageConfig = field(default_factory=StorageConfig)
     parsing: ParsingConfig = field(default_factory=ParsingConfig)
+    analysis: AnalysisConfig = field(default_factory=AnalysisConfig)
 
 
 # Default application configuration

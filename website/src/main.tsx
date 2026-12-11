@@ -33,7 +33,7 @@ function App() {
       <Route element={<SiteLayout/>}>
         {error ? <Route path="*" element={<ErrorState message={error}/>}/> : !results ? <Route path="*" element={<Loading/>}/> : <>
           <Route path="/" element={<Overview results={results}/>}/>
-          <Route path="/milestones" element={<Milestones results={results}/>}/>
+          <Route path="/milestones" element={<Milestones />}/>
           <Route path="/results" element={<Results results={results}/>}/>
           <Route path="*" element={<h1>Page not found</h1>}/>
         </>}

@@ -3,9 +3,9 @@ import requests
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from config import AppConfig, WebsiteConfig
-from parkrun_types import Parkrunner, ParkrunnerResultHistory
-from parser import parse_results
+from .config import AppConfig, WebsiteConfig
+from .parkrun_types import Parkrunner, ParkrunnerResultHistory
+from .parser import parse_results
 
 
 def create_session(config: WebsiteConfig) -> requests.Session:

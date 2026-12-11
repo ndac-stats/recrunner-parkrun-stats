@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
+from .config import ParsingConfig
 
 type ParkrunID = str
 type ParkrunnerResultHistory = list[ParkrunResult]
@@ -29,13 +30,13 @@ class Parkrunner:
 
         return cls(**data)
 
-    def to_dict(self) -> dict:
+    def to_dict(self, parsing_config: ParsingConfig) -> dict:
         return {
             "parkrun_id": self.parkrun_id,
             "first_name": self.first_name,
             "last_name": self.last_name,
             "display_name": self.display_name,
-            "parkrun_join_date": self.parkrun_join_date.isoformat(),
+            "parkrun_join_date": self.parkrun_join_date.strftime(parsing_config.date_format),
             "active": self.active
         }
 
@@ -72,13 +73,13 @@ class ParkrunResult:
 
         return cls(**data)
 
-    def to_dict(self) -> dict:
+    def to_dict(self, parsing_config: ParsingConfig) -> dict:
         """Convert result to a JSON-compatible dictionary."""
 
         return {
             "parkrun_id": self.parkrun_id,
             "event": self.event,
-            "run_date": self.run_date.isoformat(),
+            "run_date": self.run_date.strftime(parsing_config.date_format),
             "run_number": self.run_number,
             "position": self.position,
             "time_seconds": self.time_seconds,

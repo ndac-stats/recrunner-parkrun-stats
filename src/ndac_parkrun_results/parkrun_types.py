@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import date
+from enum import StrEnum, auto
 from typing import Any
 
 from .config import ParsingConfig
@@ -95,3 +96,51 @@ class ParkrunResult:
         minutes, seconds = divmod(remainder, 60)
 
         return f"{hours:02}:{minutes:02}:{seconds:02}"
+
+class Countries(StrEnum):
+    WORLD = auto()
+    AUSTRALIA = auto()
+    AUSTRIA = auto()
+    CANADA = auto()
+    DENMARK = auto()
+    FINLAND = auto()
+    GERMANY = auto()
+    IRELAND = auto()
+    ITALY = auto()
+    JAPAN = auto()
+    LITHUANIA = auto()
+    MALAYSIA = auto()
+    NETHERLANDS = auto()
+    NEW_ZEALAND = auto()
+    NORWAY = auto()
+    POLAND = auto()
+    SINGAPORE = auto()
+    SOUTH_AFRICA = auto()
+    SWEDEN = auto()
+    UK = auto()
+    USA = auto()
+
+COUNTRY_CODES = {
+    "0": Countries.WORLD,
+    "3": Countries.AUSTRALIA,
+    "4": Countries.AUSTRIA,
+    "14": Countries.CANADA,
+    "23": Countries.DENMARK,
+    "30": Countries.FINLAND,
+    "32": Countries.GERMANY,
+    "42": Countries.IRELAND,
+    "44": Countries.ITALY,
+    "46": Countries.JAPAN,
+    "54": Countries.LITHUANIA,
+    "57": Countries.MALAYSIA,
+    "64": Countries.NETHERLANDS,
+    "65": Countries.NEW_ZEALAND,
+    "67": Countries.NORWAY,
+    "74": Countries.POLAND,
+    "82": Countries.SINGAPORE,
+    "85": Countries.SOUTH_AFRICA,
+    "88": Countries.SWEDEN,
+    "97": Countries.UK,
+    "98": Countries.USA,
+}
+

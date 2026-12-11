@@ -4,8 +4,32 @@ from typing import Optional
 
 import pandas as pd
 
-from .config import AppConfig, ParsingConfig, StorageConfig
+from .config import AppConfig, ParsingConfig
 
+
+COUNTRIES = {
+    "0": "World",
+    "3": "Australia",
+    "4": "Austria",
+    "14": "Canada",
+    "23": "Denmark",
+    "30": "Finland",
+    "32": "Germany",
+    "42": "Ireland",
+    "44": "Italy",
+    "46": "Japan",
+    "54": "Lithuania",
+    "57": "Malaysia",
+    "64": "Netherlands",
+    "65": "New Zealand",
+    "67": "Norway",
+    "74": "Poland",
+    "82": "Singapore",
+    "85": "South Africa",
+    "88": "Sweden",
+    "97": "UK",
+    "98": "USA",
+}
 
 class ParkrunAnalysis:
     def __init__(
@@ -113,6 +137,7 @@ class ParkrunAnalysis:
                 "country_code": int(country_code),
                 "country_url": country["url"],
                 "country_bounds": country["bounds"],
+                "country": COUNTRIES[country_code]
             })
 
         return pd.DataFrame(rows)
@@ -179,14 +204,15 @@ class ParkrunAnalysis:
     def get_events(self):
         return self.events.copy()
 
+
+def filter_by_countries(df: pd.DataFrame, countries: list[str]) -> pd.DataFrame:
+    return df[df["country"].isin(countries)]
+
 if __name__ == "__main__":
     from .config import CONFIG
 
     analysis = ParkrunAnalysis(CONFIG)
 
-    # df = analysis.get_dataframe()
-    df = analysis.get_events()
-
-    df = df[df["event"]=="Jindabyne Sport and Recreation"]
+    df = analysis.get_dataframe()
 
     print(df.head())

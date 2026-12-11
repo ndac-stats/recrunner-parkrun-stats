@@ -182,11 +182,17 @@ class ParkrunAnalysis:
         return self.events.copy()
 
 
-def filter_by_countries(df: pd.DataFrame, countries: list[str]) -> pd.DataFrame:
+def filter_by_countries(df: pd.DataFrame, countries: list[Countries]) -> pd.DataFrame:
     return df[df["country"].isin(countries)]
 
-def filter_by_not_countries(df: pd.DataFrame, countries: list[str]) -> pd.DataFrame:
+def filter_by_not_countries(df: pd.DataFrame, countries: list[Countries]) -> pd.DataFrame:
     return df[~df["country"].isin(countries)]
+
+def filter_by_events(df: pd.DataFrame, events: list[str]) -> pd.DataFrame:
+    return df[df["event"].isin(events)]
+
+def filter_by_not_events(df: pd.DataFrame, events: list[str]) -> pd.DataFrame:
+    return df[~df["event"].isin(events)]
 
 
 if __name__ == "__main__":

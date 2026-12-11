@@ -5,7 +5,7 @@ from typing import Optional
 import pandas as pd
 
 from .config import AppConfig, ParsingConfig
-from .parkrun_types import COUNTRY_CODES, Countries
+from .parkrun_types import COUNTRY_CODES, Countries, ParkrunID
 
 
 class ParkrunAnalysis:
@@ -193,6 +193,18 @@ def filter_by_events(df: pd.DataFrame, events: list[str]) -> pd.DataFrame:
 
 def filter_by_not_events(df: pd.DataFrame, events: list[str]) -> pd.DataFrame:
     return df[~df["event"].isin(events)]
+
+def filter_by_athletes(df: pd.DataFrame, athletes: list[str]) -> pd.DataFrame:
+    return df[df["display_name"].isin(athletes)]
+
+def filter_by_not_athletes(df: pd.DataFrame, athletes: list[str]) -> pd.DataFrame:
+    return df[~df["display_name"].isin(athletes)]
+
+def filter_by_athlete_ids(df: pd.DataFrame, athletes: list[ParkrunID]) -> pd.DataFrame:
+    return df[df["parkrun_id"].isin(athletes)]
+
+def filter_by_not_athlete_ids(df: pd.DataFrame, athletes: list[ParkrunID]) -> pd.DataFrame:
+    return df[~df["parkrun_id"].isin(athletes)]
 
 
 if __name__ == "__main__":

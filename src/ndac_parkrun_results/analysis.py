@@ -4,22 +4,27 @@ from typing import Optional
 
 import pandas as pd
 
-from .config import StorageConfig
+from .config import AppConfig, ParsingConfig, StorageConfig
 
 
 class ParkrunAnalysis:
     def __init__(
         self,
-        storage_config: StorageConfig,
+        app_config: AppConfig,
         results_file: Optional[Path]=None,
         events_file: Optional[Path]=None,
+        events_override_file: Optional[Path]=None,
         athletes_file: Optional[Path]=None,
     ):
+        parsing_config = app_config.parsing
+        storage_config = app_config.storage
+
         self.results_file = results_file if results_file else storage_config.results_file
         self.events_file = events_file if events_file else storage_config.events_file
+        self.events_override_file = events_override_file if events_override_file else storage_config.events_override_file
         self.athletes_file = athletes_file if athletes_file else storage_config.athletes_file
 
-        self.results = self._load_results()
+        self.results = self._load_results(parsing_config)
         self.events = self._load_events()
         self.countries = self._load_countries()
         self.athletes = self._load_athletes()
@@ -32,7 +37,7 @@ class ParkrunAnalysis:
         with filename.open(mode="r", encoding="utf-8") as file:
             return json.load(file)
 
-    def _load_results(self):
+    def _load_results(self, parsing_config: ParsingConfig):
         data = self._load_json(self.results_file)
 
         rows = []
@@ -46,7 +51,7 @@ class ParkrunAnalysis:
         df = pd.DataFrame(rows)
 
         if not df.empty:
-            df["run_date"] = pd.to_datetime(df["run_date"])
+            df["run_date"] = pd.to_datetime(df["run_date"], format=parsing_config.date_format)
             df["time_seconds"] = pd.to_numeric(
                 df["time_seconds"], errors="coerce"
             )
@@ -59,7 +64,11 @@ class ParkrunAnalysis:
 
 
     def _load_events(self):
-        data = self._load_json(self.events_file)
+        standard_data = self._load_json(self.events_file)
+        override_data = self._load_json(self.events_override_file)
+        data = standard_data.copy()
+        for feature in override_data["events"]["features"]:
+            data["events"]["features"].append(feature)
 
         rows = []
 
@@ -171,10 +180,13 @@ class ParkrunAnalysis:
         return self.events.copy()
 
 if __name__ == "__main__":
-    from config import CONFIG
+    from .config import CONFIG
 
-    analysis = ParkrunAnalysis(CONFIG.storage)
+    analysis = ParkrunAnalysis(CONFIG)
 
-    df = analysis.get_dataframe()
+    # df = analysis.get_dataframe()
+    df = analysis.get_events()
+
+    df = df[df["event"]=="Jindabyne Sport and Recreation"]
 
     print(df.head())

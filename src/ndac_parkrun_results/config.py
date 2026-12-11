@@ -29,6 +29,7 @@ class StorageConfig:
     athletes_file: Path = DATA_DIR / "athletes.json"
     results_file: Path = DATA_DIR / "results.json"
     events_file: Path = DATA_DIR / "events.json"
+    events_override_file: Path = DATA_DIR / "events-override.json"
     milestones_file: Path = STATS_DIR / "milestones.json"
     json_indent: int = 4
     ensure_ascii: bool = False

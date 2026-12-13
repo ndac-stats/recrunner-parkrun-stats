@@ -194,6 +194,28 @@ print_banner()
 print("TIME FILTERS")
 print_banner()
 
+# Under N minutes
+n_minutes = 20.0
+results = filter_parkruns(df,
+                          max_time=n_minutes
+)
+print(f"Under {n_minutes} minutes: {len(results):,}")
+
+# Between M and N minutes
+min_minutes = 20
+max_minutes = 25
+results = filter_parkruns(df,
+                          min_time=min_minutes,
+                          max_time=max_minutes
+)
+print(f"{min_minutes}-{max_minutes} minutes: {len(results):,}")
+
+# Over N minutes
+results = filter_parkruns(df,
+                          min_time=max_minutes
+)
+print(f"{max_minutes} minutes or slower: {len(results):,}")
+
 # ---------------------------------------------------------
 # 8. Age grade filters
 # ---------------------------------------------------------

@@ -787,7 +787,7 @@ def filter_parkruns(
 
     # Run date
     result = filter_by_run_date(result, run_start_date, run_end_date)
-    result = exclude_by_date(result, exclude_run_start_date, exclude_run_end_date)
+    result = exclude_by_run_date(result, exclude_run_start_date, exclude_run_end_date)
 
     # Run number
     result = filter_by_run_number(result, min_run_number, max_run_number)

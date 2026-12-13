@@ -1,0 +1,27 @@
+{
+    "events": {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "id": 1,
+                "type": "Feature",
+                "geometry": {
+                    "type": "Point",
+                    "coordinates": [
+                        -32.0,
+                        138.0
+                    ]
+                },
+                "properties": {
+                    "eventname": "jindabynesportandrecreation",
+                    "EventLongName": "Jindabyne Sport and Recreation parkrun",
+                    "EventShortName": "Jindabyne Sport and Recreation",
+                    "LocalisedEventLongName": null,
+                    "countrycode": 3,
+                    "seriesid": 1,
+                    "EventLocation": "Jindabyne"
+                }
+            }
+        ]
+    }
+}

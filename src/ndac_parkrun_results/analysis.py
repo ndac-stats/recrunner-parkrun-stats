@@ -370,6 +370,9 @@ def exclude_by_date(
         >>> from datetime import date
         >>> exclude_by_date(df, date(2025, 1, 1), date(2025, 12, 31))
     """
+    if not start_date and not end_date:
+        return df.copy()
+
     exclude_start_date = start_date if start_date else df[column].min()
     exclude_end_date = end_date if end_date else df[column].max()
     return df[~df[column].between(exclude_start_date, exclude_end_date)]
@@ -569,7 +572,7 @@ def exclude_by_parkrun_join_date(df: pd.DataFrame, start_date: Optional[date]=No
         results (pd.DataFrame): A filtered copy of the DataFrame containing athletes
         who joined outside of the specified date range.
     """
-    return filter_by_date(df, "parkrun_join_date", start_date, end_date)
+    return exclude_by_parkrun_join_date(df, "parkrun_join_date", start_date, end_date)
 
 # Result Filters
 def filter_by_run_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:

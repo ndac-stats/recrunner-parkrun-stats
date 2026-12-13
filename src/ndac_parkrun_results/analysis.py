@@ -572,7 +572,7 @@ def exclude_by_parkrun_join_date(df: pd.DataFrame, start_date: Optional[date]=No
         results (pd.DataFrame): A filtered copy of the DataFrame containing athletes
         who joined outside of the specified date range.
     """
-    return exclude_by_parkrun_join_date(df, "parkrun_join_date", start_date, end_date)
+    return exclude_by_date(df, "parkrun_join_date", start_date, end_date)
 
 # Result Filters
 def filter_by_run_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:

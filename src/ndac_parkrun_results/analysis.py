@@ -275,8 +275,9 @@ def filter_by_date(
         >>> from datetime import date
         >>> filter_by_date(df, date(2025, 1, 1), date(2025, 12, 31))
     """
-    filter_start_date = start_date if start_date else df[column].min()
-    filter_end_date = end_date if end_date else df[column].max()
+
+    filter_start_date = pd.Timestamp(start_date) if start_date else df[column].min()
+    filter_end_date = pd.Timestamp(end_date) if end_date else df[column].max()
     return df[df[column].between(filter_start_date, filter_end_date)]
 
 ## Exclude Filters
@@ -373,8 +374,8 @@ def exclude_by_date(
     if not start_date and not end_date:
         return df.copy()
 
-    exclude_start_date = start_date if start_date else df[column].min()
-    exclude_end_date = end_date if end_date else df[column].max()
+    exclude_start_date = pd.Timestamp(start_date) if start_date else df[column].min()
+    exclude_end_date = pd.Timestamp(end_date) if end_date else df[column].max()
     return df[~df[column].between(exclude_start_date, exclude_end_date)]
 
 # Location Filters

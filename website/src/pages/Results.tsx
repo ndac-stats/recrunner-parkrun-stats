@@ -4,6 +4,7 @@ import { Search, X } from 'lucide-react';
 import type { ParkrunResult } from '../types';
 import { formatDate } from '../lib/utils';
 import { Empty } from '../components/Status';
+import { athleteMap, getAthleteGender } from '../lib/athletes';
 
 export default function Results({ results }: { results: ParkrunResult[] }) {
   const [query, setQuery] = useState('');
@@ -14,6 +15,7 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
   const [selectedEvents, setSelectedEvents] = useState<string[]>([]);
   const [eventSearch, setEventSearch] = useState('');
   const [eventDropdownOpen, setEventDropdownOpen] = useState(false);
+  const [selectedGender, setSelectedGender] = useState('');
 
   const eventFilterRef = useRef<HTMLDivElement>(null);
 
@@ -67,16 +69,21 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
 
   const filtered = useMemo(() => {
     const searchTerm = query.trim().toLowerCase();
+    
 
     return results
       .filter(result => {
+        const athlete = athleteMap.get(result.athleteId || "");
+        const gender = athlete?.gender;
+  
         // Search across relevant fields
         const searchableFields = [
           result.athlete,
           result.event,
           result.time,
           result.position?.toString(),
-          result.athleteId
+          result.athleteId,
+          athlete?.gender
         ];
 
         const matchesQuery =
@@ -95,11 +102,16 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
 
         const matchesPb = !pbOnly || result.pb;
 
+        const matchesGender =
+          !selectedGender ||
+          gender?.toLowerCase() === selectedGender.toLowerCase();
+
         return (
           matchesQuery &&
           matchesEvent &&
           matchesDateRange &&
-          matchesPb
+          matchesPb &&
+          matchesGender
         );
 
       })
@@ -114,7 +126,7 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
         return (dateB.getTime() - dateA.getTime()) ||
           a.athlete.localeCompare(b.athlete);
       });
-  }, [results, query, selectedEvents, from, to, pbOnly]);
+  }, [results, query, selectedEvents, from, to, pbOnly, selectedGender, athleteMap]);
 
   // Pagination
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -134,6 +146,7 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
     setTo('');
     setPbOnly(false);
     setPage(1);
+    setSelectedGender('');
   }
 
   return (
@@ -252,6 +265,22 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
         )}
       </div>
 
+      
+      <label className="field">
+        <span>Gender</span>
+        <select
+          value={selectedGender}
+          onChange={e => {
+            setSelectedGender(e.target.value);
+            setPage(1);
+          }}
+        >
+          <option value="">All genders</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </label>
+
       <label className="field">
         <span>From</span>
         <input
@@ -316,6 +345,7 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
           <tr>
             <th>Date</th>
             <th>Athlete</th>
+            <th>Gender</th>
             <th>Event</th>
             <th>Time</th>
             <th>Position</th>
@@ -325,33 +355,41 @@ export default function Results({ results }: { results: ParkrunResult[] }) {
         </thead>
 
         <tbody>
-          {visible.map(result => (
-            <tr key={result.id}>
-              <td>{formatDate(result.date)}</td>
+          {visible.map(result => {
+            const athlete = athleteMap.get(result.athleteId || "");
 
-              <td className="athlete-cell">
-                {result.athlete}
-              </td>
+            return (
+              <tr key={result.id}>
+                <td>{formatDate(result.date)}</td>
 
-              <td>{result.event || '—'}</td>
+                <td className="athlete-cell">
+                  {result.athlete}
+                </td>
 
-              <td className="time-cell">
-                {result.time || '—'}
-              </td>
+                <td>{athlete?.gender || '—'}</td>
 
-              <td>{result.position ?? '—'}</td>
+                <td>{result.event || '—'}</td>
 
-              <td>
-                {result.ageGrade != null ? `${Number(result.ageGrade*100).toFixed(2)}%` : '—'}
-              </td>
+                <td className="time-cell">
+                  {result.time || '—'}
+                </td>
 
-              <td>
-                {result.pb
-                  ? <span className="pb-badge">PB</span>
-                  : '—'}
-              </td>
-            </tr>
-          ))}
+                <td>{result.position ?? '—'}</td>
+
+                <td>
+                  {result.ageGrade != null
+                    ? `${Number(result.ageGrade * 100).toFixed(2)}%`
+                    : '—'}
+                </td>
+
+                <td>
+                  {result.pb
+                    ? <span className="pb-badge">PB</span>
+                    : '—'}
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
 

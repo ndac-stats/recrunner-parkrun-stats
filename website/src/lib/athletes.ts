@@ -3,7 +3,7 @@ import athletesData from '../data/athletes.json';
 import type { Athlete } from '../types';
 
 // Build an index once rather than searching the athlete list for every result.
-const athleteMap = new Map<string, Athlete>(
+export const athleteMap = new Map<string, Athlete>(
   athletesData.runners.map((athlete: Athlete) => [
     athlete.parkrun_id,
     athlete,
@@ -16,4 +16,8 @@ const athleteMap = new Map<string, Athlete>(
  */
 export function getAthleteName(parkrunId: string): string {
   return athleteMap.get(parkrunId)?.display_name || parkrunId;
+}
+
+export function getAthleteGender(parkrunId: string): string {
+  return athleteMap.get(parkrunId)?.gender || "-";
 }

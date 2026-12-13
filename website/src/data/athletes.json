@@ -6,6 +6,7 @@
       "first_name": "Tobias",
       "last_name": "Blair",
       "display_name": "Tobias Blair",
+      "gender": "Male",
       "parkrun_join_date": "2021-02-06",
       "active": true
     },
@@ -14,6 +15,7 @@
       "first_name": "Michael",
       "last_name": "Jones",
       "display_name": "Michael Jones",
+      "gender": "Male",
       "parkrun_join_date": "2017-12-23",
       "active": true
     },
@@ -22,6 +24,7 @@
       "first_name": "Kobi",
       "last_name": "Batson",
       "display_name": "Kobi Batson",
+      "gender": "Female",
       "parkrun_join_date": "2021-02-13",
       "active": true
     },
@@ -30,6 +33,7 @@
       "first_name": "Nicholas",
       "last_name": "Madden",
       "display_name": "Nick Madden",
+      "gender": "Male",
       "parkrun_join_date": "2015-10-03",
       "active": true
     },
@@ -38,6 +42,7 @@
       "first_name": "Alex",
       "last_name": "Tam",
       "display_name": "Alex Tam",
+      "gender": "Male",
       "parkrun_join_date": "2021-02-06",
       "active": true
     }

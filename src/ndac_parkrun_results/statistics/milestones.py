@@ -106,7 +106,7 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    analysis = ParkrunAnalysis(CONFIG.storage)
+    analysis = ParkrunAnalysis(CONFIG)
 
     df = analysis.get_dataframe()
 
@@ -119,6 +119,8 @@ if __name__ == "__main__":
     )
 
     # Display results
+    if not args.text and not args.json:
+        logger.warning("--text and --json not specified, no actions taken. Exiting...")
     if args.text:
         if milestones.empty:
             logger.info(f"No milestones achieved in {args.year}-{args.month:02d}")

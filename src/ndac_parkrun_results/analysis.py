@@ -474,7 +474,7 @@ def filter_by_first_name(df: pd.DataFrame, first_names: Union[str, list[str], No
     """
     return filter_by_values(df, "first_name", first_names)
 
-def exclude_first_name(df: pd.DataFrame, first_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+def exclude_by_first_name(df: pd.DataFrame, first_names: Union[str, list[str], None]=None) -> pd.DataFrame:
     """Exclude results for athletes with specified first name.
 
     Args:
@@ -500,7 +500,7 @@ def filter_by_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None
     """
     return filter_by_values(df, "last_name", last_names)
 
-def exclude_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+def exclude_by_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None]=None) -> pd.DataFrame:
     """Exclude results for athletes with specified last name.
     
     Args:
@@ -513,7 +513,7 @@ def exclude_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None]=
     """
     return exclude_by_values(df, "last_name", last_names)
 
-def filter_by_athlete_ids(df: pd.DataFrame, athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None) -> pd.DataFrame:
+def filter_by_athlete_id(df: pd.DataFrame, athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None) -> pd.DataFrame:
     """Filter results by athlete parkrun ID.
     
     Args:
@@ -697,6 +697,116 @@ def filter_by_pb(df: pd.DataFrame, pb: Optional[bool]=None) -> pd.DataFrame:
         return df.copy()
 
     return df[df["pb"] == pb].copy()
+
+
+def filter_parkruns(
+    df: pd.DataFrame,
+    events: Union[str, list[str], None]=None,
+    countries: Union[Countries, list[Countries], None]=None,
+    athletes: Union[str, list[str], None]=None,
+    first_names: Union[str, list[str], None]=None,
+    last_names: Union[str, list[str], None]=None,
+    athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None,
+    parkrun_join_start_date: Optional[date]=None,
+    parkrun_join_end_date:  Optional[date]=None,
+    run_start_date: Optional[date]=None,
+    run_end_date: Optional[date]=None,
+    min_run_number: Optional[int]=None,
+    max_run_number: Optional[int]=None,
+    min_position: Optional[int]=None,
+    max_position: Optional[int]=None,
+    min_age_grade: Optional[float]=None,
+    max_age_grade: Optional[float]=None,
+    pb: Optional[bool]=None,
+    exclude_events: Union[str, list[str], None]=None,
+    exclude_countries: Union[Countries, list[Countries], None]=None,
+    exclude_athletes: Union[str, list[str], None]=None,
+    exclude_first_names: Union[str, list[str], None]=None,
+    exclude_last_names: Union[str, list[str], None]=None,
+    exclude_athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None,
+    exclude_parkrun_join_start_date: Optional[date]=None,
+    exclude_parkrun_join_end_date: Optional[date]=None,
+    exclude_run_start_date: Optional[date]=None,
+    exclude_run_end_date: Optional[date]=None,
+    exclude_min_run_number: Optional[int]=None,
+    exclude_max_run_number: Optional[int]=None,
+    exclude_min_position: Optional[int]=None,
+    exclude_max_position: Optional[int]=None,
+    exclude_min_age_grade: Optional[float]=None,
+    exclude_max_age_grade: Optional[float]=None,
+) -> pd.DataFrame:
+    """
+    Apply multiple optional filters and exclusions to a parkrun results dataframe.
+
+    All filters and exclusions are optional and can be combined.
+    Returns a new filtered dataframe.
+
+    >>> # All results from Australian events in 2025
+    >>> results_2025 = filter_parkruns(df, countries=[Countries.AUSTRALIA], start_date="2025-01-01", end_date="2025-12-31")
+
+    >>> # An individual athlete's results
+    >>> athlete_results = filter_parkruns(df,nathletes=["John Smith"])
+
+    >>> # Results with an age grade above 80%
+    >>> high_age_grade = filter_parkruns(df, min_age_grade=0.8)
+
+    >>> # All PBs at a Carisbrooke
+    >>> event_pbs = filter_parkruns(df, events=["Carisbrooke"], pb=True)
+
+    >>> # Results from countries other than Australia and New Zealand
+    >>> excluded_countries = [Countries.AUSTRALIA, Countries.NEW_ZEALAND]
+    >>> results = filter_parkruns(df, exclude_countries=[excluded_countries])
+    """
+
+    result = df.copy()
+
+    # Event
+    result = filter_by_event(result, events)
+    result = exclude_by_event(result, exclude_events)
+
+    # Country
+    result = filter_by_country(result, countries)
+    result = exclude_by_country(result, exclude_countries)
+
+    # Athlete
+    result = filter_by_athlete(result, athletes)
+    result = exclude_by_athlete(result, exclude_athletes)
+
+    result = filter_by_athlete_id(result, athlete_ids)
+    result = exclude_by_athlete_id(result, exclude_athlete_ids)
+
+    result = filter_by_first_name(result, first_names)
+    result = exclude_by_first_name(result, exclude_first_names)
+
+    result = filter_by_last_name(result, last_names)
+    result = exclude_by_last_name(result, exclude_last_names)
+
+    # Parkrun Join Date
+    result = filter_by_parkrun_join_date(result, parkrun_join_start_date, parkrun_join_end_date)
+    result = exclude_by_parkrun_join_date(result, exclude_parkrun_join_start_date, exclude_parkrun_join_end_date)
+
+    # Run date
+    result = filter_by_run_date(result, run_start_date, run_end_date)
+    result = exclude_by_date(result, exclude_run_start_date, exclude_run_end_date)
+
+    # Run number
+    result = filter_by_run_number(result, min_run_number, max_run_number)
+    result = exclude_by_run_number(result, exclude_min_run_number, exclude_max_run_number)
+
+    # Position
+    result = filter_by_position(result, min_position, max_position)
+    result = exclude_by_position(result, exclude_min_position, exclude_max_position)
+
+    # Time
+
+    # Age grade
+    result = filter_by_age_grade(result, min_age_grade, max_age_grade)
+    result = exclude_by_age_grade(result, exclude_min_age_grade, exclude_max_age_grade)
+
+    # PB
+    result = filter_by_pb(result, pb)
+
+    return result
 
 
 if __name__ == "__main__":

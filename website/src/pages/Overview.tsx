@@ -6,7 +6,6 @@ import { formatDate } from '../lib/utils';
 export default function Overview({ results }: { results: ParkrunResult[] }) {
   const athletes = new Set(results.map(r => r.athlete)).size;
   const events = new Set(results.map(r => r.event).filter(Boolean)).size;
-  const latest = [...results].sort((a,b) => b.date.localeCompare(a.date))[0];
   const pbs = results.filter(r => r.pb).length;
   return <>
     <section className="hero"><div><p className="eyebrow">YOUR CLUB · YOUR RESULTS</p><h1>Every run tells<br/><span>a story.</span></h1><p className="hero-copy">Explore athlete performances, celebrate milestones and discover the stories behind your club's parkrun results.</p><div className="hero-actions"><Link className="button yellow" to="/results"><Search size={17}/> Explore results</Link><Link className="button outline" to="/milestones"><Award size={17}/> View milestones</Link></div></div><div className="hero-art"><div className="art-circle"><Footprints size={94} strokeWidth={1.2}/></div><span className="art-tag">SATURDAY<br/>9:00 AM</span></div></section>
@@ -22,6 +21,5 @@ export default function Overview({ results }: { results: ParkrunResult[] }) {
       <Link to="/results" className="feature-card"><span className="feature-icon"><Search/></span><h3>Results explorer</h3><p>Search and filter the full results history by athlete, event and date.</p><span className="feature-link">Search results →</span></Link>
       <div className="feature-card muted-card"><span className="feature-icon"><TrendingUp/></span><h3>More insights coming</h3><p>Event popularity, athlete progression and more can be added as new pages.</p><span className="feature-link">Coming soon</span></div>
     </div>
-    {latest && <p className="data-note">Latest result in this dataset: <strong>{formatDate(latest.date)}</strong></p>}
   </>;
 }

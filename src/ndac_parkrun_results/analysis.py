@@ -702,6 +702,64 @@ def filter_by_pb(df: pd.DataFrame, pb: Optional[bool]=None) -> pd.DataFrame:
 
     return df[df["pb"] == pb].copy()
 
+def filter_by_time(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Optional[float]=None) -> pd.DataFrame:
+    """Filter parkrun results by finishing time in minutes.
+
+    The supplied time boundaries are inclusive. Times are
+    converted to seconds internally to compare against the
+    time_seconds column.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        minimum (Optional[float]): Minimum finishing time in minutes to include.
+            If None, no lower boundary is applied.
+        maximum (Optional[float]): Maximum finishing time in minutes to include.
+            If None, no upper boundary is applied.
+
+    Returns:
+        results (pd.DataFrame): A copy of the DataFrame containing results
+            within the specified finishing time range.
+
+    Examples:
+        >>> filter_by_time(df, minimum=20, maximum=25)
+        >>> filter_by_time(df, maximum=20)
+        >>> filter_by_time(df, minimum=30)
+        >>> filter_by_time(df, minimum=16.5, maximum=22.5)
+    """
+    return filter_by_range(df,
+                           "time_seconds",
+                           minimum * 60 if minimum is not None else None,
+                           maximum * 60 if maximum is not None else None
+    )
+
+def exclude_by_time(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Optional[float]=None) -> pd.DataFrame:
+    """Exclude parkrun results within a finishing time range.
+
+    The supplied time boundaries are inclusive. Times are
+    specified in minutes and converted to seconds internally.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        minimum (Optional[float]): Minimum finishing time in minutes defining
+            the exclusion range.
+        maximum (Optional[float]): Maximum finishing time in minutes defining
+            the exclusion range.
+
+    Returns:
+        results (pd.DataFrame): A copy of the DataFrame excluding results
+            within the specified finishing time range.
+
+    Examples:
+        >>> exclude_times(df, minimum=20, maximum=25)
+        >>> exclude_times(df, maximum=20)
+        >>> exclude_times(df, minimum=30)
+    """
+    return exclude_by_range(df,
+                            "time_seconds",
+                            minimum * 60 if minimum is not None else None,
+                            maximum * 60 if maximum is not None else None
+    )
+
 
 def filter_parkruns(
     df: pd.DataFrame,
@@ -721,6 +779,8 @@ def filter_parkruns(
     max_position: Optional[int]=None,
     min_age_grade: Optional[float]=None,
     max_age_grade: Optional[float]=None,
+    min_time: Optional[float]=None,
+    max_time: Optional[float]=None,
     pb: Optional[bool]=None,
     exclude_events: Union[str, list[str], None]=None,
     exclude_countries: Union[Countries, list[Countries], None]=None,
@@ -738,6 +798,8 @@ def filter_parkruns(
     exclude_max_position: Optional[int]=None,
     exclude_min_age_grade: Optional[float]=None,
     exclude_max_age_grade: Optional[float]=None,
+    exclude_min_time: Optional[float]=None,
+    exclude_max_time: Optional[float]=None
 ) -> pd.DataFrame:
     """
     Apply multiple optional filters and exclusions to a parkrun results dataframe.
@@ -802,6 +864,8 @@ def filter_parkruns(
     result = exclude_by_position(result, exclude_min_position, exclude_max_position)
 
     # Time
+    result = filter_by_time(result, minimum=min_time, maximum=max_time)
+    result = exclude_by_time(result, minimum=exclude_min_time, maximum=exclude_max_time)
 
     # Age grade
     result = filter_by_age_grade(result, min_age_grade, max_age_grade)

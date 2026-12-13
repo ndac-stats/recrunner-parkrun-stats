@@ -1,11 +1,14 @@
+from datetime import date
 import json
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Union, Iterable
 
 import pandas as pd
 
 from .config import AppConfig, ParsingConfig
 from .parkrun_types import COUNTRY_CODES, Countries, ParkrunID
+
+FilterValue = Optional[Union[str, int, float, Iterable, Countries]]
 
 
 class ParkrunAnalysis:
@@ -182,75 +185,518 @@ class ParkrunAnalysis:
         return self.events.copy()
 
 
-def filter_by_countries(df: pd.DataFrame, countries: list[Countries]) -> pd.DataFrame:
-    return df[df["country"].isin(countries)]
+# General Filter Functions
+## Include Filters
+def filter_by_values(
+    df: pd.DataFrame,
+    column: str,
+    values: FilterValue
+) -> pd.DataFrame:
+    """Filter a DataFrame by one or more values in a column.
 
-def filter_by_not_countries(df: pd.DataFrame, countries: list[Countries]) -> pd.DataFrame:
-    return df[~df["country"].isin(countries)]
+    Args:
+        df (pd.DataFrame): DataFrame to filter.
+        column (str): Name of the column to filter.
+        values (FilterValue): Single value or iterable of values to include.
+            If None, no filtering is applied.
 
-def filter_by_events(df: pd.DataFrame, events: list[str]) -> pd.DataFrame:
-    return df[df["event"].isin(events)]
+    Returns:
+        results (pd.DataFrame): A copy of the DataFrame containing only
+        rows matching the specified values.
 
-def filter_by_not_events(df: pd.DataFrame, events: list[str]) -> pd.DataFrame:
-    return df[~df["event"].isin(events)]
+    Examples:
+        >>> filter_by_values(df, "event", "Carisbrooke")
+        >>> filter_by_values(df, "event", ["Carisbrooke", "Largs Bay"])
+    """
+    if values is None:
+        return df.copy()
 
-def filter_by_athletes(df: pd.DataFrame, athletes: list[str]) -> pd.DataFrame:
-    return df[df["display_name"].isin(athletes)]
+    if isinstance(values, (str, int, float)):
+        values = [values]
 
-def filter_by_not_athletes(df: pd.DataFrame, athletes: list[str]) -> pd.DataFrame:
-    return df[~df["display_name"].isin(athletes)]
+    return df[df[column].isin(values)].copy()
 
-def filter_by_athlete_ids(df: pd.DataFrame, athletes: list[ParkrunID]) -> pd.DataFrame:
-    return df[df["parkrun_id"].isin(athletes)]
+def filter_by_range(
+    df: pd.DataFrame,
+    column: str,
+    minimum: Optional[FilterValue]=None,
+    maximum: Optional[FilterValue]=None
+) -> pd.DataFrame:
+    """Filter a DataFrame using minimum and maximum values.
 
-def filter_by_not_athlete_ids(df: pd.DataFrame, athletes: list[ParkrunID]) -> pd.DataFrame:
-    return df[~df["parkrun_id"].isin(athletes)]
+    The boundaries are inclusive.
 
-def filter_by_parkrun_join_date_period(df: pd.DataFrame, period_start: str, period_end: str) -> pd.DataFrame:
-    period_start_day, period_start_month, period_start_year = period_start.split("/")
-    period_end_day, period_end_month, period_end_year = period_end.split("/")
-    # TODO: validation of date
+    Args:
+        df (pd.DataFrame): DataFrame to filter.
+        column (str): Name of the numeric or date column to filter.
+        minimum (Optional[FilterValue]): Minimum allowed value. If None, no lower
+            boundary is applied.
+        maximum (Optional[FilterValue]): Maximum allowed value. If None, no upper
+            boundary is applied.
 
-    return df[df["parkrun_join_date"].between(
-        f"{period_start_year}-{period_start_month}-{period_start_day}",
-        f"{period_end_year}-{period_end_month}-{period_end_day}"
-    )]
+    Returns:
+        results (pd.DataFrame): A copy of the DataFrame containing rows within the
+        specified range.
 
-def filter_by_not_parkrun_join_date_period(df: pd.DataFrame, period_start: str, period_end: str) -> pd.DataFrame:
-    period_start_day, period_start_month, period_start_year = period_start.split("/")
-    period_end_day, period_end_month, period_end_year = period_end.split("/")
-    # TODO: validation of date
+    Examples:
+        >>> filter_by_range(df, "time_seconds", 1200, 1800)
+        >>> filter_by_range(df, "age_grade", minimum=80)
+    """
+    result = df.copy()
 
-    return df[~df["parkrun_join_date"].between(
-        f"{period_start_year}-{period_start_month}-{period_start_day}",
-        f"{period_end_year}-{period_end_month}-{period_end_day}"
-    )]
+    if minimum is not None:
+        result = result[result[column] >= minimum]
 
-def sort_by_parkrun_join_date(df: pd.DataFrame, oldest_to_newest=True) -> pd.DataFrame:
-    return df.sort_values(by="parkrun_join_date", ascending=oldest_to_newest)
+    if maximum is not None:
+        result = result[result[column] <= maximum]
 
-def filter_by_run_date_period(df: pd.DataFrame, period_start: str, period_end: str) -> pd.DataFrame:
-    period_start_day, period_start_month, period_start_year = period_start.split("/")
-    period_end_day, period_end_month, period_end_year = period_end.split("/")
-    # TODO: validation of date
+    return result
 
-    return df[df["run_date"].between(
-        f"{period_start_year}-{period_start_month}-{period_start_day}",
-        f"{period_end_year}-{period_end_month}-{period_end_day}"
-    )]
+def filter_by_date(
+    df: pd.DataFrame,
+    column: str,
+    start_date: Optional[date]=None,
+    end_date: Optional[date]=None
+) -> pd.DataFrame:
+    """Filter parkrun results by date.
 
-def filter_by_not_run_date_period(df: pd.DataFrame, period_start: str, period_end: str) -> pd.DataFrame:
-    period_start_day, period_start_month, period_start_year = period_start.split("/")
-    period_end_day, period_end_month, period_end_year = period_end.split("/")
-    # TODO: validation of date
+    The date boundaries are inclusive.
 
-    return df[~df["run_date"].between(
-        f"{period_start_year}-{period_start_month}-{period_start_day}",
-        f"{period_end_year}-{period_end_month}-{period_end_day}"
-    )]
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        start_date (datetime.date): Earliest date to include. Defaults to oldest date in DataFrame.
+        end_date (datetime.date): Latest date to include. Defaults to newest date in DataFrame.
 
-def sort_by_run_date(df: pd.DataFrame, oldest_to_newest=True) -> pd.DataFrame:
-    return df.sort_values(by="run_date", ascending=oldest_to_newest)
+    Returns:
+        results (pd.DataFrame): A copy of the DataFrame containing
+        results within the specified date range.
+
+    Examples:
+        >>> from datetime import date
+        >>> filter_by_date(df, date(2025, 1, 1), date(2025, 12, 31))
+    """
+    filter_start_date = start_date if start_date else df[column].min()
+    filter_end_date = end_date if end_date else df[column].max()
+    return df[df[column].between(filter_start_date, filter_end_date)]
+
+## Exclude Filters
+def exclude_by_values(
+    df: pd.DataFrame,
+    column: str,
+    values: FilterValue
+) -> pd.DataFrame:
+    """Exclude rows matching one or more values in a column.
+
+    Args:
+        df (pd.DataFrame): DataFrame to filter.
+        column (str): Name of the column to check.
+        values (FilterValue): Single value or iterable of values to exclude.
+            If None, no filtering is applied.
+
+    Returns:
+        results (pd.DataFrame): A copy of the DataFrame excluding rows matching
+        the specified values.
+
+    Examples:
+        >>> exclude_by_values(df, "event", "Carisbrooke")
+        >>> exclude_by_values(df, "event", ["Carisbrooke", "Largs Bay"])
+    """
+    if values is None:
+        return df.copy()
+
+    if isinstance(values, (str, int, float)):
+        values = [values]
+
+    return df[~df[column].isin(values)].copy()
+
+def exclude_by_range(
+    df: pd.DataFrame,
+    column: str,
+    minimum: Optional[FilterValue]=None,
+    maximum: Optional[FilterValue]=None
+) -> pd.DataFrame:
+    """Exclude rows within a specified numeric or date range.
+
+    Values between the boundaries are excluded, with the
+    boundaries themselves also excluded.
+
+    Args:
+        df (pd.DataFrame): DataFrame to filter.
+        column (str): Name of the column to check.
+        minimum (Optional[FilterValue]): Lower boundary of the excluded range.
+            If None, no lower boundary is applied.
+        maximum (Optional[FilterValue]): Upper boundary of the excluded range.
+            If None, no upper boundary is applied.
+
+    Returns:
+        results (pd.DataFrame): A copy of the DataFrame excluding rows within
+        the specified range.
+
+    Examples:
+        >>> exclude_by_range(df, "time_seconds", 1200, 1800)
+        >>> exclude_by_range(df, "age_grade", minimum=80)
+    """
+    result = df.copy()
+
+    if minimum is not None:
+        result = result[result[column] < minimum]
+
+    if maximum is not None:
+        result = result[result[column] > maximum]
+
+    return result
+
+def exclude_by_date(
+    df: pd.DataFrame,
+    column: str,
+    start_date: Optional[date]=None,
+    end_date: Optional[date]=None
+) -> pd.DataFrame:
+    """Exclude parkrun results by date.
+    
+    Values between the boundaries are excluded, with the
+    boundaries themselves also excluded.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        start_date (datetime.date): Earliest date to exclude. Defaults to oldest date in DataFrame.
+        end_date (datetime.date): Latest date to exclude. Defaults to newest date in DataFrame.
+
+    Returns:
+        results (pd.DataFrame): A copy of the DataFrame excluding rows within
+        the specified date range.
+
+    Examples:
+        >>> from datetime import date
+        >>> exclude_by_date(df, date(2025, 1, 1), date(2025, 12, 31))
+    """
+    exclude_start_date = start_date if start_date else df[column].min()
+    exclude_end_date = end_date if end_date else df[column].max()
+    return df[~df[column].between(exclude_start_date, exclude_end_date)]
+
+# Location Filters
+def filter_by_country(df: pd.DataFrame, countries: Union[Countries, list[Countries], None]=None) -> pd.DataFrame:
+    """Filter dataframe by country
+
+    Args:
+        df (pd.DataFrame): Dataframe with results and column named "country"
+        countries (Union[Countries, list[Countries], None]): Country name or iterable of
+        country names to filter dataframe by. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): results filtered by countries
+    """
+    return filter_by_values(df, "country", countries)
+
+def exclude_by_country(df: pd.DataFrame, countries: Union[Countries, list[Countries], None]=None) -> pd.DataFrame:
+    """Exclude results from specified countries.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results and column named "country".
+        countries (Union[Countries, list[Countries], None]): Country name or iterable of country names
+            to exclude. Defaults to None.
+
+    Returns:
+        A filtered copy of the DataFrame.
+
+    Examples:
+        >>> exclude_countries(df, [Countries.AUSTRALIA, Countries.NEW_ZEALAND])
+    """
+    return exclude_by_values(df, "country", countries)
+
+def filter_by_event(df: pd.DataFrame, events: Union[str, list[str], None]=None) -> pd.DataFrame:
+    """Filter results by parkrun event name.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        events (Union[str, list[str], None]): Event identifier or iterable of event identifiers
+            to include. Matches the ``event`` column. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+
+    Examples:
+        >>> filter_by_event(df, "Carisbrooke")
+        >>> filter_by_event(df, ["Carisbrooke", "Largs Bay"])
+    """
+    return filter_by_values(df, "event", events)
+
+def exclude_by_event(df: pd.DataFrame, events: Union[str, list[str], None]=None) -> pd.DataFrame:
+    """Exclude results from specified parkrun events.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        events (Union[str, list[str], None]): Event name or iterable of event names
+            to exclude. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return exclude_by_values(df, "event", events)
+
+# Athlete Filters
+def filter_by_athlete(df: pd.DataFrame, athletes: Union[str, list[str], None]=None) -> pd.DataFrame:
+    """Filter results by athlete display name.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        athletes (Union[str, list[str], None]): Athlete display name or iterable of names
+            to include. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return filter_by_values(df, "display_name", athletes)
+
+def exclude_by_athlete(df: pd.DataFrame, athletes: Union[str, list[str], None]=None) -> pd.DataFrame:
+    """Exclude results for specified athletes.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        athletes (Union[str, list[str], None]): Athlete display name or iterable of names
+            to exclude. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return exclude_by_values(df, "display_name", athletes)
+
+def filter_by_first_name(df: pd.DataFrame, first_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+    """Filter results by athlete first name.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        first_names (Union[str, list[str], None]): First name or iterable of first names to include.
+        Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return filter_by_values(df, "first_name", first_names)
+
+def exclude_first_name(df: pd.DataFrame, first_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+    """Exclude results for athletes with specified first name.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        first_names (Union[str, list[str], None]): First name or iterable of first names
+            to exclude. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return exclude_by_values(df, "first_name", first_names)
+
+def filter_by_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+    """Filter results by athlete last name.
+    
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        first_names (Union[str, list[str], None]): Last name or iterable of last names to include.
+        Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return filter_by_values(df, "last_name", last_names)
+
+def exclude_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+    """Exclude results for athletes with specified last name.
+    
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        first_names (Union[str, list[str], None]): Last name or iterable of last names
+            to exclude. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return exclude_by_values(df, "last_name", last_names)
+
+def filter_by_athlete_ids(df: pd.DataFrame, athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None) -> pd.DataFrame:
+    """Filter results by athlete parkrun ID.
+    
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        athlete_ids (Union[ParkrunID, list[ParkrunID], None]): Athlete parkrun ID or iterable of parkrun IDs
+            to include. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return filter_by_values(df, "parkrun_id", athlete_ids)
+
+def exclude_by_athlete_id(df: pd.DataFrame, athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None) -> pd.DataFrame:
+    """Exclude results for specified athlete parkrun IDs.
+    
+        Args:
+            df (pd.DataFrame): DataFrame containing parkrun results.
+            athletes (ParkrunID, list[ParkrunID], None]): Athlete parkrun ID or iterable of parkrun IDs
+                to exclude. Defaults to None.
+    
+        Returns:
+            results (pd.DataFrame): A filtered copy of the DataFrame.
+        """
+    return exclude_by_values(df, "parkrun_id", athlete_ids)
+
+def filter_by_parkrun_join_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:
+    """Filter results by athlete parkrun registration date.
+
+    The date boundaries are inclusive.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        start_date (Optional[date]): Earliest registration date to include.
+        end_date (Optional[date]): Latest registration date to include.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame containing athletes
+        who joined within the specified date range.
+    """
+    return filter_by_date(df, "parkrun_join_date", start_date, end_date)
+
+def exclude_by_parkrun_join_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:
+    """Exclude results by athlete parkrun registration date.
+    
+    The date boundaries are inclusive.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        start_date (Optional[date]): Earliest registration date to exclude.
+        end_date (Optional[date]): Latest registration date to exclude.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame containing athletes
+        who joined outside of the specified date range.
+    """
+    return filter_by_date(df, "parkrun_join_date", start_date, end_date)
+
+# Result Filters
+def filter_by_run_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:
+    """Filter results by parkrun result run date.
+    
+    The date boundaries are inclusive.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        start_date (Optional[date]): Earliest run date to include.
+        end_date (Optional[date]): Latest run date to include.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame containing athlete results
+        within the specified date range.
+    """
+    return filter_by_date(df, "run_date", start_date, end_date)
+
+def exclude_by_run_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:
+    """Exclude results by parkrun result run date.
+        
+    The date boundaries are inclusive.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        start_date (Optional[date]): Earliest run date to exclude.
+        end_date (Optional[date]): Latest run date to exclude.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame containing athlete results
+        outside of the specified date range.
+    """
+    return exclude_by_date(df, "run_date", start_date, end_date)
+
+def filter_by_run_number(df: pd.DataFrame, minimum: Optional[int]=None, maximum: Optional[int]=None) -> pd.DataFrame:
+    """Filter results by parkrun event run number.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        minimum (Optional[int]): Minimum run number to include.
+        maximum (Optional[int]): Maximum run number to include.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return filter_by_range(df, "run_number", minimum, maximum)
+
+def exclude_by_run_number(df: pd.DataFrame, minimum: Optional[int]=None, maximum: Optional[int]=None) -> pd.DataFrame:
+    """Exclude results by parkrun event run number.
+    
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        minimum (Optional[int]): Minimum run number to exclude.
+        maximum (Optional[int]): Maximum run number to exclude.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return exclude_by_range(df, "run_number", minimum, maximum)
+
+def filter_by_position(df: pd.DataFrame, minimum: Optional[int]=None, maximum: Optional[int]=None) -> pd.DataFrame:
+    """Filter results by parkrun event run number.
+    
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        minimum (Optional[int]): Minimum position to include.
+        maximum (Optional[int]): Maximum position to include.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return filter_by_range(df, "position", minimum, maximum)
+
+def exclude_by_position(df: pd.DataFrame, minimum: Optional[int]=None, maximum: Optional[int]=None) -> pd.DataFrame:
+    """Exclude results by parkrun result position.
+        
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        minimum (Optional[int]): Minimum position to exclude.
+        maximum (Optional[int]): Maximum position to exclude.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return exclude_by_range(df, "position", minimum, maximum)
+
+def filter_by_age_grade(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Optional[float]=None) -> pd.DataFrame:
+    """Filter results by parkrun age grade.
+        
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        minimum (Optional[float]): Minimum age grade to include.
+        maximum (Optional[float]): Maximum age grade to include.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return filter_by_range(df, "age_grade", minimum, maximum)
+
+def exclude_by_age_grade(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Optional[float]=None) -> pd.DataFrame:
+    """Exclude results by parkrun result age grade.
+            
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        minimum (Optional[float]): Minimum age grade to exclude.
+        maximum (Optional[float]): Maximum age grade to exclude.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return exclude_by_range(df, "age_grade", minimum, maximum)
+
+def filter_by_pb(df: pd.DataFrame, pb: Optional[bool]=None) -> pd.DataFrame:
+    """Filter results by personal best status.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        pb (Optional[bool]): Personal best status to include. True returns PBs,
+            False returns non-PBs, and None disables the filter.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    if pb is None:
+        return df.copy()
+
+    return df[df["pb"] == pb].copy()
 
 
 if __name__ == "__main__":

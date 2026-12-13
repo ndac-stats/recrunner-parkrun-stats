@@ -20,8 +20,8 @@ class WebsiteConfig:
 
 @dataclass(frozen=True)
 class RequestConfig:
-    min_delay: float = 12.0
-    max_delay: float = 16.0
+    min_delay: int = 12
+    max_delay: int = 16
 
 
 @dataclass(frozen=True)

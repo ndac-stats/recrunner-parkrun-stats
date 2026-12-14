@@ -10,9 +10,7 @@ def get_milestones(df: pd.DataFrame, milestones: list[int]):
 
     Each row in df represents one parkrun result.
     """
-    # Work with a copy
     results = df.copy()
-
 
     # Sort chronologically for each athlete
     results = results.sort_values(
@@ -38,32 +36,39 @@ def get_milestones(df: pd.DataFrame, milestones: list[int]):
         "run_date",
     ]
 
-    return milestone_results[columns].reset_index(
-        drop=True
-    )
+    return milestone_results[columns].reset_index(drop=True)
 
 
-def get_monthly_milestones(
+def get_latest_milestones(
     df: pd.DataFrame,
-    year: int,
-    month: int,
     analysis_config: AnalysisConfig
 ):
     """
-    Return athletes who achieved a milestone
-    during a specific calendar month.
+    Return the latest milestone achieved by each athlete,
+    irrespective of year or month.
+
+    Athletes who have not achieved a milestone are excluded.
     """
 
-    results = get_milestones(df, analysis_config.milestones)
+    results = get_milestones(
+        df,
+        analysis_config.milestones
+    )
 
-    monthly_results = results[
-        (results["run_date"].dt.year == year)
-        & (results["run_date"].dt.month == month)
-    ].copy()
+    if results.empty:
+        return results
 
-    return monthly_results.sort_values(
+    # Keep only the highest milestone achieved by each athlete
+    latest_results = (
+        results.sort_values("run_count")
+        .groupby("parkrun_id", as_index=False)
+        .tail(1)
+    )
+
+    return latest_results.sort_values(
         ["run_count", "display_name"]
     ).reset_index(drop=True)
+
 
 if __name__ == "__main__":
     import argparse
@@ -72,24 +77,8 @@ if __name__ == "__main__":
 
     from . import CONFIG, ParkrunAnalysis
 
-
     parser = argparse.ArgumentParser(
-        description="Find monthly parkrun milestones"
-    )
-
-    parser.add_argument(
-        "--year",
-        type=int,
-        required=True,
-        help="Year to filter milestones to"
-    )
-
-    parser.add_argument(
-        "--month",
-        type=int,
-        required=True,
-        choices=range(1, 13),
-        help="Month to filter milestones to"
+        description="Find the latest parkrun milestones"
     )
 
     parser.add_argument(
@@ -110,48 +99,50 @@ if __name__ == "__main__":
 
     df = analysis.get_dataframe()
 
-    # Find monthly milestones
-    milestones = get_monthly_milestones(
+    # Find the latest milestone for each athlete
+    milestones = get_latest_milestones(
         df,
-        year=args.year,
-        month=args.month,
         analysis_config=CONFIG.analysis
     )
 
     # Display results
     if not args.text and not args.json:
-        logger.warning("--text and --json not specified, no actions taken. Exiting...")
-    if args.text:
-        if milestones.empty:
-            logger.info(f"No milestones achieved in {args.year}-{args.month:02d}")
+        logger.warning(
+            "--text and --json not specified, no actions taken. Exiting..."
+        )
 
-        else:
-            logger.info(f"Parkrun milestones for {args.year}-{args.month:02d}")
+    if args.text and not milestones.empty:
+        logger.info("Latest parkrun milestones")
 
-            for _, row in milestones.iterrows():
-                logger.info(
-                    f"{row['display_name']:<25} "
-                    f"{row['run_count']:>3} runs  "
-                )
+        for _, row in milestones.iterrows():
+            logger.info(
+                f"{row['display_name']:<25} "
+                f"{row['run_count']:>3} runs  "
+            )
 
-            logger.info(f"Total milestones achieved: {len(milestones)}")
+        logger.info(
+            f"Total milestones achieved: {len(milestones)}"
+        )
 
-    if args.json:
-        output_columns = [
-            "parkrun_id",
-            "display_name",
-            "run_count",
-        ]
-        
+    if args.json and not milestones.empty:
         output_df = milestones.copy()
-        output_df["run_date"] = output_df["run_date"].dt.strftime(CONFIG.parsing.date_format)
+
+        output_df["run_date"] = (
+            output_df["run_date"]
+            .dt.strftime(CONFIG.parsing.date_format)
+        )
 
         json_str = output_df.to_json(
             orient="records",
             indent=CONFIG.storage.json_indent,
         ).replace(r"\/", "/")
 
-        with open(CONFIG.storage.milestones_file, mode="w") as milestone_fp:
+        with open(
+            CONFIG.storage.milestones_file,
+            mode="w"
+        ) as milestone_fp:
             milestone_fp.write(json_str)
 
-        logger.info(f"JSON report saved to: {CONFIG.storage.milestones_file}")
+        logger.info(
+            f"JSON report saved to: {CONFIG.storage.milestones_file}"
+        )

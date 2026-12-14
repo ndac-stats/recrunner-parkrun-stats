@@ -19,6 +19,7 @@ class ParkrunAnalysis:
         events_file: Optional[Path]=None,
         events_override_file: Optional[Path]=None,
         athletes_file: Optional[Path]=None,
+        include_junior_data: bool=False
     ):
         parsing_config = app_config.parsing
         storage_config = app_config.storage
@@ -35,6 +36,7 @@ class ParkrunAnalysis:
 
         self.df = self._build_dataframe()
 
+        self.df = self.df[self.df["series_id"] != 2]
 
     @staticmethod
     def _load_json(filename: Path):

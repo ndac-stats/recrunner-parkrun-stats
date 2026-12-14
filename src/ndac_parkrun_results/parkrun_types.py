@@ -14,6 +14,7 @@ class Parkrunner:
     first_name: str
     last_name: str
     display_name: str
+    gender: str
     parkrun_join_date: date
     active: bool
 
@@ -37,6 +38,7 @@ class Parkrunner:
             "first_name": self.first_name,
             "last_name": self.last_name,
             "display_name": self.display_name,
+            "gender": self.gender,
             "parkrun_join_date": self.parkrun_join_date.strftime(parsing_config.date_format),
             "active": self.active
         }

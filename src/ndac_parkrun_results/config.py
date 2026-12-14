@@ -20,8 +20,8 @@ class WebsiteConfig:
 
 @dataclass(frozen=True)
 class RequestConfig:
-    min_delay: int = 12
-    max_delay: int = 16
+    min_delay: int = 15
+    max_delay: int = 20
 
 
 @dataclass(frozen=True)
@@ -42,7 +42,7 @@ class ParsingConfig:
 
 @dataclass(frozen=True)
 class AnalysisConfig:
-    milestones: list[int] = field(default_factory=lambda: [25, 182] + [milestone for milestone in range(50, 1000, 50)])
+    milestones: list[int] = field(default_factory=lambda: [25] + [milestone for milestone in range(50, 1000, 50)])
 
 
 @dataclass(frozen=True)

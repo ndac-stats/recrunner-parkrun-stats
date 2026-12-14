@@ -3,6 +3,7 @@ export interface Athlete {
   first_name: string;
   last_name: string;
   display_name: string;
+  gender: string;
   parkrun_join_date: string;
   active: boolean;
 }

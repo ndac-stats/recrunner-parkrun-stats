@@ -1,4 +1,4 @@
-from math import radians, sin, cos, asin, sqrt
+from math import asin, cos, radians, sin, sqrt
 
 
 def haversine_distance(
@@ -16,16 +16,11 @@ def haversine_distance(
 
     earth_radius_km = 6371.0088
 
-    lat1, lon1, lat2, lon2 = map(
-        radians, [lat1, lon1, lat2, lon2]
-    )
+    lat1, lon1, lat2, lon2 = map(radians, [lat1, lon1, lat2, lon2])
 
     dlat = lat2 - lat1
     dlon = lon2 - lon1
 
-    a = (
-        sin(dlat / 2) ** 2
-        + cos(lat1) * cos(lat2) * sin(dlon / 2) ** 2
-    )
+    a = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2) ** 2
 
     return 2 * earth_radius_km * asin(sqrt(a))

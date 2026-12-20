@@ -8,6 +8,7 @@ from .config import ParsingConfig
 type ParkrunID = str
 type ParkrunnerResultHistory = list[ParkrunResult]
 
+
 @dataclass
 class Parkrunner:
     parkrun_id: ParkrunID
@@ -26,9 +27,7 @@ class Parkrunner:
 
         # Convert ISO date string to date object
         if isinstance(data["parkrun_join_date"], str):
-            data["parkrun_join_date"] = date.fromisoformat(
-                data["parkrun_join_date"]
-            )
+            data["parkrun_join_date"] = date.fromisoformat(data["parkrun_join_date"])
 
         return cls(**data)
 
@@ -39,8 +38,10 @@ class Parkrunner:
             "last_name": self.last_name,
             "display_name": self.display_name,
             "gender": self.gender,
-            "parkrun_join_date": self.parkrun_join_date.strftime(parsing_config.date_format),
-            "active": self.active
+            "parkrun_join_date": self.parkrun_join_date.strftime(
+                parsing_config.date_format
+            ),
+            "active": self.active,
         }
 
 
@@ -69,9 +70,7 @@ class ParkrunResult:
         if isinstance(data["time_seconds"], str):
             parts = data["time_seconds"].split(":")
             data["time_seconds"] = (
-                int(parts[0]) * 3600
-                + int(parts[1]) * 60
-                + int(parts[2])
+                int(parts[0]) * 3600 + int(parts[1]) * 60 + int(parts[2])
             )
 
         return cls(**data)
@@ -87,7 +86,7 @@ class ParkrunResult:
             "position": self.position,
             "time_seconds": self.time_seconds,
             "age_grade": self.age_grade,
-            "pb": self.pb
+            "pb": self.pb,
         }
 
     @property
@@ -98,6 +97,7 @@ class ParkrunResult:
         minutes, seconds = divmod(remainder, 60)
 
         return f"{hours:02}:{minutes:02}:{seconds:02}"
+
 
 class Countries(StrEnum):
     WORLD = auto()
@@ -122,6 +122,7 @@ class Countries(StrEnum):
     UK = auto()
     USA = auto()
 
+
 COUNTRY_CODES = {
     0: Countries.WORLD,
     3: Countries.AUSTRALIA,
@@ -145,6 +146,7 @@ COUNTRY_CODES = {
     97: Countries.UK,
     98: Countries.USA,
 }
+
 
 class AustralianStates(StrEnum):
     NSW = "New South Wales"

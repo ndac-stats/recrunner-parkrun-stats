@@ -1,8 +1,7 @@
 """Calculate the average parkrun location visited."""
 
-from datetime import date
 import json
-from typing import Optional
+from datetime import date
 
 import pandas as pd
 from loguru import logger
@@ -51,8 +50,8 @@ def _calculate_weighted_location(df: pd.DataFrame) -> dict:
 def calculate_average_location(
     df: pd.DataFrame,
     analysis_config: AnalysisConfig,
-    start_date: Optional[date] = None,
-    end_date: Optional[date] = None,
+    start_date: date | None = None,
+    end_date: date | None = None,
 ) -> dict:
     """
     Calculate average geographic locations of parkruns attended.
@@ -141,7 +140,6 @@ def print_average_location(result: dict):
     }
 
     for weighting, label in weighting_labels.items():
-
         location = result[weighting]
 
         print(f"\n{label} Average Location")
@@ -150,12 +148,9 @@ def print_average_location(result: dict):
         print(f"Latitude:           {location['latitude']:.6f}")
         print(f"Longitude:          {location['longitude']:.6f}")
 
-        print(f"\nNearest Parkrun Event")
+        print("\nNearest Parkrun Event")
         print(f"Event:              {location['nearest_event']}")
-        print(
-            f"Distance:           "
-            f"{location['nearest_distance_km']:.2f} km"
-        )
+        print(f"Distance:           {location['nearest_distance_km']:.2f} km")
 
         print(
             "\nGoogle Maps: "
@@ -164,10 +159,7 @@ def print_average_location(result: dict):
         )
 
 
-def save_average_location(
-    result: dict,
-    storage: StorageConfig
-):
+def save_average_location(result: dict, storage: StorageConfig):
     """
     Save average parkrun location results to a JSON file.
 
@@ -201,6 +193,7 @@ def save_average_location(
 
     logger.success(f"Results saved to {storage.nearest_event_file}")
 
+
 if __name__ == "__main__":
     import argparse
     from datetime import datetime
@@ -209,32 +202,26 @@ if __name__ == "__main__":
 
     from . import CONFIG, ParkrunAnalysis
 
-    parser = argparse.ArgumentParser(
-        description="Find the average attended event"
+    parser = argparse.ArgumentParser(description="Find the average attended event")
+
+    parser.add_argument(
+        "--json", action="store_true", help="Generate json output of average events"
     )
 
     parser.add_argument(
-        "--json",
-        action="store_true",
-        help="Generate json output of average events"
-    )
-
-    parser.add_argument(
-        "--text",
-        action="store_true",
-        help="Generate console output of average events"
+        "--text", action="store_true", help="Generate console output of average events"
     )
 
     parser.add_argument(
         "--start-date",
         type=lambda s: datetime.strptime(s, CONFIG.parsing.date_format),
-        help="Start date of the period to calculate the average location"
+        help="Start date of the period to calculate the average location",
     )
 
     parser.add_argument(
         "--end-date",
         type=lambda s: datetime.strptime(s, CONFIG.parsing.date_format),
-        help="Start date of the period to calculate the average location"
+        help="Start date of the period to calculate the average location",
     )
 
     args = parser.parse_args()
@@ -248,15 +235,12 @@ if __name__ == "__main__":
         df,
         analysis_config=CONFIG.analysis,
         start_date=args.start_date,
-        end_date=args.end_date
+        end_date=args.end_date,
     )
-
 
     # Display results
     if not args.text and not args.json:
-        logger.warning(
-            "--text and --json not specified, no actions taken. Exiting..."
-        )
+        logger.warning("--text and --json not specified, no actions taken. Exiting...")
 
     if args.text:
         print_average_location(avg_location)

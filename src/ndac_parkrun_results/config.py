@@ -1,12 +1,12 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 
-
 # Project paths
 ROOT = Path(__file__).resolve().parents[2]
 WEBSITE_DATA_DIR = ROOT / "website" / "src" / "data"
 PYTHON_DATA_DIR = ROOT / "src" / "ndac_parkrun_results" / "data"
 STATS_DIR = WEBSITE_DATA_DIR / "statistics"
+
 
 @dataclass(frozen=True)
 class WebsiteConfig:
@@ -14,9 +14,11 @@ class WebsiteConfig:
     results_path: str = "all"
     timeout: int = 35
 
-    headers: dict[str, str] = field(default_factory=lambda: {
-        "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/116.0"
-    })
+    headers: dict[str, str] = field(
+        default_factory=lambda: {
+            "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/116.0"
+        }
+    )
 
 
 @dataclass(frozen=True)
@@ -37,7 +39,9 @@ class StorageConfig:
     results_file: Path = WEBSITE_DATA_DIR / "results.json"
     events_file: Path = WEBSITE_DATA_DIR / "events.json"
     events_override_file: Path = WEBSITE_DATA_DIR / "events-override.json"
-    australian_states_file: Path = PYTHON_DATA_DIR / "australian_states" / "STE_2026_AUST_GDA2020.shp"
+    australian_states_file: Path = (
+        PYTHON_DATA_DIR / "australian_states" / "STE_2026_AUST_GDA2020.shp"
+    )
 
     # statistic files
     milestones_file: Path = STATS_DIR / "milestones.json"
@@ -51,7 +55,9 @@ class ParsingConfig:
 
 @dataclass(frozen=True)
 class AnalysisConfig:
-    milestones: list[int] = field(default_factory=lambda: [25] + [milestone for milestone in range(50, 1000, 50)])
+    milestones: list[int] = field(
+        default_factory=lambda: [25] + [milestone for milestone in range(50, 1000, 50)]
+    )
 
 
 @dataclass(frozen=True)

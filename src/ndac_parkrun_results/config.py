@@ -29,14 +29,19 @@ class RequestConfig:
 
 @dataclass(frozen=True)
 class StorageConfig:
+    json_indent: int = 4
+    ensure_ascii: bool = False
+
+    # data source files
     athletes_file: Path = WEBSITE_DATA_DIR / "athletes.json"
     results_file: Path = WEBSITE_DATA_DIR / "results.json"
     events_file: Path = WEBSITE_DATA_DIR / "events.json"
     events_override_file: Path = WEBSITE_DATA_DIR / "events-override.json"
-    milestones_file: Path = STATS_DIR / "milestones.json"
     australian_states_file: Path = PYTHON_DATA_DIR / "australian_states" / "STE_2026_AUST_GDA2020.shp"
-    json_indent: int = 4
-    ensure_ascii: bool = False
+
+    # statistic files
+    milestones_file: Path = STATS_DIR / "milestones.json"
+    nearest_event_file: Path = STATS_DIR / "nearest_event.json"
 
 
 @dataclass(frozen=True)

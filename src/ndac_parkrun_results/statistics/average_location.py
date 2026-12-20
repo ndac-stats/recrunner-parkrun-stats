@@ -1,12 +1,15 @@
 """Calculate the average parkrun location visited"""
 from datetime import date
+import json
 from typing import Optional
+from pathlib import Path
 
 from loguru import logger
 import pandas as pd
 
 from . import (
     AnalysisConfig,
+    StorageConfig,
     filter_parkruns,
     haversine_distance,
 )
@@ -123,6 +126,35 @@ def print_average_location(result: dict):
         f"{result['average_latitude']},{result['average_longitude']}"
     )
 
+def save_average_location(
+    result: dict,
+    storage: StorageConfig
+):
+    """
+    Save average parkrun location results to a JSON file.
+
+    Args:
+        result: Dictionary returned by calculate_average_location().
+        output_file: Destination JSON file.
+    """
+
+    if result is None:
+        logger.warning("No results to save.")
+        return
+
+    # Ensure output directory exists
+    storage.nearest_event_file.parent.mkdir(parents=True, exist_ok=True)
+
+    # Write JSON file
+    with storage.nearest_event_file.open("w", encoding="utf-8") as file:
+        json.dump(
+            result,
+            file,
+            indent=storage.json_indent,
+            ensure_ascii=storage.ensure_ascii,
+        )
+
+    logger.success(f"Results saved to {storage.nearest_event_file}")
 
 if __name__ == "__main__":
     import argparse
@@ -146,6 +178,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Generate console output of NENDY events"
     )
+    # TODO: add options to pass in date and weighting args
 
     args = parser.parse_args()
 
@@ -169,26 +202,5 @@ if __name__ == "__main__":
     if args.text:
         print_average_location(avg_location)
 
-    exit()
-    if args.json and not milestones.empty:
-        output_df = milestones.copy()
-
-        output_df["run_date"] = (
-            output_df["run_date"]
-            .dt.strftime(CONFIG.parsing.date_format)
-        )
-
-        json_str = output_df.to_json(
-            orient="records",
-            indent=CONFIG.storage.json_indent,
-        ).replace(r"\/", "/")
-
-        with open(
-            CONFIG.storage.milestones_file,
-            mode="w"
-        ) as milestone_fp:
-            milestone_fp.write(json_str)
-
-        logger.info(
-            f"JSON report saved to: {CONFIG.storage.milestones_file}"
-        )
+    if args.json:
+        save_average_location(avg_location, CONFIG.storage)

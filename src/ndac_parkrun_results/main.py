@@ -12,7 +12,7 @@ from .storage import read_athletes, update_athlete_results
 
 def main():
     athletes = read_athletes(CONFIG.storage)
-    session = create_session(CONFIG.website)
+    session = create_session(CONFIG.website, CONFIG.requests)
 
     active_athletes = []
     for athlete in athletes:

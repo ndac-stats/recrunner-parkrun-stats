@@ -1,24 +1,42 @@
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from .config import AppConfig, WebsiteConfig
+from .config import AppConfig, RequestConfig, WebsiteConfig
 from .parkrun_types import Parkrunner, ParkrunnerResultHistory
 from .parser import parse_results
 
 
-def create_session(config: WebsiteConfig) -> requests.Session:
+def create_session(website_config: WebsiteConfig,
+                   request_config: RequestConfig) -> requests.Session:
     """Create a configured HTTP session
 
     Args:
-        config (WebsiteConfig): website configuration
+        website_config (WebsiteConfig): website configuration
+        request_config (RequestConfig): request configuration
 
     Returns:
         requests.Session: an active and configured requests session
     """
     session = requests.Session()
-    session.headers.update(config.headers)
+    session.headers.update(website_config.headers)
+
+    retry_strategy = Retry(
+        total=request_config.retry_count,
+        backoff_factor=request_config.backoff_factor,
+        backoff_jitter=request_config.max_delay,
+        status_forcelist=[405, 429, 500, 502, 503, 504],
+        allowed_methods=["GET"],
+        respect_retry_after_header=True,
+    )
+
+    adapter = HTTPAdapter(max_retries=retry_strategy)
+
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
 
     return session
 

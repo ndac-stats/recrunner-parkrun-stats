@@ -7,7 +7,7 @@ import geopandas as gpd
 import pandas as pd
 
 from .config import AppConfig, ParsingConfig, StorageConfig
-from .parkrun_types import COUNTRY_CODES, Countries, ParkrunID
+from .parkrun_types import AustralianStates, COUNTRY_CODES, Countries, ParkrunID
 
 FilterValue = Optional[Union[str, int, float, Iterable, Countries]]
 
@@ -513,6 +513,35 @@ def exclude_by_event(df: pd.DataFrame, events: Union[str, list[str], None]=None)
     """
     return exclude_by_values(df, "event", events)
 
+def filter_by_australian_state(df: pd.DataFrame, states: Union[AustralianStates, list[AustralianStates], None]=None) -> pd.DataFrame:
+    """Filter dataframe by Australian State/Territory
+
+    Args:
+        df (pd.DataFrame): Dataframe with results and column named "state"
+        countries (Union[AustralianStates, list[AustralianStates], None]): State name or iterable of
+        state names to filter dataframe by. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): results filtered by state
+    """
+    return filter_by_values(df, "state", states)
+
+def exclude_by_australian_state(df: pd.DataFrame, states: Union[AustralianStates, list[AustralianStates], None]=None) -> pd.DataFrame:
+    """Exclude results from specified Australian states/territories.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results and column named "state".
+        countries (Union[AustralianStates, list[AustralianStates], None]): State name or iterable of state names
+            to exclude. Defaults to None.
+
+    Returns:
+        A filtered copy of the DataFrame.
+
+    Examples:
+        >>> exclude_by_australian_state(df, [AustralianStates.NSW, AustralianStates.VIC])
+    """
+    return exclude_by_values(df, "state", states)
+
 # Athlete Filters
 def filter_by_athlete(df: pd.DataFrame, athletes: Union[str, list[str], None]=None) -> pd.DataFrame:
     """Filter results by athlete display name.
@@ -840,6 +869,7 @@ def filter_parkruns(
     df: pd.DataFrame,
     events: Union[str, list[str], None]=None,
     countries: Union[Countries, list[Countries], None]=None,
+    states: Union[AustralianStates, list[AustralianStates], None]=None,
     athletes: Union[str, list[str], None]=None,
     first_names: Union[str, list[str], None]=None,
     last_names: Union[str, list[str], None]=None,
@@ -859,6 +889,7 @@ def filter_parkruns(
     pb: Optional[bool]=None,
     exclude_events: Union[str, list[str], None]=None,
     exclude_countries: Union[Countries, list[Countries], None]=None,
+    exclude_states: Union[AustralianStates, list[AustralianStates], None]=None,
     exclude_athletes: Union[str, list[str], None]=None,
     exclude_first_names: Union[str, list[str], None]=None,
     exclude_last_names: Union[str, list[str], None]=None,
@@ -908,6 +939,10 @@ def filter_parkruns(
     # Country
     result = filter_by_country(result, countries)
     result = exclude_by_country(result, exclude_countries)
+
+    # Australian State/Territory
+    result = filter_by_australian_state(result, states)
+    result = exclude_by_australian_state(result, exclude_states)
 
     # Athlete
     result = filter_by_athlete(result, athletes)

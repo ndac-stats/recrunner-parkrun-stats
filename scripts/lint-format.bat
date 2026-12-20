@@ -16,11 +16,10 @@ pause
 exit /b 0
 
 :error
-echo.
 echo ERROR: Something went wrong. Process stopped.
 pause
 exit /b 1
 
 :log_heading
-call :log_heading "%~1"
+echo " === %~1 === "
 exit /b 0

@@ -45,5 +45,5 @@ pause
 exit /b 1
 
 :log_heading
-call :log_heading "%~1"
+echo " === %~1 === "
 exit /b 0

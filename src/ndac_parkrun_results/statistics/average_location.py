@@ -163,19 +163,19 @@ if __name__ == "__main__":
     from . import CONFIG, ParkrunAnalysis
 
     parser = argparse.ArgumentParser(
-        description="Find the nearest events not done yet (NENDY)"
+        description="Find the average attended event"
     )
 
     parser.add_argument(
         "--json",
         action="store_true",
-        help="Generate json output of NENDY events"
+        help="Generate json output of average events"
     )
 
     parser.add_argument(
         "--text",
         action="store_true",
-        help="Generate console output of NENDY events"
+        help="Generate console output of average events"
     )
 
     parser.add_argument(

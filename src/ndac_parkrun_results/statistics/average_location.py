@@ -11,6 +11,7 @@ from . import (
     StorageConfig,
     filter_parkruns,
     haversine_distance,
+    write_json_atomic,
 )
 
 
@@ -172,24 +173,14 @@ def save_average_location(result: dict, storage: StorageConfig):
         logger.warning("No results to save.")
         return
 
-    # Ensure output directory exists
-    storage.nearest_event_file.parent.mkdir(parents=True, exist_ok=True)
+    output = {}
+    for key, value in result.items():
+        if isinstance(value, (date, datetime)):
+            output[key] = value.strftime(CONFIG.parsing.date_format)
+        else:
+            output[key] = value
 
-    # Write JSON file
-    with storage.nearest_event_file.open("w", encoding="utf-8") as file:
-        json.dump(
-            result,
-            file,
-            indent=storage.json_indent,
-            ensure_ascii=storage.ensure_ascii,
-            default=lambda value: (
-                value.strftime(CONFIG.parsing.date_format)
-                if isinstance(value, date)
-                else value.item()
-                if hasattr(value, "item")
-                else str(value)
-            ),
-        )
+    write_json_atomic(output, CONFIG.storage.nearest_event_file)
 
     logger.success(f"Results saved to {storage.nearest_event_file}")
 

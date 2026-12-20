@@ -1,7 +1,7 @@
 import pandas as pd
 from loguru import logger
 
-from . import AnalysisConfig
+from . import AnalysisConfig, write_json_atomic
 
 
 def get_milestones(df: pd.DataFrame, milestones: list[int]):
@@ -72,13 +72,7 @@ def save_milestones(milestones: pd.DataFrame) -> None:
         CONFIG.parsing.date_format
     )
 
-    json_str = output_df.to_json(
-        orient="records",
-        indent=CONFIG.storage.json_indent,
-    ).replace(r"\/", "/")
-
-    with open(CONFIG.storage.milestones_file, mode="w") as milestone_fp:
-        milestone_fp.write(json_str)
+    write_json_atomic(output_df.to_dict(orient="records"), CONFIG.storage.milestones_file)
 
     logger.info(f"JSON report saved to: {CONFIG.storage.milestones_file}")
 

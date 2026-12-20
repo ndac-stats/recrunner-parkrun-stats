@@ -36,7 +36,8 @@ class ParkrunAnalysis:
 
         self.df = self._build_dataframe()
 
-        self.df = self.df[self.df["series_id"] != 2]
+        if not include_junior_data:
+            self.df = self.df[self.df["series_id"] != 2]
 
     @staticmethod
     def _load_json(filename: Path):

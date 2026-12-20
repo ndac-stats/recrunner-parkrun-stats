@@ -4,6 +4,7 @@ import random
 import time
 
 from loguru import logger
+from requests import RequestException
 
 from .config import CONFIG
 from .parkrun_types import ParkrunID, Parkrunner, ParkrunnerResultHistory
@@ -35,7 +36,7 @@ def main():
                     f"Fetched {athlete.parkrun_id} ({athlete.display_name}): {len(results)} results"
                 )
 
-            except Exception as exc:
+            except RequestException as exc:
                 failed_athletes.append(athlete)
                 failures[athlete.parkrun_id] = f"{athlete.parkrun_id}: {exc}"
                 logger.exception(

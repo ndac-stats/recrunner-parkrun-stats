@@ -5,7 +5,11 @@ from typing import Optional
 from loguru import logger
 import pandas as pd
 
-from . import AnalysisConfig, filter_parkruns
+from . import (
+    AnalysisConfig,
+    filter_parkruns,
+    haversine_distance,
+)
 
 
 def calculate_average_location(
@@ -53,19 +57,26 @@ def calculate_average_location(
     average_latitude = df["latitude"].mean()
     average_longitude = df["longitude"].mean()
 
+    df["distance_km"] = df.apply(
+        lambda row: haversine_distance(
+            average_latitude,
+            average_longitude,
+            row["latitude"],
+            row["longitude"],
+        ),
+        axis=1,
+    )
+
+    nearest_index = df["distance_km"].idxmin()
+    nearest_event = df.loc[nearest_index]
+
+    closest_event = nearest_event["event"]
+    closest_distance_km = nearest_event["distance_km"]
+
     # Calculate attendance statistics
     total_runs = len(df)
     unique_events = df["event"].nunique()
     unique_countries = df["country"].nunique()
-
-    # Find the event closest to the average coordinates
-    distances = (
-        (df["latitude"] - average_latitude) ** 2
-        + (df["longitude"] - average_longitude) ** 2
-    )
-
-    closest_index = distances.idxmin()
-    closest_event = df.loc[closest_index, "event"]
 
     result = {
         "start_date": start_date,
@@ -76,6 +87,7 @@ def calculate_average_location(
         "average_latitude": average_latitude,
         "average_longitude": average_longitude,
         "closest_event": closest_event,
+        "closest_distance_km": closest_distance_km,
     }
 
     return result
@@ -101,7 +113,9 @@ def print_average_location(result: dict):
     print(f"Latitude:           {result['average_latitude']:.6f}")
     print(f"Longitude:          {result['average_longitude']:.6f}")
 
-    print(f"\nClosest event:      {result['closest_event']}")
+    print(f"\nNearest Parkrun Event")
+    print(f"Event:              {result['closest_event']}")
+    print(f"Distance:           {result['closest_distance_km']:.2f} km")
 
     print(
         "\nGoogle Maps: "

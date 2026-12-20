@@ -1,8 +1,7 @@
 """Calculate the average parkrun location visited"""
-from datetime import date
+from datetime import date, datetime
 import json
 from typing import Optional
-from pathlib import Path
 
 from loguru import logger
 import pandas as pd
@@ -178,7 +177,24 @@ if __name__ == "__main__":
         action="store_true",
         help="Generate console output of NENDY events"
     )
-    # TODO: add options to pass in date and weighting args
+
+    parser.add_argument(
+        "--start-date",
+        type=lambda s: datetime.strptime(s, CONFIG.parsing.date_format),
+        help="Start date of the period to calculate the average location"
+    )
+
+    parser.add_argument(
+        "--end-date",
+        type=lambda s: datetime.strptime(s, CONFIG.parsing.date_format),
+        help="Start date of the period to calculate the average location"
+    )
+
+    parser.add_argument(
+        "--weight-by-unique-event",
+        action="store_true",
+        help="Use each event attended once to calculate the average (equivalent to `weight_by_attendance=False`)"
+    )
 
     args = parser.parse_args()
 
@@ -190,6 +206,9 @@ if __name__ == "__main__":
     avg_location = calculate_average_location(
         df,
         analysis_config=CONFIG.analysis,
+        start_date=args.start_date,
+        end_date=args.end_date,
+        weight_by_attendance=not args.weight_by_unique_event
     )
 
 

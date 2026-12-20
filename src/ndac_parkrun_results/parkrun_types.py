@@ -146,3 +146,12 @@ COUNTRY_CODES = {
     98: Countries.USA,
 }
 
+class AustralianStates(StrEnum):
+    NSW = "New South Wales"
+    VIC = "Victoria"
+    QLD = "Queensland"
+    SA = "South Australia"
+    WA = "Western Australia"
+    TAS = "Tasmania"
+    NT = "Northern Territory"
+    ACT = "Australian Capital Territory"

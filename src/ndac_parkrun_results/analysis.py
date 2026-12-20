@@ -3,10 +3,11 @@ import json
 from pathlib import Path
 from typing import Optional, Union, Iterable
 
+import geopandas as gpd
 import pandas as pd
 
-from .config import AppConfig, ParsingConfig
-from .parkrun_types import COUNTRY_CODES, Countries, ParkrunID
+from .config import AppConfig, ParsingConfig, StorageConfig
+from .parkrun_types import AustralianStates, COUNTRY_CODES, Countries, ParkrunID
 
 FilterValue = Optional[Union[str, int, float, Iterable, Countries]]
 
@@ -34,9 +35,12 @@ class ParkrunAnalysis:
         self.countries = self._load_countries()
         self.athletes = self._load_athletes()
 
+        self.events = self._assign_australian_states(self.events, storage_config)
+
         self.df = self._build_dataframe()
 
-        self.df = self.df[self.df["series_id"] != 2]
+        if not include_junior_data:
+            self.df = self.df[self.df["series_id"] != 2]
 
     @staticmethod
     def _load_json(filename: Path):
@@ -119,11 +123,80 @@ class ParkrunAnalysis:
                 "country_code": int(country_code),
                 "country_url": country["url"],
                 "country_bounds": country["bounds"],
-                "country": COUNTRY_CODES[country_code]
+                "country": COUNTRY_CODES[int(country_code)]
             })
 
         return pd.DataFrame(rows)
 
+
+
+    def _load_australian_states(self, storage: StorageConfig) -> gpd.GeoDataFrame:
+        """Read data definining Australian states and territories
+
+        Args:
+            storage (StorageConfig): storage configuration
+
+        Returns:
+            states (gpd.GeoDataFrame): GeoDataFrame of Australian states and territories
+        """
+        states = gpd.read_file(
+            storage.australian_states_file
+        )
+
+        # Keep only the fields we need
+        state_name_col = "STE_NAME26"
+        states = states[[state_name_col, "geometry"]].copy()
+
+        # Standardise the column name
+        states = states.rename(
+            columns={state_name_col: "state"}
+        )
+
+        # Ensure the geometries use WGS84 (latitude/longitude)
+        states = states.to_crs("EPSG:4326")
+
+        return states
+
+
+
+    def _assign_australian_states(self, events: pd.DataFrame, storage: StorageConfig) -> pd.DataFrame:
+        """Categorise parkrun by Australian state, ignored if not in Australia
+
+        Args:
+            events (pd.DataFrame): dataframe of global parkrun events
+            storage (StorageConfig): storage configuration
+
+        Returns:
+            pd.DataFrame: dataframe with state column
+        """
+        states = self._load_australian_states(storage)
+
+        events = events.copy()
+        events["state"] = pd.NA
+
+        australia_country_code = next(code for code, name in COUNTRY_CODES.items() if name == Countries.AUSTRALIA)
+        australian_mask = events["country_code"] == australia_country_code
+        australian_events = events.loc[australian_mask]
+
+        event_points = gpd.GeoDataFrame(
+            australian_events,
+            geometry=gpd.points_from_xy(
+                australian_events["longitude"],
+                australian_events["latitude"]
+            ),
+            crs="EPSG:4326"
+        )
+
+        joined = gpd.sjoin(
+            event_points.drop(columns=["state"], errors="ignore"),
+            states[["state", "geometry"]],
+            how="left",
+            predicate="intersects"
+        )
+
+        events.loc[joined.index, "state"] = joined["state"]
+
+        return events
 
     
     def _load_athletes(self):
@@ -439,6 +512,35 @@ def exclude_by_event(df: pd.DataFrame, events: Union[str, list[str], None]=None)
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
     return exclude_by_values(df, "event", events)
+
+def filter_by_australian_state(df: pd.DataFrame, states: Union[AustralianStates, list[AustralianStates], None]=None) -> pd.DataFrame:
+    """Filter dataframe by Australian State/Territory
+
+    Args:
+        df (pd.DataFrame): Dataframe with results and column named "state"
+        countries (Union[AustralianStates, list[AustralianStates], None]): State name or iterable of
+        state names to filter dataframe by. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): results filtered by state
+    """
+    return filter_by_values(df, "state", states)
+
+def exclude_by_australian_state(df: pd.DataFrame, states: Union[AustralianStates, list[AustralianStates], None]=None) -> pd.DataFrame:
+    """Exclude results from specified Australian states/territories.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results and column named "state".
+        countries (Union[AustralianStates, list[AustralianStates], None]): State name or iterable of state names
+            to exclude. Defaults to None.
+
+    Returns:
+        A filtered copy of the DataFrame.
+
+    Examples:
+        >>> exclude_by_australian_state(df, [AustralianStates.NSW, AustralianStates.VIC])
+    """
+    return exclude_by_values(df, "state", states)
 
 # Athlete Filters
 def filter_by_athlete(df: pd.DataFrame, athletes: Union[str, list[str], None]=None) -> pd.DataFrame:
@@ -767,6 +869,7 @@ def filter_parkruns(
     df: pd.DataFrame,
     events: Union[str, list[str], None]=None,
     countries: Union[Countries, list[Countries], None]=None,
+    states: Union[AustralianStates, list[AustralianStates], None]=None,
     athletes: Union[str, list[str], None]=None,
     first_names: Union[str, list[str], None]=None,
     last_names: Union[str, list[str], None]=None,
@@ -786,6 +889,7 @@ def filter_parkruns(
     pb: Optional[bool]=None,
     exclude_events: Union[str, list[str], None]=None,
     exclude_countries: Union[Countries, list[Countries], None]=None,
+    exclude_states: Union[AustralianStates, list[AustralianStates], None]=None,
     exclude_athletes: Union[str, list[str], None]=None,
     exclude_first_names: Union[str, list[str], None]=None,
     exclude_last_names: Union[str, list[str], None]=None,
@@ -835,6 +939,10 @@ def filter_parkruns(
     # Country
     result = filter_by_country(result, countries)
     result = exclude_by_country(result, exclude_countries)
+
+    # Australian State/Territory
+    result = filter_by_australian_state(result, states)
+    result = exclude_by_australian_state(result, exclude_states)
 
     # Athlete
     result = filter_by_athlete(result, athletes)

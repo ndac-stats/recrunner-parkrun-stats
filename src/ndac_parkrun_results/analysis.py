@@ -3,9 +3,10 @@ import json
 from pathlib import Path
 from typing import Optional, Union, Iterable
 
+import geopandas as gpd
 import pandas as pd
 
-from .config import AppConfig, ParsingConfig
+from .config import AppConfig, ParsingConfig, StorageConfig
 from .parkrun_types import COUNTRY_CODES, Countries, ParkrunID
 
 FilterValue = Optional[Union[str, int, float, Iterable, Countries]]
@@ -33,6 +34,8 @@ class ParkrunAnalysis:
         self.events = self._load_events()
         self.countries = self._load_countries()
         self.athletes = self._load_athletes()
+
+        self.events = self._assign_australian_states(self.events, storage_config)
 
         self.df = self._build_dataframe()
 
@@ -120,11 +123,80 @@ class ParkrunAnalysis:
                 "country_code": int(country_code),
                 "country_url": country["url"],
                 "country_bounds": country["bounds"],
-                "country": COUNTRY_CODES[country_code]
+                "country": COUNTRY_CODES[int(country_code)]
             })
 
         return pd.DataFrame(rows)
 
+
+
+    def _load_australian_states(self, storage: StorageConfig) -> gpd.GeoDataFrame:
+        """Read data definining Australian states and territories
+
+        Args:
+            storage (StorageConfig): storage configuration
+
+        Returns:
+            states (gpd.GeoDataFrame): GeoDataFrame of Australian states and territories
+        """
+        states = gpd.read_file(
+            storage.australian_states_file
+        )
+
+        # Keep only the fields we need
+        state_name_col = "STE_NAME26"
+        states = states[[state_name_col, "geometry"]].copy()
+
+        # Standardise the column name
+        states = states.rename(
+            columns={state_name_col: "state"}
+        )
+
+        # Ensure the geometries use WGS84 (latitude/longitude)
+        states = states.to_crs("EPSG:4326")
+
+        return states
+
+
+
+    def _assign_australian_states(self, events: pd.DataFrame, storage: StorageConfig) -> pd.DataFrame:
+        """Categorise parkrun by Australian state, ignored if not in Australia
+
+        Args:
+            events (pd.DataFrame): dataframe of global parkrun events
+            storage (StorageConfig): storage configuration
+
+        Returns:
+            pd.DataFrame: dataframe with state column
+        """
+        states = self._load_australian_states(storage)
+
+        events = events.copy()
+        events["state"] = pd.NA
+
+        australia_country_code = next(code for code, name in COUNTRY_CODES.items() if name == Countries.AUSTRALIA)
+        australian_mask = events["country_code"] == australia_country_code
+        australian_events = events.loc[australian_mask]
+
+        event_points = gpd.GeoDataFrame(
+            australian_events,
+            geometry=gpd.points_from_xy(
+                australian_events["longitude"],
+                australian_events["latitude"]
+            ),
+            crs="EPSG:4326"
+        )
+
+        joined = gpd.sjoin(
+            event_points.drop(columns=["state"], errors="ignore"),
+            states[["state", "geometry"]],
+            how="left",
+            predicate="intersects"
+        )
+
+        events.loc[joined.index, "state"] = joined["state"]
+
+        return events
 
     
     def _load_athletes(self):

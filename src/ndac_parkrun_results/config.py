@@ -22,6 +22,8 @@ class WebsiteConfig:
 class RequestConfig:
     min_delay: int = 15
     max_delay: int = 20
+    retry_count: int = 3
+    backoff_factor: int = 2
 
 
 @dataclass(frozen=True)

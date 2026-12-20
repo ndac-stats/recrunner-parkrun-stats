@@ -4,8 +4,9 @@ from pathlib import Path
 
 # Project paths
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / "website" / "src" / "data"
-STATS_DIR = DATA_DIR / "statistics"
+WEBSITE_DATA_DIR = ROOT / "website" / "src" / "data"
+PYTHON_DATA_DIR = ROOT / "src" / "ndac_parkrun_results" / "data"
+STATS_DIR = WEBSITE_DATA_DIR / "statistics"
 
 @dataclass(frozen=True)
 class WebsiteConfig:
@@ -28,11 +29,12 @@ class RequestConfig:
 
 @dataclass(frozen=True)
 class StorageConfig:
-    athletes_file: Path = DATA_DIR / "athletes.json"
-    results_file: Path = DATA_DIR / "results.json"
-    events_file: Path = DATA_DIR / "events.json"
-    events_override_file: Path = DATA_DIR / "events-override.json"
+    athletes_file: Path = WEBSITE_DATA_DIR / "athletes.json"
+    results_file: Path = WEBSITE_DATA_DIR / "results.json"
+    events_file: Path = WEBSITE_DATA_DIR / "events.json"
+    events_override_file: Path = WEBSITE_DATA_DIR / "events-override.json"
     milestones_file: Path = STATS_DIR / "milestones.json"
+    australian_states_file: Path = PYTHON_DATA_DIR / "australian_states" / "STE_2026_AUST_GDA2020.shp"
     json_indent: int = 4
     ensure_ascii: bool = False
 

@@ -72,7 +72,7 @@ def save_milestones(milestones: pd.DataFrame) -> None:
         CONFIG.parsing.date_format
     )
 
-    write_json_atomic(output_df.to_dict(orient="records"), CONFIG.storage.milestones_file)
+    write_json_atomic(output_df.to_dict(orient="records"), CONFIG.storage.milestones_file, CONFIG.storage)
 
     logger.info(f"JSON report saved to: {CONFIG.storage.milestones_file}")
 

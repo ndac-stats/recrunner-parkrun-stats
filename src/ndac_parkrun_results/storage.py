@@ -63,22 +63,27 @@ def update_athlete_results(
             existing_results[athlete_id].append(result.to_dict(parsing_config))
 
     # Save merged results
-    write_json_atomic(existing_results, results_file)
+    write_json_atomic(existing_results, results_file, storage_config)
 
     logger.success(f"Athlete results successfully written to {results_file}")
 
 
-def write_json_atomic(data: dict, filepath: Path) -> None:
+def write_json_atomic(data: dict, filepath: Path, storage: StorageConfig) -> None:
     """Write JSON safely without risking the existing file.
 
     Args:
         data (dict): data to be written to file
         filepath (Path): file to write the data to
     """
+    filepath.parent.mkdir(parents=True, exist_ok=True)
     temp_file = filepath.with_suffix(".tmp")
 
     with temp_file.open("w", encoding="utf-8") as fp:
-        json.dump(data, fp, indent=4, ensure_ascii=False)
+        json.dump(data,
+                  fp,
+                  indent=storage.json_indent,
+                  ensure_ascii=storage.ensure_ascii
+        )
 
     os.replace(temp_file, filepath)
 
@@ -100,5 +105,5 @@ def write_failed_athletes(
 
     data = {"runners": [athlete.to_dict(parsing_config) for athlete in athletes]}
 
-    write_json_atomic(data, retry_file)
+    write_json_atomic(data, retry_file, storage_config)
     logger.success(f"Athlete retry list successfully written to {retry_filename}")

@@ -77,3 +77,28 @@ def write_json_atomic(data: dict, filepath: Path) -> None:
         json.dump(data, fp, indent=4, ensure_ascii=False)
 
     os.replace(temp_file, filepath)
+
+def write_failed_athletes(athletes: list[Parkrunner],
+                          storage_config: StorageConfig,
+                          parsing_config: ParsingConfig) -> None:
+    """Write a temporary file for athletes results that failed to be scraped. Can be used to re-run scraping script
+
+    Args:
+        athletes (list[Parkrunner]): athletes whose results could not be scraped
+        storage_config (StorageConfig): storage configuration
+        parsing_config (ParsingConfig): parsing configuration
+    """
+    retry_filename = "failed_athletes.json"
+    retry_file = storage_config.athletes_file.with_name(
+        retry_filename
+    )
+
+    data = {
+        "runners": [
+            athlete.to_dict(parsing_config)
+            for athlete in athletes
+        ]
+    }
+
+    write_json_atomic(data, retry_file)
+    logger.success(f"Athlete retry list successfully written to {retry_filename}")

@@ -1,4 +1,5 @@
 import pandas as pd
+from loguru import logger
 
 from . import AnalysisConfig
 
@@ -55,10 +56,35 @@ def get_latest_milestones(df: pd.DataFrame, analysis_config: AnalysisConfig):
     )
 
 
+def print_milestones(milestones: pd.DataFrame) -> None:
+    logger.info("Latest parkrun milestones")
+
+    for _, row in milestones.iterrows():
+        logger.info(f"{row['display_name']:<25} {row['run_count']:>3} runs  ")
+
+    logger.info(f"Total milestones achieved: {len(milestones)}")
+
+
+def save_milestones(milestones: pd.DataFrame) -> None:
+    output_df = milestones.copy()
+
+    output_df["run_date"] = output_df["run_date"].dt.strftime(
+        CONFIG.parsing.date_format
+    )
+
+    json_str = output_df.to_json(
+        orient="records",
+        indent=CONFIG.storage.json_indent,
+    ).replace(r"\/", "/")
+
+    with open(CONFIG.storage.milestones_file, mode="w") as milestone_fp:
+        milestone_fp.write(json_str)
+
+    logger.info(f"JSON report saved to: {CONFIG.storage.milestones_file}")
+
+
 if __name__ == "__main__":
     import argparse
-
-    from loguru import logger
 
     from . import CONFIG, ParkrunAnalysis
 
@@ -85,27 +111,11 @@ if __name__ == "__main__":
     if not args.text and not args.json:
         logger.warning("--text and --json not specified, no actions taken. Exiting...")
 
-    if args.text and not milestones.empty:
-        logger.info("Latest parkrun milestones")
+    if milestones.empty:
+        logger.warning("No milestones achieved")
 
-        for _, row in milestones.iterrows():
-            logger.info(f"{row['display_name']:<25} {row['run_count']:>3} runs  ")
+    if args.text:
+        print_milestones(milestones)
 
-        logger.info(f"Total milestones achieved: {len(milestones)}")
-
-    if args.json and not milestones.empty:
-        output_df = milestones.copy()
-
-        output_df["run_date"] = output_df["run_date"].dt.strftime(
-            CONFIG.parsing.date_format
-        )
-
-        json_str = output_df.to_json(
-            orient="records",
-            indent=CONFIG.storage.json_indent,
-        ).replace(r"\/", "/")
-
-        with open(CONFIG.storage.milestones_file, mode="w") as milestone_fp:
-            milestone_fp.write(json_str)
-
-        logger.info(f"JSON report saved to: {CONFIG.storage.milestones_file}")
+    if args.json:
+        save_milestones(milestones)

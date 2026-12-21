@@ -1,4 +1,4 @@
-from ..analysis import ParkrunAnalysis, filter_parkruns
+from ..analysis import ParkrunAnalysis, filter_parkruns, format_time
 from ..config import CONFIG, AnalysisConfig, StorageConfig
 from ..geography import haversine_distance
 from ..storage import write_json_atomic
@@ -9,6 +9,7 @@ __all__ = [
     "ParkrunAnalysis",
     "StorageConfig",
     "filter_parkruns",
+    "format_time",
     "haversine_distance",
     "write_json_atomic",
 ]

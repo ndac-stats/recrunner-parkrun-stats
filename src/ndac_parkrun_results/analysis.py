@@ -1059,6 +1059,15 @@ def filter_parkruns(
     return result
 
 
+def format_time(time_seconds: int) -> str:
+    """Return finish time as HH:MM:SS."""
+    
+    hours, remainder = divmod(time_seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+
+    return f"{hours:02}:{minutes:02}:{seconds:02}"
+
+
 if __name__ == "__main__":
     from .config import CONFIG
 

@@ -1061,7 +1061,7 @@ def filter_parkruns(
 
 def format_time(time_seconds: int) -> str:
     """Return finish time as HH:MM:SS."""
-    
+
     hours, remainder = divmod(time_seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
 

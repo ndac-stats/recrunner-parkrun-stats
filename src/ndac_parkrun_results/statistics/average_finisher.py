@@ -2,10 +2,9 @@
 
 from datetime import date
 
+import pandas as pd
 from loguru import logger
 from numpy import int64
-import pandas as pd
-
 
 from . import (
     AnalysisConfig,
@@ -62,7 +61,6 @@ def calculate_average_finisher(
         logger.warning("No results with valid geographic coordinates.")
         return {}
 
-
     # Calculate mean, median and mode finish position
     mean_finish_position = df["position"].mean()
     median_finish_position = df["position"].median()
@@ -109,7 +107,9 @@ def print_average_finisher(result: dict) -> None:
         f"to {result['end_date'] or 'Present'}"
     )
 
-    print(f"Results drawn from {', '.join(result["events"]) if result["events"] else "all events"}")
+    print(
+        f"Results drawn from {', '.join(result['events']) if result['events'] else 'all events'}"
+    )
 
     mode_positions = ", ".join([str(pos) for pos in result["mode_finish_positions"]])
 
@@ -118,7 +118,9 @@ def print_average_finisher(result: dict) -> None:
     print(f"Median:          {result['median_finish_position']}")
     print(f"Mode:          {mode_positions} ({result['mode_position_count']} times)")
 
-    mode_times = ", ".join([format_time(int(time_second)) for time_second in result["mode_finish_times"]])
+    mode_times = ", ".join(
+        [format_time(int(time_second)) for time_second in result["mode_finish_times"]]
+    )
 
     print("\nFinish Time")
     print(f"Mean:           {format_time(int(result['mean_finish_time']))}")
@@ -168,7 +170,9 @@ if __name__ == "__main__":
     )
 
     parser.add_argument(
-        "--text", action="store_true", help="Generate console output of average finisher"
+        "--text",
+        action="store_true",
+        help="Generate console output of average finisher",
     )
 
     parser.add_argument(
@@ -186,7 +190,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--events",
         nargs="*",
-        help="Event(s) to filter by. Enter as [space] separated values. Multiple word names e.g. Mawson Lakes need to be in quotes."
+        help="Event(s) to filter by. Enter as [space] separated values. Multiple word names e.g. Mawson Lakes need to be in quotes.",
     )
 
     args = parser.parse_args()

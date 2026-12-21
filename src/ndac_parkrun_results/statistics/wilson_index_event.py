@@ -1,10 +1,7 @@
 """Calculate the wilson index for event numbers."""
 
-from datetime import date
-
-from loguru import logger
 import pandas as pd
-
+from loguru import logger
 
 from . import (
     StorageConfig,
@@ -16,7 +13,7 @@ def calculate_wilson_index(df: pd.DataFrame) -> tuple[int, dict]:
     """
     Calculate wilson index for events.
     Wilson Index is a parkrun challenge that measures the longest consecutive series of
-    event numbers a participant has completed. Source: https://mikeruns.co.uk/parkrun-terminology/												
+    event numbers a participant has completed. Source: https://mikeruns.co.uk/parkrun-terminology/
 
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
@@ -40,23 +37,25 @@ def calculate_wilson_index(df: pd.DataFrame) -> tuple[int, dict]:
     )
 
     # Count the number of contributing events
-    wilson_breakdown["number_of_events"] = (
-        wilson_breakdown["contributing_events"].str.len()
-    )
+    wilson_breakdown["number_of_events"] = wilson_breakdown[
+        "contributing_events"
+    ].str.len()
 
     result = wilson_breakdown.to_dict(orient="records")
 
     return (wilson_index, result)
 
 
-def print_wilson_index(wilson_index: int, breakdown: list[dict], verbose: bool=False) -> None:
+def print_wilson_index(
+    wilson_index: int, breakdown: list[dict], verbose: bool = False
+) -> None:
     """
     Print wilson index stats.
 
     Args:
         wilson_index (int): wilson index.
         breakdown (list[dict]): events contributing to the wilson index
-        verbose (bool): Display verbose level of information. Defaults to False. 
+        verbose (bool): Display verbose level of information. Defaults to False.
     """
     print(f"parkrun Event Wilson Index: {wilson_index}")
     print("-----------------------------------")
@@ -68,13 +67,13 @@ def print_wilson_index(wilson_index: int, breakdown: list[dict], verbose: bool=F
 
         marker = "✓" if run <= wilson_index else " "
 
-        print(f"{"\n" if verbose else ""}{marker} Run #{run} ({count} events)")
+        print(f"{'\n' if verbose else ''}{marker} Run #{run} ({count} events)")
         if verbose:
             for event in events:
                 print(f"    • {event}")
 
     print("-----------------------------------")
-    print(f"Total unique events: {df["event"].nunique()}")
+    print(f"Total unique events: {df['event'].nunique()}")
     print(f"Wilson Index: {wilson_index}")
 
 
@@ -92,7 +91,6 @@ def save_wilson_index(wilson_index: int, breakdown: list[dict], storage: Storage
     }
 
     output["breakdown"] = breakdown
-
 
     write_json_atomic(output, CONFIG.storage.wilson_index_event_file, storage)
 
@@ -113,7 +111,9 @@ if __name__ == "__main__":
     )
 
     parser.add_argument(
-        "--text", action="store_true", help="Generate console output of average finisher"
+        "--text",
+        action="store_true",
+        help="Generate console output of average finisher",
     )
 
     parser.add_argument(

@@ -79,10 +79,8 @@ def write_json_atomic(data: dict, filepath: Path, storage: StorageConfig) -> Non
     temp_file = filepath.with_suffix(".tmp")
 
     with temp_file.open("w", encoding="utf-8") as fp:
-        json.dump(data,
-                  fp,
-                  indent=storage.json_indent,
-                  ensure_ascii=storage.ensure_ascii
+        json.dump(
+            data, fp, indent=storage.json_indent, ensure_ascii=storage.ensure_ascii
         )
 
     os.replace(temp_file, filepath)

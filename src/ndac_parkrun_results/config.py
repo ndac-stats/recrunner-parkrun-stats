@@ -45,7 +45,7 @@ class StorageConfig:
 
     # statistic files
     milestones_file: Path = STATS_DIR / "milestones.json"
-    nearest_event_file: Path = STATS_DIR / "nearest_event.json"
+    average_location_file: Path = STATS_DIR / "average_location.json"
     average_finisher_file: Path = STATS_DIR / "average_finisher.json"
 
 

@@ -180,9 +180,9 @@ def save_average_location(result: dict, storage: StorageConfig):
         else:
             output[key] = value
 
-    write_json_atomic(output, CONFIG.storage.nearest_event_file, storage)
+    write_json_atomic(output, CONFIG.storage.average_location_file, storage)
 
-    logger.success(f"Results saved to {storage.nearest_event_file}")
+    logger.success(f"Results saved to {storage.average_location_file}")
 
 
 if __name__ == "__main__":

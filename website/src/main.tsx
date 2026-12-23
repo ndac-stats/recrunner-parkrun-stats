@@ -9,6 +9,7 @@ import { ErrorState, Loading } from './components/Status';
 import Overview from './pages/Overview';
 import Milestones from './pages/Milestones';
 import Results from './pages/Results';
+import PIndex from './pages/PIndex';
 
 import { loadResults } from './lib/results';
 
@@ -35,6 +36,7 @@ function App() {
           <Route path="/" element={<Overview results={results}/>}/>
           <Route path="/milestones" element={<Milestones />}/>
           <Route path="/results" element={<Results results={results}/>}/>
+          <Route path="/stats/p-index" element={<PIndex/>}/>
           <Route path="*" element={<h1>Page not found</h1>}/>
         </>}
       </Route>

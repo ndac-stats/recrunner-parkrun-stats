@@ -104,16 +104,16 @@ if __name__ == "__main__":
 
     from . import CONFIG, ParkrunAnalysis
 
-    parser = argparse.ArgumentParser(description="Find the average finisher")
+    parser = argparse.ArgumentParser(description="Calculate the Wilson Index")
 
     parser.add_argument(
-        "--json", action="store_true", help="Generate json output of average finisher"
+        "--json", action="store_true", help="Generate json output of the Wilson Index"
     )
 
     parser.add_argument(
         "--text",
         action="store_true",
-        help="Generate console output of average finisher",
+        help="Generate console output of the Wilson Index",
     )
 
     parser.add_argument(
@@ -126,7 +126,6 @@ if __name__ == "__main__":
 
     df = analysis.get_dataframe()
 
-    # Average location
     wilson_index, breakdown = calculate_wilson_index(df)
 
     # Display results

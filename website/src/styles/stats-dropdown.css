@@ -1,0 +1,61 @@
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 10px 12px;
+}
+
+.dropdown-toggle:hover {
+  opacity: 0.8;
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+}
+
+.chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-menu a {
+  padding: 10px 12px;
+  text-decoration: none;
+  color: #333333 !important;
+  background: #ffffff;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.dropdown-menu a:hover {
+  background: #f0f0f0;
+  color: #176b45 !important;
+}
+
+.dropdown-menu a.active {
+  background: #e8f3ed;
+  color: #176b45 !important;
+}

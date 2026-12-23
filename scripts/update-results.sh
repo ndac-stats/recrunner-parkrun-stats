@@ -13,7 +13,12 @@ log_heading Updating parkrun results
 uv run -m src.ndac_parkrun_results.main
 
 log_heading "Updating statistics associated with results"
-uv run -m src.ndac_parkrun_results.statistics.milestones
+uv run -m src.ndac_parkrun_results.statistics.attendance_streak --json
+uv run -m src.ndac_parkrun_results.statistics.average_finisher --json
+uv run -m src.ndac_parkrun_results.statistics.average_location --json
+uv run -m src.ndac_parkrun_results.statistics.milestones --json
+uv run -m src.ndac_parkrun_results.statistics.p_index --json
+uv run -m src.ndac_parkrun_results.statistics.wilson_index_event --json
 
 log_heading Staging results
 git add website/src/data/results.json

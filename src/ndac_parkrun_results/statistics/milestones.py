@@ -78,7 +78,7 @@ def save_milestones(milestones: pd.DataFrame) -> None:
         CONFIG.storage,
     )
 
-    logger.info(f"JSON report saved to: {CONFIG.storage.milestones_file}")
+    logger.success(f"JSON report saved to: {CONFIG.storage.milestones_file}")
 
 
 if __name__ == "__main__":

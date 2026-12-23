@@ -1,4 +1,5 @@
 """Calculate attendance streaks."""
+
 from datetime import date, datetime
 
 import pandas as pd
@@ -8,7 +9,6 @@ from . import (
     StorageConfig,
     write_json_atomic,
 )
-
 
 
 def calculate_attendance_streaks(
@@ -34,7 +34,7 @@ def calculate_attendance_streaks(
         "longest_streak_start",
         "longest_streak_end",
         "current_streak",
-        "current_streak_start"
+        "current_streak_start",
     ]
 
     if df.empty:
@@ -42,29 +42,22 @@ def calculate_attendance_streaks(
 
     results = df.copy()
 
-    results["run_date"] = pd.to_datetime(
-        results["run_date"]
-    )
+    results["run_date"] = pd.to_datetime(results["run_date"])
 
     # Only count Saturday attendances
-    results = results[
-        results["run_date"].dt.day_of_week == 5
-    ].copy()
+    results = results[results["run_date"].dt.day_of_week == 5].copy()
 
     if results.empty:
         return pd.DataFrame(columns=columns)
 
     # One attendance per athlete per Saturday
-    results = results.drop_duplicates(
-        subset=["parkrun_id", "run_date"]
-    )
+    results = results.drop_duplicates(subset=["parkrun_id", "run_date"])
 
     results["run_date"] = results["run_date"].dt.normalize()
 
     athlete_results = []
 
     for athlete_id, athlete_df in results.groupby("parkrun_id"):
-
         dates = sorted(athlete_df["run_date"].unique())
 
         streaks = []
@@ -73,7 +66,6 @@ def calculate_attendance_streaks(
         streak_length = 1
 
         for current_date in dates[1:]:
-
             # Consecutive Saturdays are exactly 7 days apart
             if (current_date - previous_date).days == 7:
                 streak_length += 1
@@ -125,10 +117,14 @@ def calculate_attendance_streaks(
             }
         )
 
-    return pd.DataFrame(athlete_results).sort_values(
-        "longest_streak",
-        ascending=False,
-    ).reset_index(drop=True)
+    return (
+        pd.DataFrame(athlete_results)
+        .sort_values(
+            "longest_streak",
+            ascending=False,
+        )
+        .reset_index(drop=True)
+    )
 
 
 def print_attendance_streaks(breakdown: pd.DataFrame) -> None:
@@ -138,17 +134,25 @@ def print_attendance_streaks(breakdown: pd.DataFrame) -> None:
     Args:
         breakdown (pd.DataFrame): attendance streak info
     """
-    print(f"parkrun Attendance Streaks")
+    print("parkrun Attendance Streaks")
     print("-----------------------------------")
     print("* Consecutive Saturday's, doesn't count special events\n")
 
     print("All Time Attendance Streak")
     print("-----------------------------------")
-    print(breakdown.sort_values("longest_streak", ascending=False).head(10).drop(columns=["current_streak", "current_streak_start"]))
+    print(
+        breakdown.sort_values("longest_streak", ascending=False)
+        .head(10)
+        .drop(columns=["current_streak", "current_streak_start"])
+    )
 
     print("Current Attendance Streak")
     print("-----------------------------------")
-    print(breakdown.sort_values("current_streak", ascending=False).head(10).drop(columns=["longest_streak", "longest_streak_start", "longest_streak_end"]))
+    print(
+        breakdown.sort_values("current_streak", ascending=False)
+        .head(10)
+        .drop(columns=["longest_streak", "longest_streak_start", "longest_streak_end"])
+    )
 
 
 def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig):
@@ -159,13 +163,18 @@ def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig):
         df (pd.DataFrame): attendance streak info
         storage (StorageConfig): storage configuration.
     """
-    all_time_result = breakdown.sort_values("longest_streak", ascending=False).head(10).to_dict(orient="records")
-    current_result = breakdown.sort_values("current_streak", ascending=False).head(10).to_dict(orient="records")
+    all_time_result = (
+        breakdown.sort_values("longest_streak", ascending=False)
+        .head(10)
+        .to_dict(orient="records")
+    )
+    current_result = (
+        breakdown.sort_values("current_streak", ascending=False)
+        .head(10)
+        .to_dict(orient="records")
+    )
 
-    output = {
-        "all_time": [],
-        "current": []
-    }
+    output = {"all_time": [], "current": []}
 
     result_types = {
         "all_time": all_time_result,
@@ -197,7 +206,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Calculate attendance streaks")
 
     parser.add_argument(
-        "--json", action="store_true", help="Generate json output for attendance streaks"
+        "--json",
+        action="store_true",
+        help="Generate json output for attendance streaks",
     )
 
     parser.add_argument(

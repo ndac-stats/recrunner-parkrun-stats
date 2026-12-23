@@ -2,26 +2,244 @@
     "events": {
         "type": "FeatureCollection",
         "features": [
-            {
-                "id": 1,
-                "type": "Feature",
-                "geometry": {
-                    "type": "Point",
-                    "coordinates": [
-                        -32.0,
-                        138.0
-                    ]
-                },
-                "properties": {
-                    "eventname": "jindabynesportandrecreation",
-                    "EventLongName": "Jindabyne Sport and Recreation parkrun",
-                    "EventShortName": "Jindabyne Sport and Recreation",
-                    "LocalisedEventLongName": null,
-                    "countrycode": 3,
-                    "seriesid": 1,
-                    "EventLocation": "Jindabyne"
-                }
+        {
+            "id": 9000,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [-1.4149342965253244, 52.2576307241983]
+            },
+            "properties": {
+                "eventname": "dallasburstonpoloclub",
+                "EventLongName": "Dallas Burston Polo Club parkrun",
+                "EventShortName": "Dallas Burston Polo Club",
+                "LocalisedEventLongName": null,
+                "countrycode": 97,
+                "seriesid": 1,
+                "EventLocation": "Dallas Burston Polo Club"
             }
-        ]
+        },
+        {
+            "id": 9001,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [-122.94801579444118, 50.12012537381639]
+            },
+            "properties": {
+                "eventname": "whistler",
+                "EventLongName": "Whistler parkrun",
+                "EventShortName": "Whistler",
+                "LocalisedEventLongName": null,
+                "countrycode": 14,
+                "seriesid": 1,
+                "EventLocation": "Whistler"
+            }
+        },
+        {
+            "id": 9002,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [148.6163144865084, -36.434265233578486]
+            },
+            "properties": {
+                "eventname": "jindabynesportandrecreation",
+                "EventLongName": "Jindabyne Sport and Recreation parkrun",
+                "EventShortName": "Jindabyne Sport and Recreation",
+                "LocalisedEventLongName": null,
+                "countrycode": 3,
+                "seriesid": 1,
+                "EventLocation": "Jindabyne Sport and Recreation"
+            }
+        },
+        {
+            "id": 9003,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [139.28932959608582, -35.12507624603404]
+            },
+            "properties": {
+                "eventname": "murraybridge",
+                "EventLongName": "Murray Bridge parkrun",
+                "EventShortName": "Murray Bridge",
+                "LocalisedEventLongName": null,
+                "countrycode": 3,
+                "seriesid": 1,
+                "EventLocation": "Murray Bridge"
+            }
+        },
+        {
+            "id": 9004,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [143.97656181534455, -38.54244554336806]
+            },
+            "properties": {
+                "eventname": "lornebeach",
+                "EventLongName": "Lorne Beach parkrun",
+                "EventShortName": "Lorne Beach",
+                "LocalisedEventLongName": null,
+                "countrycode": 3,
+                "seriesid": 1,
+                "EventLocation": "Lorne Beach"
+            }
+        },
+        {
+            "id": 9005,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [145.26228185396639, -37.869552990399725]
+            },
+            "properties": {
+                "eventname": "fairparkreserve",
+                "EventLongName": "Fairpark Reserve parkrun",
+                "EventShortName": "Fairpark Reserve",
+                "LocalisedEventLongName": null,
+                "countrycode": 3,
+                "seriesid": 1,
+                "EventLocation": "Fairpark Reserve"
+            }
+        },
+        {
+            "id": 9006,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [143.82200000793287, -37.557757288798555]
+            },
+            "properties": {
+                "eventname": "ballarat",
+                "EventLongName": "Ballarat parkrun",
+                "EventShortName": "Ballarat",
+                "LocalisedEventLongName": null,
+                "countrycode": 3,
+                "seriesid": 1,
+                "EventLocation": "Ballarat"
+            }
+        },
+        {
+            "id": 9007,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [144.99567175432963, -36.98743932009241]
+            },
+            "properties": {
+                "eventname": "puckapunyal",
+                "EventLongName": "Puckapunyal parkrun",
+                "EventShortName": "Puckapunyal",
+                "LocalisedEventLongName": null,
+                "countrycode": 3,
+                "seriesid": 1,
+                "EventLocation": "Puckapunyal"
+            }
+        },
+        {
+            "id": 9008,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [153.3070409055588, -27.818883644344297]
+            },
+            "properties": {
+                "eventname": "gainsboroughgreens",
+                "EventLongName": "Gainsborough Greens parkrun",
+                "EventShortName": "Gainsborough Greens",
+                "LocalisedEventLongName": null,
+                "countrycode": 3,
+                "seriesid": 1,
+                "EventLocation": "Gainsborough Greens"
+            }
+        },
+        {
+            "id": 9009,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [-122.44898106136651, 37.8064834315585]
+            },
+            "properties": {
+                "eventname": "crissyfield",
+                "EventLongName": "Crissy Field parkrun",
+                "EventShortName": "Crissy Field",
+                "LocalisedEventLongName": null,
+                "countrycode": 97,
+                "seriesid": 1,
+                "EventLocation": "Crissy Field"
+            }
+        },
+        {
+            "id": 9010,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [101.73313720356803, 3.12310111296794]
+            },
+            "properties": {
+                "eventname": "tamanpuduulu",
+                "EventLongName": "Taman Pudu Ulu parkrun",
+                "EventShortName": "Taman Pudu Ulu",
+                "LocalisedEventLongName": null,
+                "countrycode": 57,
+                "seriesid": 1,
+                "EventLocation": "Taman Pudu Ulu"
+            }
+        },
+        {
+            "id": 9011,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [-122.10598393966835, 37.45162527040811]
+            },
+            "properties": {
+                "eventname": "byxbee",
+                "EventLongName": "Byxbee parkrun",
+                "EventShortName": "Byxbee",
+                "LocalisedEventLongName": null,
+                "countrycode": 97,
+                "seriesid": 1,
+                "EventLocation": "Byxbee"
+            }
+        },
+        {
+            "id": 9012,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [2.251938045519224, 48.86202079114548]
+            },
+            "properties": {
+                "eventname": "boisdeboulogne",
+                "EventLongName": "Bois de Boulogne parkrun",
+                "EventShortName": "Bois de Boulogne",
+                "LocalisedEventLongName": null,
+                "countrycode": 31,
+                "seriesid": 1,
+                "EventLocation": "Bois de Boulogne"
+            }
+        },
+        {
+            "id": 9013,
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [139.7575695084566, -34.05724769999999]
+            },
+            "properties": {
+                "eventname": "cadell",
+                "EventLongName": "Cadell parkrun",
+                "EventShortName": "Cadell",
+                "LocalisedEventLongName": null,
+                "countrycode": 3,
+                "seriesid": 1,
+                "EventLocation": "Cadell"
+            }
+        }
+    ]
     }
 }

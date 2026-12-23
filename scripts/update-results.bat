@@ -11,7 +11,12 @@ uv run -m src.ndac_parkrun_results.main
 if errorlevel 1 goto error
 
 call :log_heading "Updating statistics associated with results"
-uv run -m src.ndac_parkrun_results.statistics.milestones
+uv run -m src.ndac_parkrun_results.statistics.attendance_streak --json
+uv run -m src.ndac_parkrun_results.statistics.average_finisher --json
+uv run -m src.ndac_parkrun_results.statistics.average_location --json
+uv run -m src.ndac_parkrun_results.statistics.milestones --json
+uv run -m src.ndac_parkrun_results.statistics.p_index --json
+uv run -m src.ndac_parkrun_results.statistics.wilson_index_event --json
 
 call :log_heading "Staging results"
 git add website/src/data/results.json
@@ -45,5 +50,5 @@ pause
 exit /b 1
 
 :log_heading
-call :log_heading "%~1"
+echo " === %~1 === "
 exit /b 0

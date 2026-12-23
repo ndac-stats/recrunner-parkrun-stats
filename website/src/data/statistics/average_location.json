@@ -1,0 +1,19 @@
+{
+    "start_date": null,
+    "end_date": null,
+    "total_runs": 24988,
+    "unique_events": 432,
+    "unique_countries": 17,
+    "attendance_weighted": {
+        "latitude": -33.86482096346246,
+        "longitude": 137.6405805234913,
+        "nearest_event": "Copper Trail",
+        "nearest_distance_km": 10.216739544892592
+    },
+    "event_weighted": {
+        "latitude": -12.743628416666665,
+        "longitude": 108.04092047916666,
+        "nearest_event": "Bayview Road",
+        "nearest_distance_km": 1287.5438465767945
+    }
+}

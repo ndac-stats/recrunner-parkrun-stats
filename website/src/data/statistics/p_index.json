@@ -1,0 +1,245 @@
+{
+    "p_index": 47,
+    "p_index_contributors": [
+        {
+            "event": "Mawson Lakes",
+            "event_runs": 5218
+        },
+        {
+            "event": "Carisbrooke",
+            "event_runs": 3123
+        },
+        {
+            "event": "Gawler",
+            "event_runs": 2320
+        },
+        {
+            "event": "Lochiel",
+            "event_runs": 2082
+        },
+        {
+            "event": "Jubilee Way",
+            "event_runs": 2009
+        },
+        {
+            "event": "Stebonheath",
+            "event_runs": 1177
+        },
+        {
+            "event": "Drage Reserve",
+            "event_runs": 699
+        },
+        {
+            "event": "Torrens",
+            "event_runs": 673
+        },
+        {
+            "event": "Largs Bay",
+            "event_runs": 651
+        },
+        {
+            "event": "West Beach",
+            "event_runs": 451
+        },
+        {
+            "event": "Anstey Hill Recreation",
+            "event_runs": 376
+        },
+        {
+            "event": "Pakapakanthi",
+            "event_runs": 340
+        },
+        {
+            "event": "Nuriootpa",
+            "event_runs": 314
+        },
+        {
+            "event": "South Para Reservoir",
+            "event_runs": 308
+        },
+        {
+            "event": "Nantu Wama",
+            "event_runs": 260
+        },
+        {
+            "event": "Patawalonga River",
+            "event_runs": 219
+        },
+        {
+            "event": "Oaklands Estate Reserve",
+            "event_runs": 207
+        },
+        {
+            "event": "Seacliff Esplanade",
+            "event_runs": 178
+        },
+        {
+            "event": "Victor Harbor",
+            "event_runs": 159
+        },
+        {
+            "event": "Charleston, South Australia",
+            "event_runs": 148
+        },
+        {
+            "event": "Clare Valley",
+            "event_runs": 147
+        },
+        {
+            "event": "Reynella East",
+            "event_runs": 131
+        },
+        {
+            "event": "Renmark",
+            "event_runs": 125
+        },
+        {
+            "event": "The Avenues",
+            "event_runs": 119
+        },
+        {
+            "event": "Mount Barker",
+            "event_runs": 118
+        },
+        {
+            "event": "Cleland",
+            "event_runs": 118
+        },
+        {
+            "event": "Edithburgh",
+            "event_runs": 110
+        },
+        {
+            "event": "Shiraz Trail",
+            "event_runs": 109
+        },
+        {
+            "event": "Copper Trail",
+            "event_runs": 107
+        },
+        {
+            "event": "Warragul",
+            "event_runs": 106
+        },
+        {
+            "event": "Christies Beach",
+            "event_runs": 102
+        },
+        {
+            "event": "Aldinga Beach",
+            "event_runs": 101
+        },
+        {
+            "event": "Goolwa",
+            "event_runs": 94
+        },
+        {
+            "event": "Belair National Park",
+            "event_runs": 93
+        },
+        {
+            "event": "Mount Gambier",
+            "event_runs": 84
+        },
+        {
+            "event": "Moana",
+            "event_runs": 78
+        },
+        {
+            "event": "Port Broughton",
+            "event_runs": 77
+        },
+        {
+            "event": "Waikerie Wetlands",
+            "event_runs": 75
+        },
+        {
+            "event": "Strathalbyn",
+            "event_runs": 71
+        },
+        {
+            "event": "Port Augusta",
+            "event_runs": 69
+        },
+        {
+            "event": "Meningie",
+            "event_runs": 67
+        },
+        {
+            "event": "Parkindula Reserve",
+            "event_runs": 65
+        },
+        {
+            "event": "Kangaroo Island",
+            "event_runs": 65
+        },
+        {
+            "event": "Narooma Wetlands",
+            "event_runs": 64
+        },
+        {
+            "event": "Myponga Reservoir",
+            "event_runs": 58
+        },
+        {
+            "event": "Jamestown Golf Course",
+            "event_runs": 54
+        },
+        {
+            "event": "Rooty Hill",
+            "event_runs": 49
+        }
+    ],
+    "next_p_index_events": [
+        {
+            "event": "Albert Melbourne",
+            "event_runs": 45,
+            "runs_to_qualify": 3
+        },
+        {
+            "event": "Port Lincoln",
+            "event_runs": 40,
+            "runs_to_qualify": 9
+        },
+        {
+            "event": "Memorial Park",
+            "event_runs": 40,
+            "runs_to_qualify": 10
+        },
+        {
+            "event": "Naracoorte Lake",
+            "event_runs": 40,
+            "runs_to_qualify": 11
+        },
+        {
+            "event": "Maria Creek Reserve",
+            "event_runs": 38,
+            "runs_to_qualify": 14
+        },
+        {
+            "event": "Mildura Weir",
+            "event_runs": 35,
+            "runs_to_qualify": 18
+        },
+        {
+            "event": "Wimmera River, Horsham",
+            "event_runs": 35,
+            "runs_to_qualify": 19
+        },
+        {
+            "event": "South Bank",
+            "event_runs": 32,
+            "runs_to_qualify": 23
+        },
+        {
+            "event": "Coober Pedy Oval",
+            "event_runs": 30,
+            "runs_to_qualify": 26
+        },
+        {
+            "event": "Rushcliffe",
+            "event_runs": 30,
+            "runs_to_qualify": 27
+        }
+    ]
+}

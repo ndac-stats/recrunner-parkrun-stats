@@ -1,0 +1,17 @@
+{
+    "start_date": null,
+    "end_date": null,
+    "events": null,
+    "mean_finish_position": 80.52729310068833,
+    "median_finish_position": 53.0,
+    "mode_finish_positions": [
+        2
+    ],
+    "mode_position_count": 470,
+    "mean_finish_time": 1912.1821674403714,
+    "median_finish_time": 1773.0,
+    "mode_finish_times": [
+        1576
+    ],
+    "mode_time_count": 40
+}

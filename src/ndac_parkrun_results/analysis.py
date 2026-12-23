@@ -1,34 +1,42 @@
-from datetime import date
 import json
+from collections.abc import Iterable
+from datetime import date
 from pathlib import Path
-from typing import Optional, Union, Iterable
 
 import geopandas as gpd
 import pandas as pd
 
 from .config import AppConfig, ParsingConfig, StorageConfig
-from .parkrun_types import AustralianStates, COUNTRY_CODES, Countries, ParkrunID
+from .parkrun_types import COUNTRY_CODES, AustralianStates, Countries, ParkrunID
 
-FilterValue = Optional[Union[str, int, float, Iterable, Countries]]
+FilterValue = str | int | float | Iterable | Countries | None
 
 
 class ParkrunAnalysis:
     def __init__(
         self,
         app_config: AppConfig,
-        results_file: Optional[Path]=None,
-        events_file: Optional[Path]=None,
-        events_override_file: Optional[Path]=None,
-        athletes_file: Optional[Path]=None,
-        include_junior_data: bool=False
+        results_file: Path | None = None,
+        events_file: Path | None = None,
+        events_override_file: Path | None = None,
+        athletes_file: Path | None = None,
+        include_junior_data: bool = False,
     ):
         parsing_config = app_config.parsing
         storage_config = app_config.storage
 
-        self.results_file = results_file if results_file else storage_config.results_file
+        self.results_file = (
+            results_file if results_file else storage_config.results_file
+        )
         self.events_file = events_file if events_file else storage_config.events_file
-        self.events_override_file = events_override_file if events_override_file else storage_config.events_override_file
-        self.athletes_file = athletes_file if athletes_file else storage_config.athletes_file
+        self.events_override_file = (
+            events_override_file
+            if events_override_file
+            else storage_config.events_override_file
+        )
+        self.athletes_file = (
+            athletes_file if athletes_file else storage_config.athletes_file
+        )
 
         self.results = self._load_results(parsing_config)
         self.events = self._load_events()
@@ -61,17 +69,14 @@ class ParkrunAnalysis:
         df = pd.DataFrame(rows)
 
         if not df.empty:
-            df["run_date"] = pd.to_datetime(df["run_date"], format=parsing_config.date_format)
-            df["time_seconds"] = pd.to_numeric(
-                df["time_seconds"], errors="coerce"
+            df["run_date"] = pd.to_datetime(
+                df["run_date"], format=parsing_config.date_format
             )
-            df["age_grade"] = pd.to_numeric(
-                df["age_grade"], errors="coerce"
-            )
+            df["time_seconds"] = pd.to_numeric(df["time_seconds"], errors="coerce")
+            df["age_grade"] = pd.to_numeric(df["age_grade"], errors="coerce")
             df["pb"] = df["pb"].astype("boolean")
 
         return df
-
 
     def _load_events(self):
         standard_data = self._load_json(self.events_file)
@@ -89,17 +94,19 @@ class ParkrunAnalysis:
             # GeoJSON coordinates are [longitude, latitude]
             longitude, latitude = geometry["coordinates"]
 
-            rows.append({
-                "event_id": feature["id"],
-                "event": properties["EventShortName"],
-                "event_name": properties["eventname"],
-                "event_long_name": properties["EventLongName"],
-                "event_location": properties["EventLocation"],
-                "country_code": properties["countrycode"],
-                "series_id": properties["seriesid"],
-                "latitude": latitude,
-                "longitude": longitude,
-            })
+            rows.append(
+                {
+                    "event_id": feature["id"],
+                    "event": properties["EventShortName"],
+                    "event_name": properties["eventname"],
+                    "event_long_name": properties["EventLongName"],
+                    "event_location": properties["EventLocation"],
+                    "country_code": properties["countrycode"],
+                    "series_id": properties["seriesid"],
+                    "latitude": latitude,
+                    "longitude": longitude,
+                }
+            )
 
         df = pd.DataFrame(rows)
 
@@ -111,24 +118,22 @@ class ParkrunAnalysis:
 
         return df
 
-
-    
     def _load_countries(self):
         data = self._load_json(self.events_file)
 
         rows = []
 
         for country_code, country in data["countries"].items():
-            rows.append({
-                "country_code": int(country_code),
-                "country_url": country["url"],
-                "country_bounds": country["bounds"],
-                "country": COUNTRY_CODES[int(country_code)]
-            })
+            rows.append(
+                {
+                    "country_code": int(country_code),
+                    "country_url": country["url"],
+                    "country_bounds": country["bounds"],
+                    "country": COUNTRY_CODES[int(country_code)],
+                }
+            )
 
         return pd.DataFrame(rows)
-
-
 
     def _load_australian_states(self, storage: StorageConfig) -> gpd.GeoDataFrame:
         """Read data definining Australian states and territories
@@ -139,27 +144,23 @@ class ParkrunAnalysis:
         Returns:
             states (gpd.GeoDataFrame): GeoDataFrame of Australian states and territories
         """
-        states = gpd.read_file(
-            storage.australian_states_file
-        )
+        states = gpd.read_file(storage.australian_states_file)
 
         # Keep only the fields we need
         state_name_col = "STE_NAME26"
         states = states[[state_name_col, "geometry"]].copy()
 
         # Standardise the column name
-        states = states.rename(
-            columns={state_name_col: "state"}
-        )
+        states = states.rename(columns={state_name_col: "state"})
 
         # Ensure the geometries use WGS84 (latitude/longitude)
         states = states.to_crs("EPSG:4326")
 
         return states
 
-
-
-    def _assign_australian_states(self, events: pd.DataFrame, storage: StorageConfig) -> pd.DataFrame:
+    def _assign_australian_states(
+        self, events: pd.DataFrame, storage: StorageConfig
+    ) -> pd.DataFrame:
         """Categorise parkrun by Australian state, ignored if not in Australia
 
         Args:
@@ -174,31 +175,31 @@ class ParkrunAnalysis:
         events = events.copy()
         events["state"] = pd.NA
 
-        australia_country_code = next(code for code, name in COUNTRY_CODES.items() if name == Countries.AUSTRALIA)
+        australia_country_code = next(
+            code for code, name in COUNTRY_CODES.items() if name == Countries.AUSTRALIA
+        )
         australian_mask = events["country_code"] == australia_country_code
         australian_events = events.loc[australian_mask]
 
         event_points = gpd.GeoDataFrame(
             australian_events,
             geometry=gpd.points_from_xy(
-                australian_events["longitude"],
-                australian_events["latitude"]
+                australian_events["longitude"], australian_events["latitude"]
             ),
-            crs="EPSG:4326"
+            crs="EPSG:4326",
         )
 
         joined = gpd.sjoin(
             event_points.drop(columns=["state"], errors="ignore"),
             states[["state", "geometry"]],
             how="left",
-            predicate="intersects"
+            predicate="intersects",
         )
 
         events.loc[joined.index, "state"] = joined["state"]
 
         return events
 
-    
     def _load_athletes(self):
         data = self._load_json(self.athletes_file)
 
@@ -210,45 +211,28 @@ class ParkrunAnalysis:
 
         # Ensure consistent data types
         df["parkrun_id"] = df["parkrun_id"].astype("string")
-        df["parkrun_join_date"] = pd.to_datetime(
-            df["parkrun_join_date"]
-        )
+        df["parkrun_join_date"] = pd.to_datetime(df["parkrun_join_date"])
         df["active"] = df["active"].astype("boolean")
 
         return df
-
 
     def _build_dataframe(self):
         df = self.results.copy()
 
         # Add event information
-        df = df.merge(
-            self.events,
-            on="event",
-            how="left",
-            validate="many_to_one"
-        )
+        df = df.merge(self.events, on="event", how="left", validate="many_to_one")
 
         # Add country information
         df = df.merge(
-            self.countries,
-            on="country_code",
-            how="left",
-            validate="many_to_one"
+            self.countries, on="country_code", how="left", validate="many_to_one"
         )
 
         # Add athlete information
         df = df.merge(
-            self.athletes,
-            on="parkrun_id",
-            how="left",
-            validate="many_to_one"
+            self.athletes, on="parkrun_id", how="left", validate="many_to_one"
         )
 
-        return df.sort_values(
-            "run_date",
-            ascending=False
-        ).reset_index(drop=True)
+        return df.sort_values("run_date", ascending=False).reset_index(drop=True)
 
     def get_dataframe(self):
         return self.df.copy()
@@ -263,9 +247,7 @@ class ParkrunAnalysis:
 # General Filter Functions
 ## Include Filters
 def filter_by_values(
-    df: pd.DataFrame,
-    column: str,
-    values: FilterValue
+    df: pd.DataFrame, column: str, values: FilterValue
 ) -> pd.DataFrame:
     """Filter a DataFrame by one or more values in a column.
 
@@ -291,11 +273,12 @@ def filter_by_values(
 
     return df[df[column].isin(values)].copy()
 
+
 def filter_by_range(
     df: pd.DataFrame,
     column: str,
-    minimum: Optional[FilterValue]=None,
-    maximum: Optional[FilterValue]=None
+    minimum: FilterValue | None = None,
+    maximum: FilterValue | None = None,
 ) -> pd.DataFrame:
     """Filter a DataFrame using minimum and maximum values.
 
@@ -327,11 +310,12 @@ def filter_by_range(
 
     return result
 
+
 def filter_by_date(
     df: pd.DataFrame,
     column: str,
-    start_date: Optional[date]=None,
-    end_date: Optional[date]=None
+    start_date: date | None = None,
+    end_date: date | None = None,
 ) -> pd.DataFrame:
     """Filter parkrun results by date.
 
@@ -355,11 +339,10 @@ def filter_by_date(
     filter_end_date = pd.Timestamp(end_date) if end_date else df[column].max()
     return df[df[column].between(filter_start_date, filter_end_date)]
 
+
 ## Exclude Filters
 def exclude_by_values(
-    df: pd.DataFrame,
-    column: str,
-    values: FilterValue
+    df: pd.DataFrame, column: str, values: FilterValue
 ) -> pd.DataFrame:
     """Exclude rows matching one or more values in a column.
 
@@ -385,11 +368,12 @@ def exclude_by_values(
 
     return df[~df[column].isin(values)].copy()
 
+
 def exclude_by_range(
     df: pd.DataFrame,
     column: str,
-    minimum: Optional[FilterValue]=None,
-    maximum: Optional[FilterValue]=None
+    minimum: FilterValue | None = None,
+    maximum: FilterValue | None = None,
 ) -> pd.DataFrame:
     """Exclude rows within a specified numeric or date range.
 
@@ -422,14 +406,15 @@ def exclude_by_range(
 
     return result
 
+
 def exclude_by_date(
     df: pd.DataFrame,
     column: str,
-    start_date: Optional[date]=None,
-    end_date: Optional[date]=None
+    start_date: date | None = None,
+    end_date: date | None = None,
 ) -> pd.DataFrame:
     """Exclude parkrun results by date.
-    
+
     Values between the boundaries are excluded, with the
     boundaries themselves also excluded.
 
@@ -453,8 +438,11 @@ def exclude_by_date(
     exclude_end_date = pd.Timestamp(end_date) if end_date else df[column].max()
     return df[~df[column].between(exclude_start_date, exclude_end_date)]
 
+
 # Location Filters
-def filter_by_country(df: pd.DataFrame, countries: Union[Countries, list[Countries], None]=None) -> pd.DataFrame:
+def filter_by_country(
+    df: pd.DataFrame, countries: Countries | list[Countries] | None = None
+) -> pd.DataFrame:
     """Filter dataframe by country
 
     Args:
@@ -467,7 +455,10 @@ def filter_by_country(df: pd.DataFrame, countries: Union[Countries, list[Countri
     """
     return filter_by_values(df, "country", countries)
 
-def exclude_by_country(df: pd.DataFrame, countries: Union[Countries, list[Countries], None]=None) -> pd.DataFrame:
+
+def exclude_by_country(
+    df: pd.DataFrame, countries: Countries | list[Countries] | None = None
+) -> pd.DataFrame:
     """Exclude results from specified countries.
 
     Args:
@@ -483,7 +474,10 @@ def exclude_by_country(df: pd.DataFrame, countries: Union[Countries, list[Countr
     """
     return exclude_by_values(df, "country", countries)
 
-def filter_by_event(df: pd.DataFrame, events: Union[str, list[str], None]=None) -> pd.DataFrame:
+
+def filter_by_event(
+    df: pd.DataFrame, events: str | list[str] | None = None
+) -> pd.DataFrame:
     """Filter results by parkrun event name.
 
     Args:
@@ -500,7 +494,10 @@ def filter_by_event(df: pd.DataFrame, events: Union[str, list[str], None]=None) 
     """
     return filter_by_values(df, "event", events)
 
-def exclude_by_event(df: pd.DataFrame, events: Union[str, list[str], None]=None) -> pd.DataFrame:
+
+def exclude_by_event(
+    df: pd.DataFrame, events: str | list[str] | None = None
+) -> pd.DataFrame:
     """Exclude results from specified parkrun events.
 
     Args:
@@ -513,7 +510,10 @@ def exclude_by_event(df: pd.DataFrame, events: Union[str, list[str], None]=None)
     """
     return exclude_by_values(df, "event", events)
 
-def filter_by_australian_state(df: pd.DataFrame, states: Union[AustralianStates, list[AustralianStates], None]=None) -> pd.DataFrame:
+
+def filter_by_australian_state(
+    df: pd.DataFrame, states: AustralianStates | list[AustralianStates] | None = None
+) -> pd.DataFrame:
     """Filter dataframe by Australian State/Territory
 
     Args:
@@ -526,7 +526,10 @@ def filter_by_australian_state(df: pd.DataFrame, states: Union[AustralianStates,
     """
     return filter_by_values(df, "state", states)
 
-def exclude_by_australian_state(df: pd.DataFrame, states: Union[AustralianStates, list[AustralianStates], None]=None) -> pd.DataFrame:
+
+def exclude_by_australian_state(
+    df: pd.DataFrame, states: AustralianStates | list[AustralianStates] | None = None
+) -> pd.DataFrame:
     """Exclude results from specified Australian states/territories.
 
     Args:
@@ -542,8 +545,11 @@ def exclude_by_australian_state(df: pd.DataFrame, states: Union[AustralianStates
     """
     return exclude_by_values(df, "state", states)
 
+
 # Athlete Filters
-def filter_by_athlete(df: pd.DataFrame, athletes: Union[str, list[str], None]=None) -> pd.DataFrame:
+def filter_by_athlete(
+    df: pd.DataFrame, athletes: str | list[str] | None = None
+) -> pd.DataFrame:
     """Filter results by athlete display name.
 
     Args:
@@ -556,7 +562,10 @@ def filter_by_athlete(df: pd.DataFrame, athletes: Union[str, list[str], None]=No
     """
     return filter_by_values(df, "display_name", athletes)
 
-def exclude_by_athlete(df: pd.DataFrame, athletes: Union[str, list[str], None]=None) -> pd.DataFrame:
+
+def exclude_by_athlete(
+    df: pd.DataFrame, athletes: str | list[str] | None = None
+) -> pd.DataFrame:
     """Exclude results for specified athletes.
 
     Args:
@@ -569,7 +578,10 @@ def exclude_by_athlete(df: pd.DataFrame, athletes: Union[str, list[str], None]=N
     """
     return exclude_by_values(df, "display_name", athletes)
 
-def filter_by_first_name(df: pd.DataFrame, first_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+
+def filter_by_first_name(
+    df: pd.DataFrame, first_names: str | list[str] | None = None
+) -> pd.DataFrame:
     """Filter results by athlete first name.
 
     Args:
@@ -582,7 +594,10 @@ def filter_by_first_name(df: pd.DataFrame, first_names: Union[str, list[str], No
     """
     return filter_by_values(df, "first_name", first_names)
 
-def exclude_by_first_name(df: pd.DataFrame, first_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+
+def exclude_by_first_name(
+    df: pd.DataFrame, first_names: str | list[str] | None = None
+) -> pd.DataFrame:
     """Exclude results for athletes with specified first name.
 
     Args:
@@ -595,9 +610,12 @@ def exclude_by_first_name(df: pd.DataFrame, first_names: Union[str, list[str], N
     """
     return exclude_by_values(df, "first_name", first_names)
 
-def filter_by_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+
+def filter_by_last_name(
+    df: pd.DataFrame, last_names: str | list[str] | None = None
+) -> pd.DataFrame:
     """Filter results by athlete last name.
-    
+
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
         first_names (Union[str, list[str], None]): Last name or iterable of last names to include.
@@ -608,9 +626,12 @@ def filter_by_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None
     """
     return filter_by_values(df, "last_name", last_names)
 
-def exclude_by_last_name(df: pd.DataFrame, last_names: Union[str, list[str], None]=None) -> pd.DataFrame:
+
+def exclude_by_last_name(
+    df: pd.DataFrame, last_names: str | list[str] | None = None
+) -> pd.DataFrame:
     """Exclude results for athletes with specified last name.
-    
+
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
         first_names (Union[str, list[str], None]): Last name or iterable of last names
@@ -621,9 +642,12 @@ def exclude_by_last_name(df: pd.DataFrame, last_names: Union[str, list[str], Non
     """
     return exclude_by_values(df, "last_name", last_names)
 
-def filter_by_athlete_id(df: pd.DataFrame, athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None) -> pd.DataFrame:
+
+def filter_by_athlete_id(
+    df: pd.DataFrame, athlete_ids: ParkrunID | list[ParkrunID] | None = None
+) -> pd.DataFrame:
     """Filter results by athlete parkrun ID.
-    
+
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
         athlete_ids (Union[ParkrunID, list[ParkrunID], None]): Athlete parkrun ID or iterable of parkrun IDs
@@ -634,20 +658,26 @@ def filter_by_athlete_id(df: pd.DataFrame, athlete_ids: Union[ParkrunID, list[Pa
     """
     return filter_by_values(df, "parkrun_id", athlete_ids)
 
-def exclude_by_athlete_id(df: pd.DataFrame, athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None) -> pd.DataFrame:
+
+def exclude_by_athlete_id(
+    df: pd.DataFrame, athlete_ids: ParkrunID | list[ParkrunID] | None = None
+) -> pd.DataFrame:
     """Exclude results for specified athlete parkrun IDs.
-    
-        Args:
-            df (pd.DataFrame): DataFrame containing parkrun results.
-            athletes (ParkrunID, list[ParkrunID], None]): Athlete parkrun ID or iterable of parkrun IDs
-                to exclude. Defaults to None.
-    
-        Returns:
-            results (pd.DataFrame): A filtered copy of the DataFrame.
-        """
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        athletes (ParkrunID, list[ParkrunID], None]): Athlete parkrun ID or iterable of parkrun IDs
+            to exclude. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
     return exclude_by_values(df, "parkrun_id", athlete_ids)
 
-def filter_by_parkrun_join_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:
+
+def filter_by_parkrun_join_date(
+    df: pd.DataFrame, start_date: date | None = None, end_date: date | None = None
+) -> pd.DataFrame:
     """Filter results by athlete parkrun registration date.
 
     The date boundaries are inclusive.
@@ -663,9 +693,12 @@ def filter_by_parkrun_join_date(df: pd.DataFrame, start_date: Optional[date]=Non
     """
     return filter_by_date(df, "parkrun_join_date", start_date, end_date)
 
-def exclude_by_parkrun_join_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:
+
+def exclude_by_parkrun_join_date(
+    df: pd.DataFrame, start_date: date | None = None, end_date: date | None = None
+) -> pd.DataFrame:
     """Exclude results by athlete parkrun registration date.
-    
+
     The date boundaries are inclusive.
 
     Args:
@@ -679,10 +712,13 @@ def exclude_by_parkrun_join_date(df: pd.DataFrame, start_date: Optional[date]=No
     """
     return exclude_by_date(df, "parkrun_join_date", start_date, end_date)
 
+
 # Result Filters
-def filter_by_run_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:
+def filter_by_run_date(
+    df: pd.DataFrame, start_date: date | None = None, end_date: date | None = None
+) -> pd.DataFrame:
     """Filter results by parkrun result run date.
-    
+
     The date boundaries are inclusive.
 
     Args:
@@ -696,9 +732,12 @@ def filter_by_run_date(df: pd.DataFrame, start_date: Optional[date]=None, end_da
     """
     return filter_by_date(df, "run_date", start_date, end_date)
 
-def exclude_by_run_date(df: pd.DataFrame, start_date: Optional[date]=None, end_date: Optional[date]=None) -> pd.DataFrame:
+
+def exclude_by_run_date(
+    df: pd.DataFrame, start_date: date | None = None, end_date: date | None = None
+) -> pd.DataFrame:
     """Exclude results by parkrun result run date.
-        
+
     The date boundaries are inclusive.
 
     Args:
@@ -712,7 +751,10 @@ def exclude_by_run_date(df: pd.DataFrame, start_date: Optional[date]=None, end_d
     """
     return exclude_by_date(df, "run_date", start_date, end_date)
 
-def filter_by_run_number(df: pd.DataFrame, minimum: Optional[int]=None, maximum: Optional[int]=None) -> pd.DataFrame:
+
+def filter_by_run_number(
+    df: pd.DataFrame, minimum: int | None = None, maximum: int | None = None
+) -> pd.DataFrame:
     """Filter results by parkrun event run number.
 
     Args:
@@ -725,9 +767,12 @@ def filter_by_run_number(df: pd.DataFrame, minimum: Optional[int]=None, maximum:
     """
     return filter_by_range(df, "run_number", minimum, maximum)
 
-def exclude_by_run_number(df: pd.DataFrame, minimum: Optional[int]=None, maximum: Optional[int]=None) -> pd.DataFrame:
+
+def exclude_by_run_number(
+    df: pd.DataFrame, minimum: int | None = None, maximum: int | None = None
+) -> pd.DataFrame:
     """Exclude results by parkrun event run number.
-    
+
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
         minimum (Optional[int]): Minimum run number to exclude.
@@ -738,9 +783,12 @@ def exclude_by_run_number(df: pd.DataFrame, minimum: Optional[int]=None, maximum
     """
     return exclude_by_range(df, "run_number", minimum, maximum)
 
-def filter_by_position(df: pd.DataFrame, minimum: Optional[int]=None, maximum: Optional[int]=None) -> pd.DataFrame:
+
+def filter_by_position(
+    df: pd.DataFrame, minimum: int | None = None, maximum: int | None = None
+) -> pd.DataFrame:
     """Filter results by parkrun event run number.
-    
+
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
         minimum (Optional[int]): Minimum position to include.
@@ -751,9 +799,12 @@ def filter_by_position(df: pd.DataFrame, minimum: Optional[int]=None, maximum: O
     """
     return filter_by_range(df, "position", minimum, maximum)
 
-def exclude_by_position(df: pd.DataFrame, minimum: Optional[int]=None, maximum: Optional[int]=None) -> pd.DataFrame:
+
+def exclude_by_position(
+    df: pd.DataFrame, minimum: int | None = None, maximum: int | None = None
+) -> pd.DataFrame:
     """Exclude results by parkrun result position.
-        
+
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
         minimum (Optional[int]): Minimum position to exclude.
@@ -764,9 +815,12 @@ def exclude_by_position(df: pd.DataFrame, minimum: Optional[int]=None, maximum: 
     """
     return exclude_by_range(df, "position", minimum, maximum)
 
-def filter_by_age_grade(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Optional[float]=None) -> pd.DataFrame:
+
+def filter_by_age_grade(
+    df: pd.DataFrame, minimum: float | None = None, maximum: float | None = None
+) -> pd.DataFrame:
     """Filter results by parkrun age grade.
-        
+
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
         minimum (Optional[float]): Minimum age grade to include.
@@ -777,9 +831,12 @@ def filter_by_age_grade(df: pd.DataFrame, minimum: Optional[float]=None, maximum
     """
     return filter_by_range(df, "age_grade", minimum, maximum)
 
-def exclude_by_age_grade(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Optional[float]=None) -> pd.DataFrame:
+
+def exclude_by_age_grade(
+    df: pd.DataFrame, minimum: float | None = None, maximum: float | None = None
+) -> pd.DataFrame:
     """Exclude results by parkrun result age grade.
-            
+
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
         minimum (Optional[float]): Minimum age grade to exclude.
@@ -790,7 +847,8 @@ def exclude_by_age_grade(df: pd.DataFrame, minimum: Optional[float]=None, maximu
     """
     return exclude_by_range(df, "age_grade", minimum, maximum)
 
-def filter_by_pb(df: pd.DataFrame, pb: Optional[bool]=None) -> pd.DataFrame:
+
+def filter_by_pb(df: pd.DataFrame, pb: bool | None = None) -> pd.DataFrame:
     """Filter results by personal best status.
 
     Args:
@@ -806,7 +864,10 @@ def filter_by_pb(df: pd.DataFrame, pb: Optional[bool]=None) -> pd.DataFrame:
 
     return df[df["pb"] == pb].copy()
 
-def filter_by_time(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Optional[float]=None) -> pd.DataFrame:
+
+def filter_by_time(
+    df: pd.DataFrame, minimum: float | None = None, maximum: float | None = None
+) -> pd.DataFrame:
     """Filter parkrun results by finishing time in minutes.
 
     The supplied time boundaries are inclusive. Times are
@@ -830,13 +891,17 @@ def filter_by_time(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Opt
         >>> filter_by_time(df, minimum=30)
         >>> filter_by_time(df, minimum=16.5, maximum=22.5)
     """
-    return filter_by_range(df,
-                           "time_seconds",
-                           minimum * 60 if minimum is not None else None,
-                           maximum * 60 if maximum is not None else None
+    return filter_by_range(
+        df,
+        "time_seconds",
+        minimum * 60 if minimum is not None else None,
+        maximum * 60 if maximum is not None else None,
     )
 
-def exclude_by_time(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Optional[float]=None) -> pd.DataFrame:
+
+def exclude_by_time(
+    df: pd.DataFrame, minimum: float | None = None, maximum: float | None = None
+) -> pd.DataFrame:
     """Exclude parkrun results within a finishing time range.
 
     The supplied time boundaries are inclusive. Times are
@@ -858,54 +923,55 @@ def exclude_by_time(df: pd.DataFrame, minimum: Optional[float]=None, maximum: Op
         >>> exclude_times(df, maximum=20)
         >>> exclude_times(df, minimum=30)
     """
-    return exclude_by_range(df,
-                            "time_seconds",
-                            minimum * 60 if minimum is not None else None,
-                            maximum * 60 if maximum is not None else None
+    return exclude_by_range(
+        df,
+        "time_seconds",
+        minimum * 60 if minimum is not None else None,
+        maximum * 60 if maximum is not None else None,
     )
 
 
 def filter_parkruns(
     df: pd.DataFrame,
-    events: Union[str, list[str], None]=None,
-    countries: Union[Countries, list[Countries], None]=None,
-    states: Union[AustralianStates, list[AustralianStates], None]=None,
-    athletes: Union[str, list[str], None]=None,
-    first_names: Union[str, list[str], None]=None,
-    last_names: Union[str, list[str], None]=None,
-    athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None,
-    parkrun_join_start_date: Optional[date]=None,
-    parkrun_join_end_date:  Optional[date]=None,
-    run_start_date: Optional[date]=None,
-    run_end_date: Optional[date]=None,
-    min_run_number: Optional[int]=None,
-    max_run_number: Optional[int]=None,
-    min_position: Optional[int]=None,
-    max_position: Optional[int]=None,
-    min_age_grade: Optional[float]=None,
-    max_age_grade: Optional[float]=None,
-    min_time: Optional[float]=None,
-    max_time: Optional[float]=None,
-    pb: Optional[bool]=None,
-    exclude_events: Union[str, list[str], None]=None,
-    exclude_countries: Union[Countries, list[Countries], None]=None,
-    exclude_states: Union[AustralianStates, list[AustralianStates], None]=None,
-    exclude_athletes: Union[str, list[str], None]=None,
-    exclude_first_names: Union[str, list[str], None]=None,
-    exclude_last_names: Union[str, list[str], None]=None,
-    exclude_athlete_ids: Union[ParkrunID, list[ParkrunID], None]=None,
-    exclude_parkrun_join_start_date: Optional[date]=None,
-    exclude_parkrun_join_end_date: Optional[date]=None,
-    exclude_run_start_date: Optional[date]=None,
-    exclude_run_end_date: Optional[date]=None,
-    exclude_min_run_number: Optional[int]=None,
-    exclude_max_run_number: Optional[int]=None,
-    exclude_min_position: Optional[int]=None,
-    exclude_max_position: Optional[int]=None,
-    exclude_min_age_grade: Optional[float]=None,
-    exclude_max_age_grade: Optional[float]=None,
-    exclude_min_time: Optional[float]=None,
-    exclude_max_time: Optional[float]=None
+    events: str | list[str] | None = None,
+    countries: Countries | list[Countries] | None = None,
+    states: AustralianStates | list[AustralianStates] | None = None,
+    athletes: str | list[str] | None = None,
+    first_names: str | list[str] | None = None,
+    last_names: str | list[str] | None = None,
+    athlete_ids: ParkrunID | list[ParkrunID] | None = None,
+    parkrun_join_start_date: date | None = None,
+    parkrun_join_end_date: date | None = None,
+    run_start_date: date | None = None,
+    run_end_date: date | None = None,
+    min_run_number: int | None = None,
+    max_run_number: int | None = None,
+    min_position: int | None = None,
+    max_position: int | None = None,
+    min_age_grade: float | None = None,
+    max_age_grade: float | None = None,
+    min_time: float | None = None,
+    max_time: float | None = None,
+    pb: bool | None = None,
+    exclude_events: str | list[str] | None = None,
+    exclude_countries: Countries | list[Countries] | None = None,
+    exclude_states: AustralianStates | list[AustralianStates] | None = None,
+    exclude_athletes: str | list[str] | None = None,
+    exclude_first_names: str | list[str] | None = None,
+    exclude_last_names: str | list[str] | None = None,
+    exclude_athlete_ids: ParkrunID | list[ParkrunID] | None = None,
+    exclude_parkrun_join_start_date: date | None = None,
+    exclude_parkrun_join_end_date: date | None = None,
+    exclude_run_start_date: date | None = None,
+    exclude_run_end_date: date | None = None,
+    exclude_min_run_number: int | None = None,
+    exclude_max_run_number: int | None = None,
+    exclude_min_position: int | None = None,
+    exclude_max_position: int | None = None,
+    exclude_min_age_grade: float | None = None,
+    exclude_max_age_grade: float | None = None,
+    exclude_min_time: float | None = None,
+    exclude_max_time: float | None = None,
 ) -> pd.DataFrame:
     """
     Apply multiple optional filters and exclusions to a parkrun results dataframe.
@@ -958,8 +1024,12 @@ def filter_parkruns(
     result = exclude_by_last_name(result, exclude_last_names)
 
     # Parkrun Join Date
-    result = filter_by_parkrun_join_date(result, parkrun_join_start_date, parkrun_join_end_date)
-    result = exclude_by_parkrun_join_date(result, exclude_parkrun_join_start_date, exclude_parkrun_join_end_date)
+    result = filter_by_parkrun_join_date(
+        result, parkrun_join_start_date, parkrun_join_end_date
+    )
+    result = exclude_by_parkrun_join_date(
+        result, exclude_parkrun_join_start_date, exclude_parkrun_join_end_date
+    )
 
     # Run date
     result = filter_by_run_date(result, run_start_date, run_end_date)
@@ -967,7 +1037,9 @@ def filter_parkruns(
 
     # Run number
     result = filter_by_run_number(result, min_run_number, max_run_number)
-    result = exclude_by_run_number(result, exclude_min_run_number, exclude_max_run_number)
+    result = exclude_by_run_number(
+        result, exclude_min_run_number, exclude_max_run_number
+    )
 
     # Position
     result = filter_by_position(result, min_position, max_position)
@@ -985,6 +1057,15 @@ def filter_parkruns(
     result = filter_by_pb(result, pb)
 
     return result
+
+
+def format_time(time_seconds: int) -> str:
+    """Return finish time as HH:MM:SS."""
+
+    hours, remainder = divmod(time_seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+
+    return f"{hours:02}:{minutes:02}:{seconds:02}"
 
 
 if __name__ == "__main__":

@@ -49,6 +49,7 @@ class StorageConfig:
     average_finisher_file: Path = STATS_DIR / "average_finisher.json"
     wilson_index_event_file: Path = STATS_DIR / "wilson_index_event.json"
     p_index_file: Path = STATS_DIR / "p_index.json"
+    attendance_streak_file: Path = STATS_DIR / "attendance_streak.json"
 
 
 @dataclass(frozen=True)

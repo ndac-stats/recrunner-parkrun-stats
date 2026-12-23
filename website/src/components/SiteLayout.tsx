@@ -22,7 +22,7 @@ export default function SiteLayout() {
 
   const statisticsLinks = [
     { to: '/stats/p-index', label: 'P Index' },
-    // { to: '/stats/attendance', label: 'Attendance' },
+    { to: '/stats/wilson-index-events', label: 'Wilson Index (Events)' },
     // { to: '/stats/volunteers', label: 'Volunteers' },
   ];
 

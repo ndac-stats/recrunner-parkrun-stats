@@ -10,6 +10,7 @@ import Overview from './pages/Overview';
 import Milestones from './pages/Milestones';
 import Results from './pages/Results';
 import PIndex from './pages/PIndex';
+import WilsonIndex from './pages/WilsonIndexEvents';
 
 import { loadResults } from './lib/results';
 
@@ -37,6 +38,7 @@ function App() {
           <Route path="/milestones" element={<Milestones />}/>
           <Route path="/results" element={<Results results={results}/>}/>
           <Route path="/stats/p-index" element={<PIndex/>}/>
+          <Route path="/stats/wilson-index-events" element={<WilsonIndex />}/>
           <Route path="*" element={<h1>Page not found</h1>}/>
         </>}
       </Route>

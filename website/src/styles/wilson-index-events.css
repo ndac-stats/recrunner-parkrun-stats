@@ -279,50 +279,6 @@
   grid-column: 1 / -1;
 }
 
-/* Responsive */
-
-@media (max-width: 900px) {
-  .wilson-summary {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .wilson-breakdown-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .wilson-page {
-    padding: 16px;
-  }
-
-  .wilson-summary {
-    gap: 10px;
-  }
-
-  .wilson-card {
-    padding: 14px;
-  }
-
-  .wilson-card-value {
-    font-size: 27px;
-  }
-
-  .wilson-breakdown-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .wilson-event-list {
-    grid-template-columns: 1fr;
-  }
-
-  .wilson-controls {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-
 /* Wilson Index Event Explorer */
 
 .event-explorer {
@@ -514,34 +470,4 @@
 .event-explorer-placeholder p {
   margin: 0;
   font-size: 13px;
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-  .selected-event-summary {
-    gap: 10px;
-    padding: 15px;
-  }
-
-  .selected-event-summary strong {
-    font-size: 22px;
-  }
-
-  .selected-event-header {
-    padding: 16px;
-  }
-
-  .event-run-results {
-    padding: 0 14px;
-  }
-
-  .event-run-result {
-    align-items: flex-start;
-  }
-
-  .event-status {
-    font-size: 10px;
-    padding: 5px 8px;
-  }
 }

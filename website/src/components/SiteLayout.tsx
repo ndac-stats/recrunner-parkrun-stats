@@ -21,9 +21,9 @@ export default function SiteLayout() {
   ];
 
   const statisticsLinks = [
+    { to: '/stats/average-location', label: 'Average Location' },
     { to: '/stats/p-index', label: 'P Index' },
     { to: '/stats/wilson-index-events', label: 'Wilson Index (Events)' },
-    // { to: '/stats/volunteers', label: 'Volunteers' },
   ];
 
   return <div className="app-shell">

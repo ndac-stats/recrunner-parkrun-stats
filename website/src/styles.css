@@ -8,6 +8,7 @@
 @import "styles/p-index.css";
 @import "styles/stats-dropdown.css";
 @import "styles/wilson-index-events.css";
+@import "styles/average-location.css";
 
 :root {
     font-family: 'DM Sans', sans-serif;

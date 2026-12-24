@@ -11,6 +11,7 @@ import Milestones from './pages/Milestones';
 import Results from './pages/Results';
 import PIndex from './pages/PIndex';
 import WilsonIndex from './pages/WilsonIndexEvents';
+import AverageLocation from './pages/AverageLocation';
 
 import { loadResults } from './lib/results';
 
@@ -39,6 +40,7 @@ function App() {
           <Route path="/results" element={<Results results={results}/>}/>
           <Route path="/stats/p-index" element={<PIndex/>}/>
           <Route path="/stats/wilson-index-events" element={<WilsonIndex />}/>
+          <Route path="/stats/average-location" element={<AverageLocation />}/>
           <Route path="*" element={<h1>Page not found</h1>}/>
         </>}
       </Route>

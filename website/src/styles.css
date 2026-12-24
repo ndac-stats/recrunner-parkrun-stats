@@ -19,7 +19,9 @@
     text-rendering: optimizeLegibility;
     font-smooth: always;
     --navy: #0c326a;
+    --blue: #0250cf;
     --yellow: #febe10;
+    --bright-yellow: #f5e902;
     --ink: #14243b;
     --muted: #69788e;
     --line: #e5eaf1;

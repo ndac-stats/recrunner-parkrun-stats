@@ -95,13 +95,6 @@
   padding: 46px 0 34px;
 }
 
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 1.6px;
-  font-weight: 700;
-  color: #0a329e;
-}
-
 .welcome h2,
 .section-heading h2 {
   font-family: 'Space Grotesk', sans-serif;
@@ -210,20 +203,21 @@
   transition: 0.2s;
 }
 
-.location-card.blue {
-  background: linear-gradient(145deg, #172d50, #111d32);
-  border-color: #304d78;
+.location-card.left {
+  background: linear-gradient(145deg, var(--navy), var(--blue));
+  border-color: var(--line);
 }
 
-.location-card.purple {
-  background: linear-gradient(145deg, #292143, #171a31);
-  border-color: #49406c;
+.location-card.right {
+  background: linear-gradient(235deg, var(--navy), var(--blue));
+  border-color: var(--line);
 }
 
 .location-card h3 {
   margin: 8px 0 0;
   font-size: 18px;
   font-weight: 600;
+  color: var(--yellow);
 }
 
 .location-icon {

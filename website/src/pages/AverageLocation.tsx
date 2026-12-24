@@ -41,7 +41,7 @@ function LocationCard({
     title: string;
     subtitle: string;
     location: WeightedLocation;
-    variant: "blue" | "purple";
+    variant: "left" | "right";
 }) {
     return (
         <div className={`location-card ${variant}`}>
@@ -102,14 +102,14 @@ export default function AverageLocation() {
                     title="Each event contributes to average for every visit"
                     subtitle="ATTENDANCE WEIGHTED"
                     location={stats.attendance_weighted}
-                    variant="blue"
+                    variant="left"
                 />
 
                 <LocationCard
                     title="Each event only counted once towards average"
                     subtitle="EVENT WEIGHTED"
                     location={stats.event_weighted}
-                    variant="purple"
+                    variant="right"
                 />
             </section>
         </>

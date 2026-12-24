@@ -237,12 +237,12 @@
   padding: 25px;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, var(--navy), var(--blue));
+  background: linear-gradient(90deg, var(--blue), var(--navy));
 }
 
 .active-highlight {
   border-color: var(--line);
-  background: linear-gradient(235deg, var(--navy), var(--blue));
+  background: linear-gradient(90deg, var(--navy), var(--blue));
 }
 
 .highlight-icon {

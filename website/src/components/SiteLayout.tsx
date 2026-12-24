@@ -21,6 +21,7 @@ export default function SiteLayout() {
   ];
 
   const statisticsLinks = [
+    { to: '/stats/attendance-streak', label: 'Attendance Streak' },
     { to: '/stats/average-location', label: 'Average Location' },
     { to: '/stats/p-index', label: 'P Index' },
     { to: '/stats/wilson-index-events', label: 'Wilson Index (Events)' },

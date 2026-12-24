@@ -12,6 +12,7 @@ import Results from './pages/Results';
 import PIndex from './pages/PIndex';
 import WilsonIndex from './pages/WilsonIndexEvents';
 import AverageLocation from './pages/AverageLocation';
+import AttendanceStreak from './pages/AttendanceStreak';
 
 import { loadResults } from './lib/results';
 
@@ -41,6 +42,7 @@ function App() {
           <Route path="/stats/p-index" element={<PIndex/>}/>
           <Route path="/stats/wilson-index-events" element={<WilsonIndex />}/>
           <Route path="/stats/average-location" element={<AverageLocation />}/>
+          <Route path="/stats/attendance-streak" element={<AttendanceStreak />}/>
           <Route path="*" element={<h1>Page not found</h1>}/>
         </>}
       </Route>

@@ -39,7 +39,7 @@ export default function Milestones() {
           a.display_name.localeCompare(b.display_name);
       });
   }, [milestoneData, month]);
-  
+
 
   const grouped = shown.reduce<Record<string, Milestone[]>>(
     (acc, m) => {

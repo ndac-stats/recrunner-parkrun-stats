@@ -11,6 +11,7 @@
 @import "styles/wilson-index-events.css";
 @import "styles/average-location.css";
 @import "styles/attendance-streak.css";
+@import "styles/average-finisher.css";
 
 :root {
     font-family: 'DM Sans', sans-serif;
@@ -26,7 +27,8 @@
     --ink: #14243b;
     --muted: #69788e;
     --line: #e5eaf1;
-    --surface: #fff
+    --surface: #fff;
+    --green: #16a45a;
 }
 
 * {

@@ -46,7 +46,7 @@ export default function YellowTops() {
         <div className="hero-content">
           <div className="shirt-icon">👕</div>
           <p className="eyebrow">CLUB CHALLENGE</p>
-          <h1>Yellow Tops Tracker</h1>
+          <h1>Yellow Top Tracker</h1>
           <p className="subtitle">
             Tracking where our club colours have been spotted at parkrun.
           </p>

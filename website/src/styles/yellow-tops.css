@@ -1,0 +1,293 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #292929;
+  background: #faf9f5;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.hero {
+  background: linear-gradient(135deg, #ffdf35, #ffc400);
+  padding: 65px 20px 85px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.shirt-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -2px;
+}
+
+.subtitle {
+  font-size: 16px;
+  margin-top: 16px;
+  color: #514000;
+}
+
+.container {
+  max-width: 1100px;
+  padding: 0 24px;
+  margin: -45px auto 0;
+  position: relative;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 5px 25px #0000000b;
+}
+
+.stat-icon {
+  font-size: 25px;
+}
+
+.stat-number {
+  font-size: 34px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.stat-label {
+  color: #777;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.locations-section {
+  padding: 55px 0 30px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+  margin: 0;
+}
+
+.section-heading p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.result-count {
+  background: #fff0ae;
+  color: #735700;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.search-input,
+.sort-select {
+  padding: 14px 16px;
+  border: 1px solid #e5e2d9;
+  background: white;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-input:focus,
+.sort-select:focus {
+  border-color: #e8bb00;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.location-card {
+  background: white;
+  border: 1px solid #eeece5;
+  border-radius: 14px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.location-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #0000000c;
+}
+
+.location-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0eee8;
+}
+
+.location-pin {
+  font-size: 23px;
+}
+
+.location-info {
+  flex: 1;
+}
+
+.location-info h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.location-info span {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.count-badge {
+  background: #fff1a8;
+  color: #715700;
+  font-weight: 800;
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.member-list {
+  padding-top: 12px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.member-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff1b3;
+  color: #765b00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.shirt {
+  margin-left: auto;
+  font-size: 15px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+}
+
+.empty-state span {
+  font-size: 40px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: #888;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .hero {
+    padding: 45px 20px 75px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 16px 8px;
+  }
+
+  .stat-number {
+    font-size: 25px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

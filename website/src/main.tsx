@@ -14,6 +14,7 @@ import WilsonIndex from './pages/WilsonIndexEvents';
 import AverageLocation from './pages/AverageLocation';
 import AttendanceStreak from './pages/AttendanceStreak';
 import AverageFinisher from './pages/AverageFinisher';
+import YellowTops from './pages/YellowTops';
 
 import { loadResults } from './lib/results';
 
@@ -45,6 +46,7 @@ function App() {
           <Route path="/stats/average-location" element={<AverageLocation />}/>
           <Route path="/stats/attendance-streak" element={<AttendanceStreak />}/>
           <Route path="/stats/average-finisher" element={<AverageFinisher />}/>
+          <Route path="/yellow-tops" element={<YellowTops />}/>
           <Route path="*" element={<h1>Page not found</h1>}/>
         </>}
       </Route>

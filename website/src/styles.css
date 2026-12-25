@@ -12,6 +12,7 @@
 @import "styles/average-location.css";
 @import "styles/attendance-streak.css";
 @import "styles/average-finisher.css";
+@import "styles/yellow-tops.css";
 
 :root {
     font-family: 'DM Sans', sans-serif;

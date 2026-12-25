@@ -109,29 +109,24 @@
 
 .location-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
 .location-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 20px;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.location-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px var(--ink);
+  background-color: var(--surface);
+  cursor: pointer;
 }
 
 .location-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  list-style: none;
+  cursor: pointer;
+}
+
+.location-header::-webkit-details-marker {
+  display: none;
 }
 
 .location-pin {
@@ -209,4 +204,18 @@ footer {
   padding: 35px 10px;
   color: var(--muted);
   font-size: 13px;
+}
+
+.expand-icon {
+  margin-left: auto;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.location-card[open] .expand-icon {
+  transform: rotate(180deg);
+}
+
+.location-card .member-list {
+  padding-top: 12px;
 }

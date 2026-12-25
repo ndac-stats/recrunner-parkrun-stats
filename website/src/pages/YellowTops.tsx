@@ -108,32 +108,43 @@ export default function YellowTops() {
 
           <div className="location-grid">
             {filteredLocations.map(([location, members]) => (
-              <article className="location-card" key={location}>
-                <div className="location-header">
+              <details className="location-card" key={location}>
+                <summary className="location-header">
                   <div className="location-pin">📍</div>
+
                   <div className="location-info">
                     <h3>{location}</h3>
                     <span>
-                      {members.length} {members.length === 1 ? "appearance" : "appearances"}
+                      {members.length}{" "}
+                      {members.length === 1 ? "appearance" : "appearances"}
                     </span>
                   </div>
+
                   <div className="count-badge">{members.length}</div>
-                </div>
+
+                  <span className="expand-icon">▼</span>
+                </summary>
 
                 <div className="member-list">
                   {members.map((member, index) => (
                     <div className="member" key={`${member}-${index}`}>
                       <span className="member-avatar">
-                        {member.split(" ").map(n => n[0]).slice(0, 2).join("")}
+                        {member
+                          .split(" ")
+                          .map(n => n[0])
+                          .slice(0, 2)
+                          .join("")}
                       </span>
+
                       <span>{member}</span>
                       <span className="shirt">👕</span>
                     </div>
                   ))}
                 </div>
-              </article>
+              </details>
             ))}
           </div>
+
 
           {filteredLocations.length === 0 && (
             <div className="empty-state">

@@ -9,6 +9,11 @@ import { ErrorState, Loading } from './components/Status';
 import Overview from './pages/Overview';
 import Milestones from './pages/Milestones';
 import Results from './pages/Results';
+import PIndex from './pages/PIndex';
+import WilsonIndex from './pages/WilsonIndexEvents';
+import AverageLocation from './pages/AverageLocation';
+import AttendanceStreak from './pages/AttendanceStreak';
+import AverageFinisher from './pages/AverageFinisher';
 
 import { loadResults } from './lib/results';
 
@@ -35,6 +40,11 @@ function App() {
           <Route path="/" element={<Overview results={results}/>}/>
           <Route path="/milestones" element={<Milestones />}/>
           <Route path="/results" element={<Results results={results}/>}/>
+          <Route path="/stats/p-index" element={<PIndex/>}/>
+          <Route path="/stats/wilson-index-events" element={<WilsonIndex />}/>
+          <Route path="/stats/average-location" element={<AverageLocation />}/>
+          <Route path="/stats/attendance-streak" element={<AttendanceStreak />}/>
+          <Route path="/stats/average-finisher" element={<AverageFinisher />}/>
           <Route path="*" element={<h1>Page not found</h1>}/>
         </>}
       </Route>

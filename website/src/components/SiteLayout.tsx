@@ -6,7 +6,8 @@ import {
   Menu,
   Search,
   BarChart3,
-  ChevronDown
+  ChevronDown,
+  Shirt
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -18,6 +19,7 @@ export default function SiteLayout() {
     { to: '/', label: 'Overview', icon: Home },
     { to: '/milestones', label: 'Milestones', icon: Award },
     { to: '/results', label: 'Results', icon: Search },
+    { to: '/yellow-tops', label: 'Yellow Tops', icon: Shirt },
   ];
 
   const statisticsLinks = [

@@ -20,23 +20,25 @@
         "Mark Sweet",
         "Clare McKay",
         "Isabel Mawby",
-        "Linda Champion",
-        "Darren Champion",
-        "Dave Fallon",
+        "Tobias Blair",
+        "David Fallon",
         "Carol Fallon",
         "Lyn Chan",
-        "Samang Chan",
-        "Ben Kilpatrick",
-        "Matthew Taylor",
+        "Samii Chan",
         "Sarah Taylor",
-        "Brenton Treloar",
+        "Matt Taylor",
         "Karen Beck-Treloar",
-        "Stephen Shears",
-        "Paula Brooks",
+        "Brenton Treloar",
+        "Linda Champion",
+        "Darren Champion",
+        "Steve Shears",
         "Laura Price",
+        "Paula Brooks",
         "Mark Finlay",
         "Luke Jansons",
-        "Maya Jansons"
+        "Maya Jansons",
+        "Molly Jansons",
+        "Kat Hill"
     ],
     "Albury Wodonga": [
         "Caitlin Pywell"
@@ -92,7 +94,8 @@
     ],
     "Altona Beach": [
         "Isabel Mawby",
-        "April Sweet"
+        "April Sweet",
+        "Mark Sweet"
     ],
     "Amager Fælled": [
         "Isabel Mawby"
@@ -117,7 +120,8 @@
         "Roger Barton",
         "Ruth Denton",
         "Matt Denton",
-        "April Sweet"
+        "April Sweet",
+        "Mark Sweet"
     ],
     "Ashgrove": [
         "Chris Drakard",
@@ -150,8 +154,11 @@
         "Chris Drakard",
         "Isabel Mawby"
     ],
+    "Baxter": [
+        "Matt Denton"
+    ],
     "Bay East Garden": [
-        "Robert Tirimacco"
+        "Rob Tirimacco"
     ],
     "Bayview Road": [
         "Chris Drakard",
@@ -162,7 +169,7 @@
         "Isabel Mawby"
     ],
     "Beaufort Lake": [
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "Bedok Reservoir": [
         "Matt Denton"
@@ -204,8 +211,7 @@
     ],
     "Bellerive": [
         "Paula Brooks",
-        "Ruth Denton",
-        "Chris Drakard"
+        "Ruth Denton"
     ],
     "Bells Parade": [
         "Chris Drakard"
@@ -215,7 +221,6 @@
         "Richard Frimpong"
     ],
     "Berwick Springs": [
-        "Caitlin Pywell",
         "Caitlin Pywell"
     ],
     "Bibra Lake": [
@@ -245,7 +250,8 @@
     "Brea Reservoir": [
         "Matt Denton",
         "Jacque Axford",
-        "Josh Axford"
+        "Josh Axford",
+        "Lilybeth Axford"
     ],
     "Bright": [
         "Alexander Phillips-Hughes",
@@ -266,9 +272,11 @@
     "Broken Hill Racecourse": [
         "Matt Fallon",
         "Rob Cederblad",
-        "Tracy McCol",
+        "Tracy McColl",
         "Josh Axford",
         "April Sweet",
+        "Mark Sweet",
+        "Chris Drakard",
         "Chris Harris"
     ],
     "Brueton": [
@@ -279,40 +287,38 @@
         "Tomas Drakard"
     ],
     "Burley Griffin": [
-        "Matthew Skeen",
-        "Clare McKay"
+        "Matt Skeen"
     ],
     "Bushy Park": [
-        "Denise Visciglio",
-        "David Visciglio",
-        "Ruth Denton",
-        "Stephen Shears",
+        "Debbie Richards",
+        "April Sweet",
         "Paula Brooks",
         "Mark Sweet",
         "Tobias Blair",
         "Chris Drakard",
-        "April Sweet",
-        "Debbie Richards",
+        "Ruth Denton",
+        "Steve Shears",
+        "Denise Visciglio",
+        "David Visciglio",
         "Linda Katselis",
-        "Chris Harris",
-        "Isabel Mawby"
+        "Chris Harris"
     ],
     "Byxbee": [
-        "Tracy McCol"
+        "Matt Skeen",
+        "Tracy McColl"
     ],
     "Cairns": [
         "Stuart Drayton",
         "Linda Katselis",
         "Chris Drakard",
-        "Tomas Drakard",
         "Debbie Richards",
         "Steve Richards"
     ],
     "Calembeen": [
         "Isabel Mawby",
         "Bethany Caldwell",
-        "Alexander Phillips-Hughes",
-        "Tobias Blair"
+        "Tobias Blair",
+        "Alex Phillips-Hughes"
     ],
     "Campaspe": [
         "Laura Price",
@@ -397,8 +403,11 @@
         "Renee Olds"
     ],
     "Claisebrook Cove": [
-        "Matthew Skeen",
-        "Naomi Trenaman"
+        "Matt Skeen",
+        "Lyn Chan"
+    ],
+    "Clapham Common": [
+        "Isabel Mawby"
     ],
     "Clare Valley": [
         "Team parkrun"
@@ -438,7 +447,8 @@
         "Caitlin Pywell"
     ],
     "Coburg": [
-        "Isabel Mawby"
+        "Isabel Mawby",
+        "Tobias Blair"
     ],
     "Coffs Harbour": [
         "Chris Drakard",
@@ -481,7 +491,7 @@
         "Kat Hill"
     ],
     "Coombs": [
-        "Matthew Skeen"
+        "Matt Skeen"
     ],
     "Copper Trail": [
         "Michelle DeBrenne",
@@ -523,8 +533,11 @@
     "Cowpasture Reserve, Camden": [
         "Toby Griffiths"
     ],
+    "Cruikshank Park": [
+        "Tobias Blair"
+    ],
     "Curl Curl": [
-        "Matthew Skeen"
+        "Matt Skeen"
     ],
     "Cyclopark": [
         "David Visciglio",
@@ -532,14 +545,16 @@
     ],
     "Cyril Curtain Reserve": [
         "Kat Hill",
-        "Isabel Mawby"
+        "Isabel Mawby",
+        "April Sweet",
+        "Mark Sweet"
     ],
     "Dallas Burston Polo Club": [
         "Debbie Richards"
     ],
     "Dandenong": [
         "Richard Frimpong",
-        "Katrina Long"
+        "Kat Long"
     ],
     "Darebin": [
         "Isabel Mawby",
@@ -552,13 +567,13 @@
         "Steve Richards",
         "Chris Harris",
         "Lyn Chan",
-        "Samang Chan",
-        "Tomas Drakard",
+        "Samii Chan",
         "Chris Drakard",
-        "Paige Bateman",
+        "Tomas Drakard",
         "Chris Hartwig",
+        "Paige Bateman",
+        "Nathan Rout-Pitt-Pitt",
         "Isabel Mawby",
-        "Nathan Rout",
         "Naomi Findlay"
     ],
     "Dawesville": [
@@ -589,7 +604,8 @@
         "Matt Denton"
     ],
     "Dorset Recreation Reserve": [
-        "Katrina Long"
+        "Kat Long",
+        "Christine Waller"
     ],
     "Drage Reserve": [
         "Luke Jansons",
@@ -603,7 +619,7 @@
         "Sian Bisschop",
         "Carol Fidge",
         "James O'Keefe",
-        "Katrina Long",
+        "Kat Long",
         "Ruth Denton",
         "Laura Price",
         "Taylos Bunce",
@@ -612,7 +628,7 @@
         "Anita Gowin",
         "Rob Cederblad",
         "Paul Bovington",
-        "Stephen Shears",
+        "Steve Shears",
         "Paula Brooks",
         "Debbie Richards",
         "Steve Richards",
@@ -622,14 +638,14 @@
         "Carol Fallon",
         "Dave Fallon",
         "Matt Denton",
-        "Sarah McClymont",
+        "Sarah Bolton",
         "Ryan Bolton",
         "Isabel Mawby",
         "Russell Tovey",
         "Tomas Drakard",
         "Chris Drakard",
         "Laura Price",
-        "Katrina Long",
+        "Kat Long",
         "Joanne Porter",
         "Paula Brooks",
         "Tierney Cavanagh",
@@ -659,10 +675,10 @@
         "Matt Denton"
     ],
     "East Coast Park": [
-        "Lyn Chan",
-        "Samang Chan",
-        "Thomas Cook",
         "Kara McLeod",
+        "Lyn Chan",
+        "Samii Chan",
+        "Thomas Cook",
         "Denise Visciglio",
         "David Visciglio",
         "Rowell Jimenez"
@@ -678,9 +694,6 @@
     ],
     "Echuca Moama": [
         "Isabel Mawby",
-        "Chris Drakard",
-        "Tomas Drakard",
-        "Kellie Grady",
         "Kellie Grady"
     ],
     "Edinburgh": [
@@ -719,7 +732,7 @@
         "Stephen Cockrum",
         "Scott Gaehl",
         "Paul Bovington",
-        "Stephen Shears",
+        "Steve Shears",
         "Debbie Richards",
         "Steve Richards",
         "Matt Skeen",
@@ -744,24 +757,23 @@
         "Chris Harris"
     ],
     "Fort William": [
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "Frank Keenan Reserve": [
         "Jodie Bonney",
         "Isabel Mawby"
     ],
     "Frankston Nature Conservation Reserve": [
-        "Ruth Denton",
-        "Michelle Debrenne"
+        "Ruth Denton"
     ],
     "Frog Hollow": [
-        "Laura Price",
-        "Ruth Denton",
-        "Mark Sweet",
         "April Sweet",
-        "Paula Brooks",
+        "Mark Sweet",
         "Denise Visciglio",
         "David Visciglio",
+        "Ruth Denton",
+        "Laura Price",
+        "Paula Brooks",
         "Caitlin Pywell"
     ],
     "Fulham Palace": [
@@ -787,11 +799,11 @@
         "Ruth Denton"
     ],
     "Geographe Bay": [
-        "Chris Drakard",
-        "Tomas Drakard"
+        "Chris Drakard"
     ],
     "Ginninderra": [
-        "Naomi Findlay"
+        "Naomi Findlay",
+        "Kat Hill"
     ],
     "Gladstone": [
         "Chris Drakard"
@@ -801,7 +813,8 @@
     ],
     "Golden Beach": [
         "Kris Ellis",
-        "Edward Rosenzweig"
+        "Tracy Rosenzweig",
+        "Ed Rosenzweig"
     ],
     "Goldfields Reservoir": [
         "Tobias Blair"
@@ -810,7 +823,7 @@
         "Mark Finlay"
     ],
     "Goolwa": [
-        "Stephen Shears",
+        "Steve Shears",
         "Roger Barton",
         "Ruth Denton",
         "Laura Price",
@@ -853,25 +866,30 @@
         "Eddie Symons"
     ],
     "Goulburn River Trail, Seymour": [
-        "Stephen Shears",
+        "Steve Shears",
         "Kellie Grady"
+    ],
+    "Grand Ridge Rail Trail": [
+        "Isabel Mawby"
     ],
     "Great Southern Rail Trail, Korumburra": [
         "Isabel Mawby",
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "GreenWay": [
         "Chris Harris"
     ],
     "Gunnersbury": [
         "Isabel Mawby",
-        "Chris Drakard"
+        "Chris Drakard",
+        "Tomas Drakard"
     ],
     "Haga": [
         "Isabel Mawby"
     ],
     "Hagley": [
         "Caitlin Pywell",
+        "Matt Denton",
         "Tierney Cavanagh",
         "Matt Irvine"
     ],
@@ -884,11 +902,13 @@
         "Steve Richards",
         "April Sweet",
         "Mark Sweet",
-        "Tracy McCol"
+        "Tracy McCol",
+        "Tobias Blair",
+        "Alex Phillips-Hughes"
     ],
     "Hamilton Island": [
-        "Robert Tirimacco",
-        "Katrina Long"
+        "Rob Tirimacco",
+        "Kat Long"
     ],
     "Hanmer Forest": [
         "Roger Barton",
@@ -900,11 +920,9 @@
         "Michelle Debrenne"
     ],
     "Harrow": [
+        "Chris Drakard",
         "Tomas Drakard",
-        "Chris Drakard",
-        "Chris Drakard",
-        "Isabel Mawby",
-        "Tomas Drakard"
+        "Isabel Mawby"
     ],
     "Hastings Foreshore": [
         "Patrick Parham",
@@ -938,6 +956,9 @@
         "Jodie Bonney",
         "Matt Irvine"
     ],
+    "Inveresk Precint": [
+        "Heather Risborg"
+    ],
     "Inverloch": [
         "Caitlin Pywell",
         "Isabel Mawby",
@@ -947,12 +968,15 @@
     "Ipswich QLD": [
         "Mark Sweet",
         "April Sweet",
-        "Katrina Long",
+        "Kat Long",
         "Laura Price"
     ],
     "Jakes Point": [
         "Tomas Drakard",
         "Chris Drakard"
+    ],
+    "Jamaica Pond": [
+        "Tierney Cavanagh"
     ],
     "Jamestown Golf Course": [
         "Matt Irvine",
@@ -996,7 +1020,7 @@
     "Jindabyne": [
         "Tobias Blair",
         "Taylos Bunce",
-        "Taylos Bunce"
+        "Madi Bunce"
     ],
     "Jubilee Way": [
         "Team parkrun"
@@ -1020,7 +1044,7 @@
         "Marivic Abuyen",
         "Joanne Jimenez",
         "Sharon Gaviola",
-        "Nathan Rout-Pitt",
+        "Nathan Rout-Pitt-Pitt",
         "Sarah Bolton",
         "Ryan Bolton",
         "Rob Tirimacco",
@@ -1067,10 +1091,14 @@
     "Kashiwanoha": [
         "Mark Finlay"
     ],
+    "Kate Reed": [
+        "Chris Drakard"
+    ],
     "Katherine Hot Springs": [
         "Chris Drakard",
         "Tomas Drakard",
-        "April Sweet"
+        "April Sweet",
+        "Mark Sweet"
     ],
     "Kawana": [
         "Kobi Batson",
@@ -1082,16 +1110,18 @@
         "Chris Harris"
     ],
     "Kerang Regional": [
-        "April Sweet"
+        "April Sweet",
+        "Mark Sweet"
     ],
     "Kiessee": [
         "Bethany Caldwell"
     ],
     "Kingston Park": [
+        "Peter George",
         "Chris Drakard"
     ],
     "Kirkdale Reserve": [
-        "Sarah McClymont",
+        "Sarah Bolton",
         "Ryan Bolton",
         "Isabel Mawby",
         "Tobias Blair",
@@ -1110,15 +1140,14 @@
     "Kununurra": [
         "Carol Fallon",
         "Dave Fallon",
-        "Stephen Shears",
+        "Steve Shears",
         "Chris Drakard",
         "Tomas Drakard",
         "Caitlin Pywell"
     ],
     "Lake Boga Foreshore": [
         "Laura Price",
-        "Ruth Denton",
-        "Matilda Duncan"
+        "Ruth Denton"
     ],
     "Lake Fyans Walking Track": [
         "Chris Drakard",
@@ -1126,7 +1155,7 @@
         "Tobias Blair",
         "Laura Price",
         "Ruth Denton",
-        "Katrina Long"
+        "Kat Long"
     ],
     "Lake Mary Ann Tingkkarli": [
         "Caitlin Pywell"
@@ -1136,9 +1165,9 @@
         "April Sweet",
         "Mark Sweet",
         "Ruth Denton",
-        "Katrina Long",
+        "Kat Long",
         "Matilda Duncan",
-        "Robert Crowther",
+        "Rob Crowther",
         "Debbie Richards",
         "Steve Richards"
     ],
@@ -1158,19 +1187,19 @@
         "Heather Risborg"
     ],
     "Lawson": [
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "Leavesden Country": [
         "Chris Drakard"
     ],
     "Leeton Sport and Recreation Precinct": [
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "Lismore": [
         "Dylan Switalski"
     ],
     "Lithgow": [
-        "Sarah McClymont",
+        "Sarah Bolton",
         "Ryan Bolton"
     ],
     "Lochend Woods": [
@@ -1192,13 +1221,15 @@
         "Laura Price",
         "Kris Ellis",
         "Joanne Porter",
-        "Lyn Chan",
         "Lyn Chan"
     ],
     "Manjimup": [
         "Chris Drakard",
         "Tomas Drakard",
         "Matt Denton"
+    ],
+    "Mansfield Botanic": [
+        "Isabel Mawby"
     ],
     "Maria Creek Reserve": [
         "Linda Dunlevey",
@@ -1227,7 +1258,9 @@
     ],
     "Maribyrnong": [
         "Isabel Mawby",
-        "April Sweet"
+        "Chris Drakard",
+        "April Sweet",
+        "Mark Sweet"
     ],
     "Marina": [
         "Chris Drakard",
@@ -1242,7 +1275,7 @@
         "Team parkrun"
     ],
     "Meijo koen": [
-        "Nathan Rout"
+        "Nathan Rout-Pitt"
     ],
     "Memorial Park": [
         "Kat Long",
@@ -1328,18 +1361,16 @@
         "Darren Champion",
         "Sian Bisschop",
         "Tierney Cavanagh",
-        "Toby Griffiths",
-        "Matthew Skeen",
         "Richard Frimpong",
-        "Tobias Blair",
-        "Isabel Mawby",
         "April Sweet",
         "Mark Sweet",
+        "Isabel Mawby",
+        "Tobias Blair",
+        "Matt Skeen",
+        "Toby Griffiths",
         "Ruth Denton",
         "Laura Price",
-        "Katrina Long",
-        "Tierney Cavanagh",
-        "Sian Bisschop",
+        "Kat Long",
         "Carol Fidge",
         "Michael Jones",
         "John Peacock"
@@ -1385,8 +1416,9 @@
         "Isabel Mawby"
     ],
     "Momoi harappa koen": [
-        "Richard Frimpong",
-        "Chris Hartwig"
+        "Chris Hartwig",
+        "Josh Hartwig",
+        "Richard Frimpong"
     ],
     "Montrose Foreshore": [
         "Chris Drakard",
@@ -1478,7 +1510,7 @@
         "Michelle DeBrenne"
     ],
     "Mount Beauty": [
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "Mount Gambier": [
         "Debbie Richards",
@@ -1514,9 +1546,6 @@
     ],
     "Mullum Mullum": [
         "Linda Katselis"
-    ],
-    "Murray Bridge": [
-        ""
     ],
     "Myponga Reservoir": [
         "Clare McKay",
@@ -1625,7 +1654,7 @@
         "Toby Griffiths",
         "Lyn Chan",
         "Samii Chan",
-        "Nathan Rout-Pitt",
+        "Nathan Rout-Pitt-Pitt",
         "Russell Tovey",
         "Teresa Barton",
         "Roger Barton",
@@ -1649,38 +1678,41 @@
         "Tomas Drakard"
     ],
     "Nhill": [
-        "Tobias Blair",
-        "Laura Price",
         "Ruth Denton",
-        "Tracy McCol",
+        "Laura Price",
+        "Jodie Bonney",
+        "Tobias Blair",
+        "Tracy McColl",
         "April Sweet",
         "Mark Sweet",
         "Bethany Caldwell",
         "Russell Tovey",
-        "Katrina Long",
+        "Kat Long",
         "Caitlin Pywell"
     ],
     "Nightcliff": [
         "Jacko Jackman",
         "Lyn Chan",
-        "Samang Chan",
+        "Samii Chan",
         "Isabel Mawby",
+        "Kellie Grady",
+        "Tracy McColl",
         "Caitlin Pywell"
     ],
     "Noosa": [
-        "Matthew Skeen"
+        "Matt Skeen"
     ],
     "North Shore": [
         "James O'Keefe"
     ],
     "North Sydney": [
         "Lyn Chan",
-        "Samang Chan",
+        "Sam Chan",
         "Denise Visciglio",
         "David Visciglio",
         "Cindy Gore",
         "Tim Gore",
-        "Michelle Debrenne",
+        "Michelle DeBrenne",
         "Jacko Jackman",
         "Linda Champion",
         "Darren Champion",
@@ -1688,15 +1720,16 @@
         "Laura Price",
         "Marivic Abuyen",
         "Neil Percy",
-        "Toby Griffiths",
-        "Matthew Skeen",
+        "Toby Griffith",
+        "Matt Skeen",
         "Chris Hartwig",
-        "Belinda Nielsen",
-        "Tim Pennel",
+        "Bel Nielsen",
+        "Tim Pennell",
         "Debbie Richards",
         "Steve Richards",
         "April Sweet",
-        "Paula Brooks"
+        "Paula Brooks",
+        "Mark Sweet"
     ],
     "North Wollongong": [
         "Joanne Porter"
@@ -1712,7 +1745,7 @@
         "Team parkrun"
     ],
     "Oaklands Estate Reserve": [
-        "Matthew Skeen",
+        "Matt Skeen",
         "Kat Long",
         "Kat Hill",
         "Sarah Bolton",
@@ -1727,7 +1760,7 @@
         "Debbie Richards",
         "Steve Richards",
         "Michelle DeBrenne",
-        "Stephen Shears",
+        "Steve Shears",
         "Angela Simpson",
         "Stephen Cockrum",
         "Denise Visciglio",
@@ -1842,9 +1875,9 @@
         "Laura Price",
         "Ruth Denton",
         "Lyn Chan",
-        "Matthew Skeen",
+        "Renee Olds",
         "Toby Griffiths",
-        "Renee Olds"
+        "Matt Skeen"
     ],
     "Parramatta": [
         "Chris Harris"
@@ -1871,11 +1904,11 @@
         "Matt Denton",
         "April Sweet",
         "Mark Sweet",
+        "Ruth Denton",
         "Debbie Richards",
         "Steve Richards",
-        "Ruth Denton",
+        "Matt Skeen",
         "Toby Griffiths",
-        "Matthew Skeen",
         "Renee Olds",
         "Paula Brooks",
         "Lyn Chan",
@@ -1886,7 +1919,7 @@
     ],
     "Point Vernon Foreshore Reserve": [
         "Ryan Bolton",
-        "Sarah McClymont"
+        "Sarah Bolton"
     ],
     "Pokkinen": [
         "Chris Drakard",
@@ -1934,7 +1967,7 @@
         "Matt Denton",
         "Matt Taylor",
         "Trevor Fitzgerald",
-        "Stephen Shears",
+        "Steve Shears",
         "Patrick Parham",
         "Ryan Bolton",
         "Peter George",
@@ -2004,10 +2037,11 @@
         "Isabel Mawby"
     ],
     "Prince of Wales": [
-        "Stephen Shears"
+        "Bill Frame",
+        "Steve Shears"
     ],
     "Puarenga": [
-        "Samang Chan"
+        "Samii Chan"
     ],
     "Quakers Walk": [
         "Chris Harris"
@@ -2031,15 +2065,17 @@
         "Patrick Parham"
     ],
     "Queenstown": [
-        "Caitlin Pywell",
         "Jodie Bonney",
+        "Caitlin Pywell",
         "Laura Price",
         "Chris Hartwig",
         "Joanne Porter",
         "Matt Irvine"
     ],
     "Quinns Rocks": [
-        "Katrina Long",
+        "Michelle DeBrenne",
+        "Jacko Jackman",
+        "Kat Long",
         "Denise Visciglio",
         "David Visciglio"
     ],
@@ -2089,7 +2125,7 @@
     ],
     "Reynella East": [
         "Steven Richards",
-        "Matthew Skeen",
+        "Matt Skeen",
         "Carol Fidge",
         "Sian Bisschop",
         "Sarah Bolton",
@@ -2104,7 +2140,7 @@
         "David Visciglio",
         "Stuart Drayton",
         "Nicki Thomas",
-        "Stephen Shears",
+        "Steve Shears",
         "Michelle DeBrenne",
         "Melinda Rutherford",
         "Angela Simpson",
@@ -2149,8 +2185,6 @@
     "Risdon Brook": [
         "Joanne Porter",
         "Caitlin Pywell",
-        "Chris Drakard",
-        "Tomas Drakard",
         "Ruth Denton"
     ],
     "River Valley": [
@@ -2161,7 +2195,7 @@
         "Tobias Blair"
     ],
     "Riverway": [
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "Rockingham": [
         "Kat Hill",
@@ -2323,7 +2357,9 @@
         "Team parkrun"
     ],
     "Southwark": [
-        "Isabel Mawby"
+        "Isabel Mawby",
+        "Chris Drakard",
+        "Tomas Drakard"
     ],
     "Spanish Banks Beach": [
         "Christine Love"
@@ -2332,16 +2368,17 @@
         "David Gardiner"
     ],
     "St Peters": [
-        "Tracy McCol",
-        "Tobias Blair",
+        "Tracy McColl",
         "Kobi Batson",
+        "Tobias Blair",
         "April Sweet",
+        "Mark Sweet",
         "Lyn Chan",
-        "Samang Chan",
+        "Samii Chan",
         "Laura Price",
         "Ruth Denton",
         "Peter George",
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "Stadtpark, Graz": [
         "Alex Tam"
@@ -2401,19 +2438,19 @@
         "Chris Tredrea",
         "Breanna Tredrea",
         "Denise Visciglio",
-        "David Visciglio",
-        "Samang Chan",
-        "Michelle Debrenne",
+        "Samii Chan",
+        "Michelle DeBrenne",
         "Jacko Jackman",
         "Stuart Drayton",
         "Joanne Jimenez",
         "Chris Drakard",
         "Tomas Drakard",
         "Joanne Porter",
-        "Carol Fallon",
-        "Dave Fallon",
+        "April Sweet",
+        "Mark Sweet",
         "Paula Brooks",
-        "April Sweet"
+        "Carol Fallon",
+        "David Fallon"
     ],
     "Tamborine Mountain": [
         "Joanne Porter"
@@ -2450,7 +2487,7 @@
         "Michelle DeBrenne",
         "Paula Brooks",
         "Toby Griffiths",
-        "Stephen Shears",
+        "Steve Shears",
         "Russell Tovey",
         "Tierney Cavanagh",
         "Michael Jones",
@@ -2481,9 +2518,6 @@
     "The Phar Lap Track": [
         "Caitlin Pywell"
     ],
-    "Thorndon juniors": [
-        ""
-    ],
     "Toolern Creek": [
         "Isabel Mawby"
     ],
@@ -2494,6 +2528,7 @@
         "Michelle Debrenne",
         "Jacko Jackman",
         "Stuart Drayton",
+        "Tobias Blair",
         "Ruth Denton"
     ],
     "Torrens": [
@@ -2520,7 +2555,7 @@
         "Paula Brooks",
         "Michelle DeBrenne",
         "Russell Tovey",
-        "Stephen Shears",
+        "Steve Shears",
         "Debbie Richards",
         "Steve Richards",
         "Paul Bovington",
@@ -2558,7 +2593,8 @@
         "Ruth Denton"
     ],
     "Tsurumi Ryokuchi": [
-        "Chris Drakard"
+        "Chris Hartwig",
+        "Josh Hartwig"
     ],
     "Tynwald Park": [
         "Ruth Denton"
@@ -2568,7 +2604,7 @@
     ],
     "Underwood Park": [
         "Ruth Denton",
-        "Katrina Long",
+        "Kat Long",
         "Laura Price"
     ],
     "University of Waikato": [
@@ -2577,7 +2613,7 @@
     "University of Western Australia": [
         "Caitlin Pywell",
         "Steve Richards",
-        "Michelle Debrenne",
+        "Michelle DeBrenne",
         "Jacko Jackman",
         "Patrick Parham",
         "Denise Visciglio",
@@ -2588,15 +2624,19 @@
         "Isabel Mawby",
         "Chris Drakard"
     ],
+    "Vääksyn kanava": [
+        "Chris Drakard",
+        "Tomas Drakard"
+    ],
     "Varsity Lakes": [
         "Kris Ellis",
         "Joanne Porter",
         "Kimberley Boczan",
-        "Matthew Skeen",
-        "Renee Olds",
-        "Toby Griffiths",
+        "Matt Skeen",
+        "Ruth Denton",
         "Laura Price",
-        "Ruth Denton"
+        "Toby Griffiths",
+        "Renee Olds"
     ],
     "Victor Harbor": [
         "Darrell Van Zyderveld",
@@ -2605,10 +2645,56 @@
         "Linda Katselis",
         "Patrick Parham",
         "Kat Long",
-        "Stephen Shears",
+        "Steve Shears",
         "Tierney Cavanagh",
         "Owen Cavanagh",
-        "Angela Simpson"
+        "Angela Simpson",
+        "Melinda Rutherford",
+        "Toby Griffiths",
+        "Chris Tredrea",
+        "Ruth Denton",
+        "Laura Price",
+        "Matt Denton",
+        "Edward Rosenzweig",
+        "Wayne Shephard",
+        "Michael Jones",
+        "Denise Visciglio",
+        "David Visciglio",
+        "Kat Hill",
+        "Matt Skeen",
+        "Carol Fidge",
+        "Sian Bisschop",
+        "Ryan Bolton",
+        "Sarah Bolton",
+        "Trevor Fitzgerald",
+        "Patrice Thorpe",
+        "Matt Taylor",
+        "Sarah Taylor",
+        "Taylos Bunce",
+        "Chris Harris",
+        "James O'Keefe",
+        "Russell Tovey",
+        "Michelle DeBrenne",
+        "Lyn Chan",
+        "Samii Chan",
+        "Roger Barton",
+        "Teresa Barton",
+        "Paul Bovington",
+        "Tobias Blair",
+        "April Sweet",
+        "Mark Sweet",
+        "Renee Olds",
+        "Isabel Mawby",
+        "Debbie Richards",
+        "Steve Richards",
+        "Christine Love",
+        "Christine Waller",
+        "Carol Fallon",
+        "David Fallon",
+        "Owen Taylor",
+        "Daphne Taylor",
+        "Stephen Cockrum",
+        "Caitlin Pywell"
     ],
     "Victoria, Kitchener": [
         "Bethany Caldwell"
@@ -2618,35 +2704,35 @@
         "Caitlin Pywell"
     ],
     "Wagga": [
-        "Stephen Shears",
+        "Steve Shears",
         "Madi Bunce",
         "Taylos Bunce"
     ],
     "Waikerie Wetlands": [
-        "Tracy McCol",
-        "Michelle Debrenne",
+        "Tracy McColl",
+        "Michelle DeBrenne",
+        "Jacko Jackman",
         "Josh Axford",
         "Toby Griffiths",
-        "Matthew Skeen",
-        "Jacko Jackman",
+        "Matt Skeen",
+        "Patrick Parham",
         "Michael Jones",
         "John Peacock",
-        "Patrick Parham",
         "Melinda Rutherford",
-        "Laura Price",
         "Ruth Denton",
-        "Katrina Long",
+        "Laura Price",
+        "Kat Long",
         "Kat Hill",
-        "Paula Brooks",
-        "Mark Sweet",
         "April Sweet",
-        "Lyn Chan",
-        "Samang Chan",
+        "Mark Sweet",
+        "Paula Brooks",
         "Jodie Bonney",
-        "Debbie Richards",
-        "Steve Richards",
         "Denise Visciglio",
         "David Visciglio",
+        "Debbie Richards",
+        "Steve Richards",
+        "Lyn Chan",
+        "Samii Chan",
         "Linda Champion",
         "Darren Champion",
         "Caitlin Pywell",
@@ -2656,40 +2742,14 @@
         "Matt Denton",
         "Isabel Mawby",
         "Russell Tovey",
-        "Scott Gaehl",
-        "Patrice Thorpe",
-        "Trevor Fitzgerald",
-        "Stephen Shears",
-        "Peter George",
-        "Jacque Axford",
-        "Josh Axford",
-        "Sylvia Nieuwenhuizen",
-        "Linda Katselis",
-        "Linda Champion",
-        "Dave Fallon",
-        "Carol Fallon",
-        "James O'Keefe",
-        "Edward Rosenzweig",
-        "Katrina Long",
-        "Wayne Shephard",
-        "Ruth Denton",
-        "Laura Price",
-        "Chris Harris",
-        "Michael Jones",
-        "Melinda Rutherford",
-        "Adam Kauschke",
-        "Lyn Chan",
-        "Samang Chan",
-        "Denise Visciglio",
-        "David Visciglio",
+        "Sarah Bolton",
         "Ryan Bolton",
-        "Sarah McClymont",
         "Krystie Stribling",
         "Denny Stribling",
         "Kathy Liebig"
     ],
     "Waitangi": [
-        "Nathan Rout"
+        "Nathan Rout-Pitt"
     ],
     "Wallaby Track": [
         "Tobias Blair",
@@ -2737,20 +2797,20 @@
         "Neil Percy",
         "Kat Hill",
         "Lyn Chan",
-        "Samang Chan",
+        "Samii Chan",
         "Denise Visciglio",
         "David Visciglio",
         "Ruth Denton",
         "Laura Price",
-        "Katrina Long",
+        "Kat Long",
         "Matilda Duncan",
-        "Michelle Debrenne",
+        "Michelle DeBrenne",
         "Jacko Jackman",
         "Joanne Jimenez",
         "Rowell Jimenez",
         "Marivic Abuyen",
         "Sharon Gaviola",
-        "Tracy McCol",
+        "Tracy McColl",
         "April Sweet",
         "Mark Sweet",
         "Linda Dunlevey",
@@ -2758,18 +2818,17 @@
         "Caitlin Pywell",
         "Chris Hartwig",
         "Steve Richards",
-        "Debbie Richards",
         "Mark Finlay",
         "Matt Denton",
         "Michael Jones",
-        "Sian Bisschop",
         "Carol Fidge",
+        "Sian Bisschop",
         "Russell Tovey"
     ],
     "Willoughby": [
         "April Sweet",
         "Mark Sweet",
-        "Stephen Shears"
+        "Steve Shears"
     ],
     "Willow": [
         "Caitlin Pywell"
@@ -2818,13 +2877,15 @@
         "Ruth Denton",
         "Laura Price",
         "Matilda Duncan",
-        "Katrina Long",
+        "Kat Long",
         "Michael Jones",
         "Caitlin Pywell",
-        "Lyn Chan",
-        "Samang Chan",
+        "Russell Tovey",
         "Denise Visciglio",
-        "David Visciglio"
+        "David Visciglio",
+        "Lyn Chan",
+        "Samii Chan",
+        "Marivic Abuyen"
     ],
     "You Yangs": [
         "Jodie Bonney",
@@ -2833,11 +2894,9 @@
     ],
     "Zeehan Golf Club": [
         "Caitlin Pywell",
-        "Katrina Long",
+        "Kat Long",
         "Chris Drakard",
-        "Patrick Parham",
-        "Laura Price",
-        "Ruth Denton"
+        "Patrick Parham"
     ],
     "Zillmere": [
         "Katrina Van Zyderveld",

@@ -18,7 +18,6 @@ from . import (
 
 def calculate_average_finisher(
     df: pd.DataFrame,
-    analysis_config: AnalysisConfig,
     start_date: date | None = None,
     end_date: date | None = None,
     events: str | list[str] | None = None,
@@ -28,13 +27,12 @@ def calculate_average_finisher(
 
     Args:
         df (pd.DataFrame): DataFrame containing parkrun results.
-        analysis_config (AnalysisConfig): Analysis configuration.
         start_date (date | None): Earliest run date to include (inclusive). Defaults to all time.
         end_date (date | None): Latest run date to include (inclusive). Defaults to all time.
         event (str | list[str] | None): Name of event to filter by. Defaults to no filtering.
 
     Returns:
-        Dictionary containing finisher statistics.
+        breakdown (dict): Dictionary containing finisher statistics.
     """
 
     if (start_date is None) != (end_date is None):
@@ -129,7 +127,7 @@ def print_average_finisher(result: dict) -> None:
     print(f"Mode:          {mode_times} ({result['mode_time_count']} times)")
 
 
-def save_average_finisher(result: dict, storage: StorageConfig):
+def save_average_finisher(result: dict, storage: StorageConfig) -> None:
     """
     Save average finisher results to a JSON file.
 
@@ -200,7 +198,6 @@ if __name__ == "__main__":
 
     df = analysis.get_dataframe()
 
-    # Average location
     avg_finisher = calculate_average_finisher(
         df,
         analysis_config=CONFIG.analysis,

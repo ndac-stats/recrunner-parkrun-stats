@@ -34,10 +34,6 @@ call :log_heading "Committing statistics"
 git commit -m "chore: statistics updated"
 if errorlevel 1 goto error
 
-call :log_heading "Pushing to remote"
-git push
-if errorlevel 1 goto error
-
 echo.
 call :log_heading "All done!"
 pause

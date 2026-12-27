@@ -32,7 +32,4 @@ git add website/src/data/statistics
 log_heading Committing statistics
 git commit -m "chore: statistics updated"
 
-log_heading Pushing to remote
-git push
-
 log_heading All done!

@@ -1,3 +1,4 @@
+from enum import StrEnum
 import json
 from collections.abc import Iterable
 from datetime import date
@@ -10,6 +11,67 @@ from .config import AppConfig, ParsingConfig, StorageConfig
 from .parkrun_types import COUNTRY_CODES, AustralianStates, Countries, ParkrunID
 
 FilterValue = str | int | float | Iterable | Countries | None
+
+
+class Columns(StrEnum):
+    """Analysis DataFrame columns
+
+    Args:
+        PARKRUN_ID (ParkrunID): parkrun barcode of athlete
+        FIRST_NAME (str): first name of athlete
+        LAST_NAME (str): last name of athlete
+        DISPLAY_NAME (str): full name of athlete
+        GENDER (str): gender of athlete ("Male", "Female")
+        PARKRUN_JOIN_DATE (pd.Timestamp): date of athlete's first parkrun
+        ACTIVE (bool): True if the parkrunner is an active member of the club, False otherwise.
+        EVENT_ID (int): A unique identier of a parkrun event. The same as the `id` field in `events.json`.
+        EVENT (str): Name of parkrun event. The same as the `EventShortName` field in `events.json`.
+        EVENT_NAME (str): Name of parkrun event, as it appears in URL (lowercase, no spaces). The same as the `eventname` field in `events.json`.
+        EVENT_LONG_NAME (str): Name of parkrun event, including 'parkrun'. The same as the `EventLongName` field in `events.json`.
+        EVENT_LOCATION (str): The physical location of the event, typically the name of the park, building, etc it starts from. The same as the `EventLocation` field in `events.json`.
+        COUNTRY_CODE (int): The unique identifier of the country a parkrun is in. The same as the `countrycode` field in `events.json`.
+        SERIES_ID (int): An identifier of a standard or junior parkrun. Standard parkruns are `1`, junior parkruns are `2`. The same as the `seriesid` field in `events.json`.
+        LATITUDE (float): The latitude of the parkrun event. Obtained from the `coordinates` field in `events.json`.
+        LONGITUDE (float): The longitude of the parkrun event. Obtained from the `coordinates` field in `events.json`.
+        STATE (str): The state in which the parkrun is located. If no detail is available, value is N/A.
+        COUNTRY_URL (str): The URL specific to the country the event is hosted in.
+        COUNTRY_BOUNDS (list[float]): The bounding box around a country in which the event is hosted. Order of values is top left longitude, top left latitude, bottom right longitude, bottom right latitude.
+        COUNTRY (str): The name of the country the parkrun event is held in.
+        RUN_DATE (datetime64[us]): The date on which a parkrun result occurred.
+        RUN_NUMBER (int): The number of occurrences of the parkrun event on the day of the result.
+        POSITION (int): The finishing position of the parkrunner.
+        TIME_SECONDS (int): The finishing time, in seconds.
+        AGE_GRADE (float): The age grade percentage of the result, expressed as a decimal.
+        PB (bool): True if the result was a personal best, False otherwise. No distinction is made between an all-time or event personal best.
+    """
+    PARKRUN_ID = "parkrun_id"
+    FIRST_NAME = "first_name"
+    LAST_NAME = "last_name"
+    DISPLAY_NAME = "display_name"
+    GENDER = "gender"
+    PARKRUN_JOIN_DATE = "parkrun_join_date"
+    ACTIVE = "active"
+
+    EVENT_ID = "event_id"
+    EVENT = "event"
+    EVENT_NAME = "event_name"
+    EVENT_LONG_NAME = "event_long_name"
+    EVENT_LOCATION = "event_location"
+    COUNTRY_CODE = "country_code"
+    SERIES_ID = "series_id"
+    LATITUDE = "latitude"
+    LONGITUDE = "longitude"
+    STATE = "state"
+    COUNTRY_URL = "country_url"
+    COUNTRY_BOUNDS = "country_bounds"
+    COUNTRY = "country"
+
+    RUN_DATE = "run_date"
+    RUN_NUMBER = "run_number"
+    POSITION = "position"
+    TIME_SECONDS = "time_seconds"
+    AGE_GRADE = "age_grade"
+    PB = "pb"
 
 
 class ParkrunAnalysis:

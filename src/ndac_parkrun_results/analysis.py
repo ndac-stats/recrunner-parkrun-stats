@@ -713,6 +713,36 @@ def exclude_by_parkrun_join_date(
     return exclude_by_date(df, "parkrun_join_date", start_date, end_date)
 
 
+def filter_by_gender(
+    df: pd.DataFrame, gender: str | None = None
+) -> pd.DataFrame:
+    """Filter results by athlete gender.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        gender (Union[str, None]): Gender to include.
+        Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return filter_by_values(df, "gender", gender)
+
+
+def exclude_by_gender(
+    df: pd.DataFrame, gender: str | None = None
+) -> pd.DataFrame:
+    """Exclude results for athletes with specified gender.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        first_names (Union[str, None]): Gender to exclude. Defaults to None.
+
+    Returns:
+        results (pd.DataFrame): A filtered copy of the DataFrame.
+    """
+    return exclude_by_values(df, "gender", gender)
+
 # Result Filters
 def filter_by_run_date(
     df: pd.DataFrame, start_date: date | None = None, end_date: date | None = None
@@ -940,6 +970,7 @@ def filter_parkruns(
     first_names: str | list[str] | None = None,
     last_names: str | list[str] | None = None,
     athlete_ids: ParkrunID | list[ParkrunID] | None = None,
+    gender: str | None = None,
     parkrun_join_start_date: date | None = None,
     parkrun_join_end_date: date | None = None,
     run_start_date: date | None = None,
@@ -960,6 +991,7 @@ def filter_parkruns(
     exclude_first_names: str | list[str] | None = None,
     exclude_last_names: str | list[str] | None = None,
     exclude_athlete_ids: ParkrunID | list[ParkrunID] | None = None,
+    exclude_gender: str | None = None,
     exclude_parkrun_join_start_date: date | None = None,
     exclude_parkrun_join_end_date: date | None = None,
     exclude_run_start_date: date | None = None,
@@ -1023,6 +1055,9 @@ def filter_parkruns(
     result = filter_by_last_name(result, last_names)
     result = exclude_by_last_name(result, exclude_last_names)
 
+    result = filter_by_gender(result, gender)
+    result = exclude_by_gender(result, exclude_gender)
+
     # Parkrun Join Date
     result = filter_by_parkrun_join_date(
         result, parkrun_join_start_date, parkrun_join_end_date
@@ -1062,6 +1097,7 @@ def filter_parkruns(
 def format_time(time_seconds: int) -> str:
     """Return finish time as HH:MM:SS."""
 
+    time_seconds = int(time_seconds)
     hours, remainder = divmod(time_seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
 

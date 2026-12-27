@@ -21,10 +21,10 @@ def calculate_attendance_streaks(
     Non-Saturday parkrun attendances are ignored completely.
 
     Args:
-        df: DataFrame containing parkrun results.
+        df (pd.DataFrame): DataFrame containing parkrun results.
 
     Returns:
-        DataFrame containing each athlete's longest streak,
+        breakdown (pd.DataFrame): DataFrame containing each athlete's longest streak,
         current streak and relevant streak dates.
     """
 
@@ -43,9 +43,7 @@ def calculate_attendance_streaks(
 
     results = df.copy()
 
-    results[Columns.RUN_DATE] = pd.to_datetime(results[Columns.RUN_DATE])
-
-    # Only count Saturday attendances
+    # Only count Saturday (=5) attendances
     results = results[results[Columns.RUN_DATE].dt.day_of_week == 5].copy()
 
     if results.empty:
@@ -58,7 +56,7 @@ def calculate_attendance_streaks(
 
     athlete_results = []
 
-    for athlete_id, athlete_df in results.groupby(Columns.PARKRUN_ID):
+    for _athlete_id, athlete_df in results.groupby(Columns.PARKRUN_ID):
         dates = sorted(athlete_df[Columns.RUN_DATE].unique())
 
         streaks = []
@@ -109,7 +107,7 @@ def calculate_attendance_streaks(
 
         athlete_results.append(
             {
-                Columns.DISPLAY_NAME: display_name,
+                "display_name": display_name,
                 "longest_streak": longest[0],
                 "longest_streak_start": longest[1],
                 "longest_streak_end": longest[2],
@@ -156,7 +154,7 @@ def print_attendance_streaks(breakdown: pd.DataFrame) -> None:
     )
 
 
-def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig):
+def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig) -> None:
     """
     Save attendance streak results to a JSON file.
 
@@ -166,12 +164,10 @@ def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig):
     """
     all_time_result = (
         breakdown.sort_values("longest_streak", ascending=False)
-        .head(10)
         .to_dict(orient="records")
     )
     current_result = (
         breakdown.sort_values("current_streak", ascending=False)
-        .head(10)
         .to_dict(orient="records")
     )
 

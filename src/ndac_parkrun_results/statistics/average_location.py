@@ -11,6 +11,7 @@ from . import (
     filter_parkruns,
     haversine_distance,
     write_json_atomic,
+    Columns,
 )
 
 
@@ -21,18 +22,18 @@ def _calculate_weighted_location(df: pd.DataFrame) -> dict:
     Each row contributes equally to the average.
     """
 
-    average_latitude = df["latitude"].mean()
-    average_longitude = df["longitude"].mean()
+    average_latitude = df[Columns.LATITUDE].mean()
+    average_longitude = df[Columns.LONGITUDE].mean()
 
     # Find the nearest unique event to the average location
-    events = df.drop_duplicates(subset="event_id").copy()
+    events = df.drop_duplicates(subset=Columns.EVENT_ID).copy()
 
     events["distance_km"] = events.apply(
         lambda row: haversine_distance(
             average_latitude,
             average_longitude,
-            row["latitude"],
-            row["longitude"],
+            row[Columns.LATITUDE],
+            row[Columns.LONGITUDE],
         ),
         axis=1,
     )
@@ -87,7 +88,7 @@ def calculate_average_location(
         return {}
 
     # Remove results without valid coordinates
-    df = df.dropna(subset=["latitude", "longitude"]).copy()
+    df = df.dropna(subset=[Columns.LATITUDE, Columns.LONGITUDE]).copy()
 
     if df.empty:
         logger.warning("No results with valid geographic coordinates.")
@@ -95,14 +96,14 @@ def calculate_average_location(
 
     # Calculate shared attendance statistics
     total_runs = len(df)
-    unique_events = df["event_id"].nunique()
-    unique_countries = df["country"].nunique()
+    unique_events = df[Columns.EVENT_ID].nunique()
+    unique_countries = df[Columns.COUNTRY].nunique()
 
     # Calculate attendance-weighted average
     attendance_weighted = _calculate_weighted_location(df)
 
     # Calculate event-weighted average
-    unique_event_df = df.drop_duplicates(subset="event_id")
+    unique_event_df = df.drop_duplicates(subset=Columns.EVENT_ID)
     event_weighted = _calculate_weighted_location(unique_event_df)
 
     return {

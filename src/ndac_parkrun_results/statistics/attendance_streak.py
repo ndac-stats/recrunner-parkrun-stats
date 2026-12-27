@@ -8,6 +8,7 @@ from loguru import logger
 from . import (
     StorageConfig,
     write_json_atomic,
+    Columns,
 )
 
 
@@ -28,8 +29,8 @@ def calculate_attendance_streaks(
     """
 
     columns = [
-        "parkrun_id",
-        "display_name",
+        Columns.PARKRUN_ID,
+        Columns.DISPLAY_NAME,
         "longest_streak",
         "longest_streak_start",
         "longest_streak_end",
@@ -42,23 +43,23 @@ def calculate_attendance_streaks(
 
     results = df.copy()
 
-    results["run_date"] = pd.to_datetime(results["run_date"])
+    results[Columns.RUN_DATE] = pd.to_datetime(results[Columns.RUN_DATE])
 
     # Only count Saturday attendances
-    results = results[results["run_date"].dt.day_of_week == 5].copy()
+    results = results[results[Columns.RUN_DATE].dt.day_of_week == 5].copy()
 
     if results.empty:
         return pd.DataFrame(columns=columns)
 
     # One attendance per athlete per Saturday
-    results = results.drop_duplicates(subset=["parkrun_id", "run_date"])
+    results = results.drop_duplicates(subset=[Columns.PARKRUN_ID, Columns.RUN_DATE])
 
-    results["run_date"] = results["run_date"].dt.normalize()
+    results[Columns.RUN_DATE] = results[Columns.RUN_DATE].dt.normalize()
 
     athlete_results = []
 
-    for athlete_id, athlete_df in results.groupby("parkrun_id"):
-        dates = sorted(athlete_df["run_date"].unique())
+    for athlete_id, athlete_df in results.groupby(Columns.PARKRUN_ID):
+        dates = sorted(athlete_df[Columns.RUN_DATE].unique())
 
         streaks = []
         streak_start = dates[0]
@@ -101,14 +102,14 @@ def calculate_attendance_streaks(
 
         # Get athlete display name
         display_name = (
-            athlete_df["display_name"].iloc[0]
-            if "display_name" in athlete_df.columns
+            athlete_df[Columns.DISPLAY_NAME].iloc[0]
+            if Columns.DISPLAY_NAME in athlete_df.columns
             else None
         )
 
         athlete_results.append(
             {
-                "display_name": display_name,
+                Columns.DISPLAY_NAME: display_name,
                 "longest_streak": longest[0],
                 "longest_streak_start": longest[1],
                 "longest_streak_end": longest[2],

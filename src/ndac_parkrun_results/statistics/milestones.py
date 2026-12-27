@@ -1,7 +1,7 @@
 import pandas as pd
 from loguru import logger
 
-from . import AnalysisConfig, write_json_atomic
+from . import AnalysisConfig, write_json_atomic, Columns
 
 
 def get_milestones(df: pd.DataFrame, milestones: list[int]):
@@ -14,20 +14,20 @@ def get_milestones(df: pd.DataFrame, milestones: list[int]):
     results = df.copy()
 
     # Sort chronologically for each athlete
-    results = results.sort_values(["parkrun_id", "run_date"]).copy()
+    results = results.sort_values([Columns.PARKRUN_ID, Columns.RUN_DATE]).copy()
 
     # Calculate cumulative run count
-    results["run_count"] = results.groupby("parkrun_id").cumcount() + 1
+    results["run_count"] = results.groupby(Columns.PARKRUN_ID).cumcount() + 1
 
     # Identify milestone runs
     milestone_results = results[results["run_count"].isin(milestones)].copy()
 
     # Keep only relevant columns
     columns = [
-        "parkrun_id",
-        "display_name",
+        Columns.PARKRUN_ID,
+        Columns.DISPLAY_NAME,
         "run_count",
-        "run_date",
+        Columns.RUN_DATE,
     ]
 
     return milestone_results[columns].reset_index(drop=True)
@@ -48,10 +48,10 @@ def get_latest_milestones(df: pd.DataFrame, analysis_config: AnalysisConfig):
 
     # Keep only the highest milestone achieved by each athlete
     latest_results = (
-        results.sort_values("run_count").groupby("parkrun_id", as_index=False).tail(1)
+        results.sort_values("run_count").groupby(Columns.PARKRUN_ID, as_index=False).tail(1)
     )
 
-    return latest_results.sort_values(["run_count", "display_name"]).reset_index(
+    return latest_results.sort_values(["run_count", Columns.DISPLAY_NAME]).reset_index(
         drop=True
     )
 
@@ -68,7 +68,7 @@ def print_milestones(milestones: pd.DataFrame) -> None:
 def save_milestones(milestones: pd.DataFrame) -> None:
     output_df = milestones.copy()
 
-    output_df["run_date"] = output_df["run_date"].dt.strftime(
+    output_df[Columns.RUN_DATE] = output_df[Columns.RUN_DATE].dt.strftime(
         CONFIG.parsing.date_format
     )
 

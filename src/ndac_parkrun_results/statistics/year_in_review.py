@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from . import format_time, filter_parkruns
+from . import format_time, filter_parkruns, Columns
 
 
 def get_best_performance(
@@ -23,16 +23,16 @@ def get_best_performance(
     ).iloc[0]
 
     return {
-        "name": result["display_name"],
-        "event": result["event"],
+        "name": result[Columns.DISPLAY_NAME],
+        "event": result[Columns.EVENT],
         "state": (
-            str(result["state"])
-            if pd.notna(result.get("state"))
+            str(result[Columns.STATE])
+            if pd.notna(result.get(Columns.STATE))
             else None
         ),
-        "date": result["run_date"].strftime("%Y-%m-%d"),
-        "time": format_time(result["time_seconds"]),
-        "age_grade": round(float(result["age_grade"]), 4),
+        "date": result[Columns.RUN_DATE].strftime("%Y-%m-%d"),
+        "time": format_time(result[Columns.TIME_SECONDS]),
+        "age_grade": round(float(result[Columns.AGE_GRADE]), 4),
     }
 
 
@@ -40,7 +40,7 @@ def get_monthly_statistics(df: pd.DataFrame, year: int) -> dict:
     """Calculate monthly participation."""
 
     monthly = (
-        df.assign(month=df["run_date"].dt.month)
+        df.assign(month=df[Columns.RUN_DATE].dt.month)
         .groupby("month")
         .size()
     )
@@ -73,13 +73,13 @@ def get_popular_events(df: pd.DataFrame) -> list[dict]:
 
     events = (
         df.groupby(
-            ["event", "event_location", "state", "country"],
+            [Columns.EVENT, Columns.EVENT, Columns.STATE, Columns.COUNTRY],
             dropna=False,
         )
         .size()
         .reset_index(name="appearances")
         .sort_values(
-            ["appearances", "event"],
+            ["appearances", Columns.EVENT],
             ascending=[False, True],
         )
     )
@@ -106,11 +106,11 @@ def generate_year_in_review(
 
     # Ensure dates are datetime values.
     df = df.copy()
-    df["run_date"] = pd.to_datetime(df["run_date"])
+    df[Columns.RUN_DATE] = pd.to_datetime(df[Columns.RUN_DATE])
 
     # Restrict all calculations to the calendar year.
     df = df[
-        df["run_date"].between(
+        df[Columns.RUN_DATE].between(
             pd.Timestamp(f"{year}-01-01"),
             pd.Timestamp(f"{year}-12-31"),
         )
@@ -121,25 +121,25 @@ def generate_year_in_review(
 
     # Exclude results with invalid times/grades only from
     # their respective averages and performance calculations.
-    valid_times = df.dropna(subset=["time_seconds"])
-    valid_grades = df.dropna(subset=["age_grade"])
+    valid_times = df.dropna(subset=[Columns.TIME_SECONDS])
+    valid_grades = df.dropna(subset=[Columns.AGE_GRADE])
 
     # Participation.
     total_runs = len(df)
-    total_members = df["parkrun_id"].nunique()
+    total_members = df[Columns.PARKRUN_ID].nunique()
 
     # Location statistics.
-    unique_events = df["event"].nunique()
+    unique_events = df[Columns.EVENT].nunique()
 
     # Average performance.
     average_time = (
-        float(valid_times["time_seconds"].mean())
+        float(valid_times[Columns.TIME_SECONDS].mean())
         if not valid_times.empty
         else None
     )
 
     average_age_grade = (
-        float(valid_grades["age_grade"].mean())
+        float(valid_grades[Columns.AGE_GRADE].mean())
         if not valid_grades.empty
         else None
     )
@@ -149,19 +149,19 @@ def generate_year_in_review(
     female_results = filter_parkruns(df, gender="Female")
 
     fastest_male = get_best_performance(
-        male_results, "time_seconds"
+        male_results, Columns.TIME_SECONDS
     )
 
     fastest_female = get_best_performance(
-        female_results, "time_seconds"
+        female_results, Columns.TIME_SECONDS
     )
 
     highest_age_grade_male = get_best_performance(
-        male_results, "age_grade", ascending=False
+        male_results, Columns.AGE_GRADE, ascending=False
     )
 
     highest_age_grade_female = get_best_performance(
-        female_results, "age_grade", ascending=False
+        female_results, Columns.AGE_GRADE, ascending=False
     )
 
     # Location and participation.

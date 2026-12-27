@@ -12,6 +12,7 @@ from . import (
     filter_parkruns,
     format_time,
     write_json_atomic,
+    Columns,
 )
 
 
@@ -55,23 +56,23 @@ def calculate_average_finisher(
         return {}
 
     # Remove results without valid coordinates
-    df = df.dropna(subset=["latitude", "longitude"]).copy()
+    df = df.dropna(subset=[Columns.LATITUDE, Columns.LONGITUDE]).copy()
 
     if df.empty:
         logger.warning("No results with valid geographic coordinates.")
         return {}
 
     # Calculate mean, median and mode finish position
-    mean_finish_position = df["position"].mean()
-    median_finish_position = df["position"].median()
-    mode_finish_positions = df["position"].mode().to_list()
-    mode_position_count = df["position"].value_counts().iloc[0]
+    mean_finish_position = df[Columns.POSITION].mean()
+    median_finish_position = df[Columns.POSITION].median()
+    mode_finish_positions = df[Columns.POSITION].mode().to_list()
+    mode_position_count = df[Columns.POSITION].value_counts().iloc[0]
 
     # Calculate mean, median and mode finish times
-    mean_finish_time = df["time_seconds"].mean()
-    median_finish_time = df["time_seconds"].median()
-    mode_finish_times = df["time_seconds"].mode().to_list()
-    mode_time_count = df["time_seconds"].value_counts().iloc[0]
+    mean_finish_time = df[Columns.TIME_SECONDS].mean()
+    median_finish_time = df[Columns.TIME_SECONDS].median()
+    mode_finish_times = df[Columns.TIME_SECONDS].mode().to_list()
+    mode_time_count = df[Columns.TIME_SECONDS].value_counts().iloc[0]
 
     return {
         "start_date": start_date,

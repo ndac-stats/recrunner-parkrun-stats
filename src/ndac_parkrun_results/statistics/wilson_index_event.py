@@ -6,6 +6,7 @@ from loguru import logger
 from . import (
     StorageConfig,
     write_json_atomic,
+    Columns,
 )
 
 
@@ -22,7 +23,7 @@ def calculate_wilson_index(df: pd.DataFrame) -> tuple[int, dict]:
         Dictionary containing wilson index statistics.
     """
     # Get all unique event numbers completed
-    completed_runs = set(df["run_number"].dropna().astype(int))
+    completed_runs = set(df[Columns.RUN_NUMBER].dropna().astype(int))
 
     # Calculate Wilson Index
     wilson_index = 0
@@ -31,7 +32,7 @@ def calculate_wilson_index(df: pd.DataFrame) -> tuple[int, dict]:
         wilson_index += 1
 
     wilson_breakdown = (
-        df.groupby("run_number")["event"]
+        df.groupby(Columns.RUN_NUMBER)[Columns.EVENT]
         .agg(lambda x: sorted(x.dropna().unique()))
         .reset_index(name="contributing_events")
     )
@@ -61,7 +62,7 @@ def print_wilson_index(
     print("-----------------------------------")
 
     for row in breakdown:
-        run = row["run_number"]
+        run = row[Columns.RUN_NUMBER]
         events = row["contributing_events"]
         count = row["number_of_events"]
 

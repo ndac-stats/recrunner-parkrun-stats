@@ -6,6 +6,7 @@ from loguru import logger
 from . import (
     StorageConfig,
     write_json_atomic,
+    Columns,
 )
 
 
@@ -21,7 +22,7 @@ def calculate_p_index(df: pd.DataFrame) -> tuple[int, pd.DataFrame]:
         result (tuple[int, pd.DataFrame]): p index and supported data
     """
     # Count visits to each event
-    event_data = df.groupby("event").size().reset_index(name="event_runs")
+    event_data = df.groupby(Columns.EVENT).size().reset_index(name="event_runs")
 
     # Sort by visit count, highest first
     event_data = event_data.sort_values(

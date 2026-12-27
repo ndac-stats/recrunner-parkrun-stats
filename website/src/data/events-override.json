@@ -173,23 +173,6 @@
             }
         },
         {
-            "id": 9010,
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [101.73313720356803, 3.12310111296794]
-            },
-            "properties": {
-                "eventname": "tamanpuduulu",
-                "EventLongName": "Taman Pudu Ulu parkrun",
-                "EventShortName": "Taman Pudu Ulu",
-                "LocalisedEventLongName": null,
-                "countrycode": 57,
-                "seriesid": 1,
-                "EventLocation": "Taman Pudu Ulu"
-            }
-        },
-        {
             "id": 9011,
             "type": "Feature",
             "geometry": {

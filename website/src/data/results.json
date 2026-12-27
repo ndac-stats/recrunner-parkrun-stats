@@ -48890,6 +48890,36 @@
     "3559336": [
         {
             "parkrun_id": "3559336",
+            "event": "Torrens",
+            "run_date": "26/12/2026",
+            "run_number": 711,
+            "position": 133,
+            "time_seconds": 1732,
+            "age_grade": 0.6109,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3559336",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 160,
+            "time_seconds": 1860,
+            "age_grade": 0.5688,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3559336",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 147,
+            "time_seconds": 1691,
+            "age_grade": 0.6257,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3559336",
             "event": "Nantu Wama",
             "run_date": "12/12/2026",
             "run_number": 226,
@@ -56358,6 +56388,36 @@
         }
     ],
     "10035427": [
+        {
+            "parkrun_id": "10035427",
+            "event": "Mawson Lakes",
+            "run_date": "26/12/2026",
+            "run_number": 460,
+            "position": 139,
+            "time_seconds": 2096,
+            "age_grade": 0.4919,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10035427",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 128,
+            "time_seconds": 1877,
+            "age_grade": 0.5493,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10035427",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 262,
+            "time_seconds": 2110,
+            "age_grade": 0.4886,
+            "pb": false
+        },
         {
             "parkrun_id": "10035427",
             "event": "Aldinga Beach",

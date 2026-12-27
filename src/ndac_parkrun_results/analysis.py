@@ -110,7 +110,7 @@ class ParkrunAnalysis:
         self.df = self._build_dataframe()
 
         if not include_junior_data:
-            self.df = self.df[self.df["series_id"] != 2]
+            self.df = self.df[self.df[Columns.SERIES_ID] != 2]
 
     @staticmethod
     def _load_json(filename: Path):
@@ -125,18 +125,18 @@ class ParkrunAnalysis:
         for athlete_id, results in data.items():
             for result in results:
                 row = result.copy()
-                row["parkrun_id"] = athlete_id
+                row[Columns.PARKRUN_ID] = athlete_id
                 rows.append(row)
 
         df = pd.DataFrame(rows)
 
         if not df.empty:
-            df["run_date"] = pd.to_datetime(
-                df["run_date"], format=parsing_config.date_format
+            df[Columns.RUN_DATE] = pd.to_datetime(
+                df[Columns.RUN_DATE], format=parsing_config.date_format
             )
-            df["time_seconds"] = pd.to_numeric(df["time_seconds"], errors="coerce")
-            df["age_grade"] = pd.to_numeric(df["age_grade"], errors="coerce")
-            df["pb"] = df["pb"].astype("boolean")
+            df[Columns.TIME_SECONDS] = pd.to_numeric(df[Columns.TIME_SECONDS], errors="coerce")
+            df[Columns.AGE_GRADE] = pd.to_numeric(df[Columns.AGE_GRADE], errors="coerce")
+            df[Columns.PB] = df[Columns.PB].astype("boolean")
 
         return df
 
@@ -172,11 +172,11 @@ class ParkrunAnalysis:
 
         df = pd.DataFrame(rows)
 
-        df["event_id"] = df["event_id"].astype("Int64")
-        df["country_code"] = df["country_code"].astype("Int64")
-        df["series_id"] = df["series_id"].astype("Int64")
-        df["latitude"] = pd.to_numeric(df["latitude"])
-        df["longitude"] = pd.to_numeric(df["longitude"])
+        df[Columns.EVENT_ID] = df[Columns.EVENT_ID].astype("Int64")
+        df[Columns.COUNTRY_CODE] = df[Columns.COUNTRY_CODE].astype("Int64")
+        df[Columns.SERIES_ID] = df[Columns.SERIES_ID].astype("Int64")
+        df[Columns.LATITUDE] = pd.to_numeric(df[Columns.LATITUDE])
+        df[Columns.LONGITUDE] = pd.to_numeric(df[Columns.LONGITUDE])
 
         return df
 
@@ -213,7 +213,7 @@ class ParkrunAnalysis:
         states = states[[state_name_col, "geometry"]].copy()
 
         # Standardise the column name
-        states = states.rename(columns={state_name_col: "state"})
+        states = states.rename(columns={state_name_col: Columns.STATE})
 
         # Ensure the geometries use WGS84 (latitude/longitude)
         states = states.to_crs("EPSG:4326")
@@ -235,30 +235,30 @@ class ParkrunAnalysis:
         states = self._load_australian_states(storage)
 
         events = events.copy()
-        events["state"] = pd.NA
+        events[Columns.STATE] = pd.NA
 
         australia_country_code = next(
             code for code, name in COUNTRY_CODES.items() if name == Countries.AUSTRALIA
         )
-        australian_mask = events["country_code"] == australia_country_code
+        australian_mask = events[Columns.COUNTRY_CODE] == australia_country_code
         australian_events = events.loc[australian_mask]
 
         event_points = gpd.GeoDataFrame(
             australian_events,
             geometry=gpd.points_from_xy(
-                australian_events["longitude"], australian_events["latitude"]
+                australian_events[Columns.LONGITUDE], australian_events[Columns.LATITUDE]
             ),
             crs="EPSG:4326",
         )
 
         joined = gpd.sjoin(
-            event_points.drop(columns=["state"], errors="ignore"),
-            states[["state", "geometry"]],
+            event_points.drop(columns=[Columns.STATE], errors="ignore"),
+            states[[Columns.STATE, "geometry"]],
             how="left",
             predicate="intersects",
         )
 
-        events.loc[joined.index, "state"] = joined["state"]
+        events.loc[joined.index, Columns.STATE] = joined[Columns.STATE]
 
         return events
 
@@ -272,9 +272,9 @@ class ParkrunAnalysis:
         df = pd.DataFrame(runners)
 
         # Ensure consistent data types
-        df["parkrun_id"] = df["parkrun_id"].astype("string")
-        df["parkrun_join_date"] = pd.to_datetime(df["parkrun_join_date"])
-        df["active"] = df["active"].astype("boolean")
+        df[Columns.PARKRUN_ID] = df[Columns.PARKRUN_ID].astype("string")
+        df[Columns.PARKRUN_JOIN_DATE] = pd.to_datetime(df[Columns.PARKRUN_JOIN_DATE])
+        df[Columns.ACTIVE] = df[Columns.ACTIVE].astype("boolean")
 
         return df
 
@@ -282,19 +282,19 @@ class ParkrunAnalysis:
         df = self.results.copy()
 
         # Add event information
-        df = df.merge(self.events, on="event", how="left", validate="many_to_one")
+        df = df.merge(self.events, on=Columns.EVENT, how="left", validate="many_to_one")
 
         # Add country information
         df = df.merge(
-            self.countries, on="country_code", how="left", validate="many_to_one"
+            self.countries, on=Columns.COUNTRY_CODE, how="left", validate="many_to_one"
         )
 
         # Add athlete information
         df = df.merge(
-            self.athletes, on="parkrun_id", how="left", validate="many_to_one"
+            self.athletes, on=Columns.PARKRUN_ID, how="left", validate="many_to_one"
         )
 
-        return df.sort_values("run_date", ascending=False).reset_index(drop=True)
+        return df.sort_values(Columns.RUN_DATE, ascending=False).reset_index(drop=True)
 
     def get_dataframe(self):
         return self.df.copy()
@@ -324,8 +324,8 @@ def filter_by_values(
         rows matching the specified values.
 
     Examples:
-        >>> filter_by_values(df, "event", "Carisbrooke")
-        >>> filter_by_values(df, "event", ["Carisbrooke", "Largs Bay"])
+        >>> filter_by_values(df, Columns.EVENT, "Carisbrooke")
+        >>> filter_by_values(df, Columns.EVENT, ["Carisbrooke", "Largs Bay"])
     """
     if values is None:
         return df.copy()
@@ -359,8 +359,8 @@ def filter_by_range(
         specified range.
 
     Examples:
-        >>> filter_by_range(df, "time_seconds", 1200, 1800)
-        >>> filter_by_range(df, "age_grade", minimum=80)
+        >>> filter_by_range(df, Columns.TIME_SECONDS, 1200, 1800)
+        >>> filter_by_range(df, Columns.AGE_GRADE, minimum=80)
     """
     result = df.copy()
 
@@ -419,8 +419,8 @@ def exclude_by_values(
         the specified values.
 
     Examples:
-        >>> exclude_by_values(df, "event", "Carisbrooke")
-        >>> exclude_by_values(df, "event", ["Carisbrooke", "Largs Bay"])
+        >>> exclude_by_values(df, Columns.EVENT, "Carisbrooke")
+        >>> exclude_by_values(df, Columns.EVENT, ["Carisbrooke", "Largs Bay"])
     """
     if values is None:
         return df.copy()
@@ -455,8 +455,8 @@ def exclude_by_range(
         the specified range.
 
     Examples:
-        >>> exclude_by_range(df, "time_seconds", 1200, 1800)
-        >>> exclude_by_range(df, "age_grade", minimum=80)
+        >>> exclude_by_range(df, Columns.TIME_SECONDS, 1200, 1800)
+        >>> exclude_by_range(df, Columns.AGE_GRADE, minimum=80)
     """
     result = df.copy()
 
@@ -508,14 +508,14 @@ def filter_by_country(
     """Filter dataframe by country
 
     Args:
-        df (pd.DataFrame): Dataframe with results and column named "country"
+        df (pd.DataFrame): Dataframe with results and column named Columns.COUNTRY
         countries (Union[Countries, list[Countries], None]): Country name or iterable of
         country names to filter dataframe by. Defaults to None.
 
     Returns:
         results (pd.DataFrame): results filtered by countries
     """
-    return filter_by_values(df, "country", countries)
+    return filter_by_values(df, Columns.COUNTRY, countries)
 
 
 def exclude_by_country(
@@ -524,7 +524,7 @@ def exclude_by_country(
     """Exclude results from specified countries.
 
     Args:
-        df (pd.DataFrame): DataFrame containing parkrun results and column named "country".
+        df (pd.DataFrame): DataFrame containing parkrun results and column named Columns.COUNTRY.
         countries (Union[Countries, list[Countries], None]): Country name or iterable of country names
             to exclude. Defaults to None.
 
@@ -534,7 +534,7 @@ def exclude_by_country(
     Examples:
         >>> exclude_countries(df, [Countries.AUSTRALIA, Countries.NEW_ZEALAND])
     """
-    return exclude_by_values(df, "country", countries)
+    return exclude_by_values(df, Columns.COUNTRY, countries)
 
 
 def filter_by_event(
@@ -554,7 +554,7 @@ def filter_by_event(
         >>> filter_by_event(df, "Carisbrooke")
         >>> filter_by_event(df, ["Carisbrooke", "Largs Bay"])
     """
-    return filter_by_values(df, "event", events)
+    return filter_by_values(df, Columns.EVENT, events)
 
 
 def exclude_by_event(
@@ -570,7 +570,7 @@ def exclude_by_event(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_values(df, "event", events)
+    return exclude_by_values(df, Columns.EVENT, events)
 
 
 def filter_by_australian_state(
@@ -579,14 +579,14 @@ def filter_by_australian_state(
     """Filter dataframe by Australian State/Territory
 
     Args:
-        df (pd.DataFrame): Dataframe with results and column named "state"
+        df (pd.DataFrame): Dataframe with results and column named Columns.STATE
         countries (Union[AustralianStates, list[AustralianStates], None]): State name or iterable of
         state names to filter dataframe by. Defaults to None.
 
     Returns:
         results (pd.DataFrame): results filtered by state
     """
-    return filter_by_values(df, "state", states)
+    return filter_by_values(df, Columns.STATE, states)
 
 
 def exclude_by_australian_state(
@@ -595,7 +595,7 @@ def exclude_by_australian_state(
     """Exclude results from specified Australian states/territories.
 
     Args:
-        df (pd.DataFrame): DataFrame containing parkrun results and column named "state".
+        df (pd.DataFrame): DataFrame containing parkrun results and column named Columns.STATE.
         countries (Union[AustralianStates, list[AustralianStates], None]): State name or iterable of state names
             to exclude. Defaults to None.
 
@@ -605,7 +605,7 @@ def exclude_by_australian_state(
     Examples:
         >>> exclude_by_australian_state(df, [AustralianStates.NSW, AustralianStates.VIC])
     """
-    return exclude_by_values(df, "state", states)
+    return exclude_by_values(df, Columns.STATE, states)
 
 
 # Athlete Filters
@@ -622,7 +622,7 @@ def filter_by_athlete(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return filter_by_values(df, "display_name", athletes)
+    return filter_by_values(df, Columns.DISPLAY_NAME, athletes)
 
 
 def exclude_by_athlete(
@@ -638,7 +638,7 @@ def exclude_by_athlete(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_values(df, "display_name", athletes)
+    return exclude_by_values(df, Columns.DISPLAY_NAME, athletes)
 
 
 def filter_by_first_name(
@@ -654,7 +654,7 @@ def filter_by_first_name(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return filter_by_values(df, "first_name", first_names)
+    return filter_by_values(df, Columns.FIRST_NAME, first_names)
 
 
 def exclude_by_first_name(
@@ -670,7 +670,7 @@ def exclude_by_first_name(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_values(df, "first_name", first_names)
+    return exclude_by_values(df, Columns.FIRST_NAME, first_names)
 
 
 def filter_by_last_name(
@@ -686,7 +686,7 @@ def filter_by_last_name(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return filter_by_values(df, "last_name", last_names)
+    return filter_by_values(df, Columns.LAST_NAME, last_names)
 
 
 def exclude_by_last_name(
@@ -702,7 +702,7 @@ def exclude_by_last_name(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_values(df, "last_name", last_names)
+    return exclude_by_values(df, Columns.LAST_NAME, last_names)
 
 
 def filter_by_athlete_id(
@@ -718,7 +718,7 @@ def filter_by_athlete_id(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return filter_by_values(df, "parkrun_id", athlete_ids)
+    return filter_by_values(df, Columns.PARKRUN_ID, athlete_ids)
 
 
 def exclude_by_athlete_id(
@@ -734,7 +734,7 @@ def exclude_by_athlete_id(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_values(df, "parkrun_id", athlete_ids)
+    return exclude_by_values(df, Columns.PARKRUN_ID, athlete_ids)
 
 
 def filter_by_parkrun_join_date(
@@ -753,7 +753,7 @@ def filter_by_parkrun_join_date(
         results (pd.DataFrame): A filtered copy of the DataFrame containing athletes
         who joined within the specified date range.
     """
-    return filter_by_date(df, "parkrun_join_date", start_date, end_date)
+    return filter_by_date(df, Columns.PARKRUN_JOIN_DATE, start_date, end_date)
 
 
 def exclude_by_parkrun_join_date(
@@ -772,7 +772,7 @@ def exclude_by_parkrun_join_date(
         results (pd.DataFrame): A filtered copy of the DataFrame containing athletes
         who joined outside of the specified date range.
     """
-    return exclude_by_date(df, "parkrun_join_date", start_date, end_date)
+    return exclude_by_date(df, Columns.PARKRUN_JOIN_DATE, start_date, end_date)
 
 
 def filter_by_gender(
@@ -788,7 +788,7 @@ def filter_by_gender(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return filter_by_values(df, "gender", gender)
+    return filter_by_values(df, Columns.GENDER, gender)
 
 
 def exclude_by_gender(
@@ -803,7 +803,7 @@ def exclude_by_gender(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_values(df, "gender", gender)
+    return exclude_by_values(df, Columns.GENDER, gender)
 
 # Result Filters
 def filter_by_run_date(
@@ -822,7 +822,7 @@ def filter_by_run_date(
         results (pd.DataFrame): A filtered copy of the DataFrame containing athlete results
         within the specified date range.
     """
-    return filter_by_date(df, "run_date", start_date, end_date)
+    return filter_by_date(df, Columns.RUN_DATE, start_date, end_date)
 
 
 def exclude_by_run_date(
@@ -841,7 +841,7 @@ def exclude_by_run_date(
         results (pd.DataFrame): A filtered copy of the DataFrame containing athlete results
         outside of the specified date range.
     """
-    return exclude_by_date(df, "run_date", start_date, end_date)
+    return exclude_by_date(df, Columns.RUN_DATE, start_date, end_date)
 
 
 def filter_by_run_number(
@@ -857,7 +857,7 @@ def filter_by_run_number(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return filter_by_range(df, "run_number", minimum, maximum)
+    return filter_by_range(df, Columns.RUN_NUMBER, minimum, maximum)
 
 
 def exclude_by_run_number(
@@ -873,7 +873,7 @@ def exclude_by_run_number(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_range(df, "run_number", minimum, maximum)
+    return exclude_by_range(df, Columns.RUN_NUMBER, minimum, maximum)
 
 
 def filter_by_position(
@@ -889,7 +889,7 @@ def filter_by_position(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return filter_by_range(df, "position", minimum, maximum)
+    return filter_by_range(df, Columns.POSITION, minimum, maximum)
 
 
 def exclude_by_position(
@@ -905,7 +905,7 @@ def exclude_by_position(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_range(df, "position", minimum, maximum)
+    return exclude_by_range(df, Columns.POSITION, minimum, maximum)
 
 
 def filter_by_age_grade(
@@ -921,7 +921,7 @@ def filter_by_age_grade(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return filter_by_range(df, "age_grade", minimum, maximum)
+    return filter_by_range(df, Columns.AGE_GRADE, minimum, maximum)
 
 
 def exclude_by_age_grade(
@@ -937,7 +937,7 @@ def exclude_by_age_grade(
     Returns:
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
-    return exclude_by_range(df, "age_grade", minimum, maximum)
+    return exclude_by_range(df, Columns.AGE_GRADE, minimum, maximum)
 
 
 def filter_by_pb(df: pd.DataFrame, pb: bool | None = None) -> pd.DataFrame:
@@ -954,7 +954,7 @@ def filter_by_pb(df: pd.DataFrame, pb: bool | None = None) -> pd.DataFrame:
     if pb is None:
         return df.copy()
 
-    return df[df["pb"] == pb].copy()
+    return df[df[Columns.PB] == pb].copy()
 
 
 def filter_by_time(
@@ -985,7 +985,7 @@ def filter_by_time(
     """
     return filter_by_range(
         df,
-        "time_seconds",
+        Columns.TIME_SECONDS,
         minimum * 60 if minimum is not None else None,
         maximum * 60 if maximum is not None else None,
     )
@@ -1017,7 +1017,7 @@ def exclude_by_time(
     """
     return exclude_by_range(
         df,
-        "time_seconds",
+        Columns.TIME_SECONDS,
         minimum * 60 if minimum is not None else None,
         maximum * 60 if maximum is not None else None,
     )

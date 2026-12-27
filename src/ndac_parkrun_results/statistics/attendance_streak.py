@@ -5,6 +5,8 @@ from datetime import date, datetime
 import pandas as pd
 from loguru import logger
 
+from .output import print_header
+
 from . import (
     StorageConfig,
     write_json_atomic,
@@ -127,30 +129,30 @@ def calculate_attendance_streaks(
     )
 
 
-def print_attendance_streaks(breakdown: pd.DataFrame) -> None:
+def print_attendance_streaks(breakdown: pd.DataFrame, top_n: int = 10) -> None:
     """
     Print attendance streaks.
 
     Args:
         breakdown (pd.DataFrame): attendance streak info
+        top_n (int): Display the top N results. Defaults to 10.
     """
-    print("parkrun Attendance Streaks")
-    print("-----------------------------------")
-    print("* Consecutive Saturday's, doesn't count special events\n")
+    print_header("parkrun Attendance Streaks")
+    print("* Consecutive Saturday's, doesn't count special events")
+    print()
 
-    print("All Time Attendance Streak")
-    print("-----------------------------------")
+    print_header(f"All Time Attendance Streak (Top {top_n})")
     print(
         breakdown.sort_values("longest_streak", ascending=False)
-        .head(10)
+        .head(top_n)
         .drop(columns=["current_streak", "current_streak_start"])
     )
+    print()
 
-    print("Current Attendance Streak")
-    print("-----------------------------------")
+    print_header(f"Current Attendance Streak (Top {top_n})")
     print(
         breakdown.sort_values("current_streak", ascending=False)
-        .head(10)
+        .head(top_n)
         .drop(columns=["longest_streak", "longest_streak_start", "longest_streak_end"])
     )
 
@@ -216,6 +218,12 @@ if __name__ == "__main__":
         help="Generate console output for attendance streaks",
     )
 
+    parser.add_argument(
+        "--top-n",
+        type=int,
+        help="Display the top N results in the --text output. Defaults to 10 if not specified."
+    )
+
     args = parser.parse_args()
 
     analysis = ParkrunAnalysis(CONFIG)
@@ -229,7 +237,8 @@ if __name__ == "__main__":
         logger.warning("--text and --json not specified, no actions taken. Exiting...")
 
     if args.text:
-        print_attendance_streaks(breakdown)
+        top_n = args.top_n if args.top_n else 10
+        print_attendance_streaks(breakdown, top_n)
 
     if args.json:
         save_attendance_streaks(breakdown, CONFIG.parsing, CONFIG.storage)

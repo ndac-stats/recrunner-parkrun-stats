@@ -20,6 +20,12 @@ def _calculate_weighted_location(df: pd.DataFrame) -> dict:
     Calculate average coordinates and nearest event for a dataframe.
 
     Each row contributes equally to the average.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results with locations.
+
+    Returns:
+        location (dict): Average location and distance to nearest event.
     """
 
     average_latitude = df[Columns.LATITUDE].mean()
@@ -50,7 +56,6 @@ def _calculate_weighted_location(df: pd.DataFrame) -> dict:
 
 def calculate_average_location(
     df: pd.DataFrame,
-    analysis_config: AnalysisConfig,
     start_date: date | None = None,
     end_date: date | None = None,
 ) -> dict:
@@ -60,13 +65,12 @@ def calculate_average_location(
     Calculates both attendance-weighted and event-weighted averages.
 
     Args:
-        df: DataFrame containing parkrun results.
-        analysis_config: Analysis configuration.
-        start_date: Earliest run date to include (inclusive).
-        end_date: Latest run date to include (inclusive).
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        start_date (date): Earliest run date to include (inclusive).
+        end_date (date): Latest run date to include (inclusive).
 
     Returns:
-        Dictionary containing attendance statistics and both
+        result (dict): Dictionary containing attendance statistics and both
         average location calculations.
     """
 
@@ -117,8 +121,12 @@ def calculate_average_location(
     }
 
 
-def print_average_location(result: dict):
-    """Print average parkrun attendance locations."""
+def print_average_location(result: dict) -> None:
+    """Print average parkrun attendance locations.
+    
+    Args:
+        result (dict): The output of `calculate_average_location`.
+    """
 
     if not result:
         return
@@ -160,13 +168,13 @@ def print_average_location(result: dict):
         )
 
 
-def save_average_location(result: dict, storage: StorageConfig):
+def save_average_location(result: dict, storage: StorageConfig) -> None:
     """
     Save average parkrun location results to a JSON file.
 
     Args:
-        result: Dictionary returned by calculate_average_location().
-        output_file: Destination JSON file.
+        result (dict): Dictionary returned by calculate_average_location().
+        storage (StorageConfig): storage configuration.
     """
 
     if result is None:

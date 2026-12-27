@@ -10,7 +10,7 @@ from . import (
 )
 
 
-def calculate_wilson_index(df: pd.DataFrame) -> tuple[int, dict]:
+def calculate_wilson_index(df: pd.DataFrame) -> tuple[int, list[dict]]:
     """
     Calculate wilson index for events.
     Wilson Index is a parkrun challenge that measures the longest consecutive series of
@@ -20,7 +20,7 @@ def calculate_wilson_index(df: pd.DataFrame) -> tuple[int, dict]:
         df (pd.DataFrame): DataFrame containing parkrun results.
 
     Returns:
-        Dictionary containing wilson index statistics.
+        breakdown (tuple[int, list[dict]]): wilson index and dictionaries containing wilson index statistics.
     """
     # Get all unique event numbers completed
     completed_runs = set(df[Columns.RUN_NUMBER].dropna().astype(int))
@@ -78,7 +78,7 @@ def print_wilson_index(
     print(f"Wilson Index: {wilson_index}")
 
 
-def save_wilson_index(wilson_index: int, breakdown: list[dict], storage: StorageConfig):
+def save_wilson_index(wilson_index: int, breakdown: list[dict], storage: StorageConfig) -> None:
     """
     Save wilson index results to a JSON file.
 
@@ -93,7 +93,7 @@ def save_wilson_index(wilson_index: int, breakdown: list[dict], storage: Storage
 
     output["breakdown"] = breakdown
 
-    write_json_atomic(output, CONFIG.storage.wilson_index_event_file, storage)
+    write_json_atomic(output, storage.wilson_index_event_file, storage)
 
     logger.success(f"Results saved to {storage.wilson_index_event_file}")
 

@@ -6,8 +6,9 @@ import pandas as pd
 from loguru import logger
 from numpy import int64
 
+from .output import print_header
+
 from . import (
-    AnalysisConfig,
     StorageConfig,
     filter_parkruns,
     format_time,
@@ -99,33 +100,36 @@ def print_average_finisher(result: dict) -> None:
     if not result:
         return
 
-    print("\nAverage Parkrun Finisher")
-    print("-----------------------------------")
+    print_header("Average Parkrun Finisher")
 
     print(
-        f"Period:             {result['start_date'] or 'All time'} "
+        f"Period: {result['start_date'] or 'All time'} "
         f"to {result['end_date'] or 'Present'}"
     )
 
     print(
         f"Results drawn from {', '.join(result['events']) if result['events'] else 'all events'}"
     )
+    print()
 
     mode_positions = ", ".join([str(pos) for pos in result["mode_finish_positions"]])
+    mode_str = f"{mode_positions} ({result['mode_position_count']} times)"
+    max_word_len = max("Mean: ", "Median: ", "Mode: ")
 
-    print("\nFinish Position")
-    print(f"Mean:           {result['mean_finish_position']:2f}")
-    print(f"Median:          {result['median_finish_position']}")
-    print(f"Mode:          {mode_positions} ({result['mode_position_count']} times)")
+    print_header("Finish Position")
+    print(f"Mean:     {round(result['mean_finish_position']):,}")
+    print(f"Median:   {round(result['median_finish_position']):,}")
+    print(f"Mode:     {mode_str}")
+    print()
 
     mode_times = ", ".join(
         [format_time(int(time_second)) for time_second in result["mode_finish_times"]]
     )
 
-    print("\nFinish Time")
-    print(f"Mean:           {format_time(result['mean_finish_time'])}")
-    print(f"Median:          {format_time(result['median_finish_time'])}")
-    print(f"Mode:          {mode_times} ({result['mode_time_count']} times)")
+    print_header("Finish Time")
+    print(f"Mean:     {format_time(result['mean_finish_time'])}")
+    print(f"Median:   {format_time(result['median_finish_time'])}")
+    print(f"Mode:     {mode_times} ({result['mode_time_count']} times)")
 
 
 def save_average_finisher(result: dict, parsing: ParsingConfig, storage: StorageConfig) -> None:

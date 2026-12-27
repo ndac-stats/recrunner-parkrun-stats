@@ -13,6 +13,7 @@ from . import (
     format_time,
     write_json_atomic,
     Columns,
+    ParsingConfig
 )
 
 
@@ -67,8 +68,8 @@ def calculate_average_finisher(
     mode_position_count = df[Columns.POSITION].value_counts().iloc[0]
 
     # Calculate mean, median and mode finish times
-    mean_finish_time = df[Columns.TIME_SECONDS].mean()
-    median_finish_time = df[Columns.TIME_SECONDS].median()
+    mean_finish_time = int(df[Columns.TIME_SECONDS].mean())
+    median_finish_time = int(df[Columns.TIME_SECONDS].median())
     mode_finish_times = df[Columns.TIME_SECONDS].mode().to_list()
     mode_time_count = df[Columns.TIME_SECONDS].value_counts().iloc[0]
 
@@ -122,17 +123,18 @@ def print_average_finisher(result: dict) -> None:
     )
 
     print("\nFinish Time")
-    print(f"Mean:           {format_time(int(result['mean_finish_time']))}")
-    print(f"Median:          {format_time(int(result['median_finish_time']))}")
+    print(f"Mean:           {format_time(result['mean_finish_time'])}")
+    print(f"Median:          {format_time(result['median_finish_time'])}")
     print(f"Mode:          {mode_times} ({result['mode_time_count']} times)")
 
 
-def save_average_finisher(result: dict, storage: StorageConfig) -> None:
+def save_average_finisher(result: dict, parsing: ParsingConfig, storage: StorageConfig) -> None:
     """
     Save average finisher results to a JSON file.
 
     Args:
         result (dict): Dictionary returned by calculate_average_finisher().
+        parsing (ParsingConfig): parsing configuration.
         storage (StorageConfig): storage configuration.
     """
 
@@ -143,13 +145,13 @@ def save_average_finisher(result: dict, storage: StorageConfig) -> None:
     output = {}
     for key, value in result.items():
         if isinstance(value, (date, datetime)):
-            output[key] = value.strftime(CONFIG.parsing.date_format)
+            output[key] = value.strftime(parsing.date_format)
         if isinstance(value, (int64)):
             output[key] = int(value)
         else:
             output[key] = value
 
-    write_json_atomic(output, CONFIG.storage.average_finisher_file, storage)
+    write_json_atomic(output, storage.average_finisher_file, storage)
 
     logger.success(f"Results saved to {storage.average_finisher_file}")
 
@@ -200,7 +202,6 @@ if __name__ == "__main__":
 
     avg_finisher = calculate_average_finisher(
         df,
-        analysis_config=CONFIG.analysis,
         start_date=args.start_date,
         end_date=args.end_date,
         events=args.events,
@@ -214,4 +215,4 @@ if __name__ == "__main__":
         print_average_finisher(avg_finisher)
 
     if args.json:
-        save_average_finisher(avg_finisher, CONFIG.storage)
+        save_average_finisher(avg_finisher, CONFIG.parsing, CONFIG.storage)

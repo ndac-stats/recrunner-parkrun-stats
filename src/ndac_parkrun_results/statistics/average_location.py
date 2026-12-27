@@ -6,12 +6,12 @@ import pandas as pd
 from loguru import logger
 
 from . import (
-    AnalysisConfig,
     StorageConfig,
     filter_parkruns,
     haversine_distance,
     write_json_atomic,
     Columns,
+    ParsingConfig
 )
 
 
@@ -168,12 +168,13 @@ def print_average_location(result: dict) -> None:
         )
 
 
-def save_average_location(result: dict, storage: StorageConfig) -> None:
+def save_average_location(result: dict, parsing: ParsingConfig, storage: StorageConfig) -> None:
     """
     Save average parkrun location results to a JSON file.
 
     Args:
         result (dict): Dictionary returned by calculate_average_location().
+        parsing: (ParsingConfig): parsing configuration.
         storage (StorageConfig): storage configuration.
     """
 
@@ -184,11 +185,11 @@ def save_average_location(result: dict, storage: StorageConfig) -> None:
     output = {}
     for key, value in result.items():
         if isinstance(value, (date, datetime)):
-            output[key] = value.strftime(CONFIG.parsing.date_format)
+            output[key] = value.strftime(parsing.date_format)
         else:
             output[key] = value
 
-    write_json_atomic(output, CONFIG.storage.average_location_file, storage)
+    write_json_atomic(output, storage.average_location_file, storage)
 
     logger.success(f"Results saved to {storage.average_location_file}")
 
@@ -232,7 +233,6 @@ if __name__ == "__main__":
     # Average location
     avg_location = calculate_average_location(
         df,
-        analysis_config=CONFIG.analysis,
         start_date=args.start_date,
         end_date=args.end_date,
     )
@@ -245,4 +245,4 @@ if __name__ == "__main__":
         print_average_location(avg_location)
 
     if args.json:
-        save_average_location(avg_location, CONFIG.storage)
+        save_average_location(avg_location, CONFIG.parsing, CONFIG.storage)

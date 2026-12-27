@@ -9,6 +9,7 @@ from . import (
     StorageConfig,
     write_json_atomic,
     Columns,
+    ParsingConfig,
 )
 
 
@@ -154,12 +155,13 @@ def print_attendance_streaks(breakdown: pd.DataFrame) -> None:
     )
 
 
-def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig) -> None:
+def save_attendance_streaks(breakdown: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig) -> None:
     """
     Save attendance streak results to a JSON file.
 
     Args:
         df (pd.DataFrame): attendance streak info
+        parsing (ParsingConfig): parsing configuration.
         storage (StorageConfig): storage configuration.
     """
     all_time_result = (
@@ -183,12 +185,12 @@ def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig) -> 
             parsed_row = {}
             for key, value in row.items():
                 if isinstance(value, (date, datetime)):
-                    parsed_row[key] = value.strftime(CONFIG.parsing.date_format)
+                    parsed_row[key] = value.strftime(parsing.date_format)
                 else:
                     parsed_row[key] = value
             output[result_type].append(parsed_row)
 
-    write_json_atomic(output, CONFIG.storage.attendance_streak_file, storage)
+    write_json_atomic(output, storage.attendance_streak_file, storage)
 
     logger.success(f"Results saved to {storage.attendance_streak_file}")
 
@@ -230,4 +232,4 @@ if __name__ == "__main__":
         print_attendance_streaks(breakdown)
 
     if args.json:
-        save_attendance_streaks(breakdown, CONFIG.storage)
+        save_attendance_streaks(breakdown, CONFIG.parsing, CONFIG.storage)

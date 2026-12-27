@@ -2,6 +2,36 @@
     "6917436": [
         {
             "parkrun_id": "6917436",
+            "event": "Wimmera River, Horsham",
+            "run_date": "26/12/2026",
+            "run_number": 374,
+            "position": 5,
+            "time_seconds": 1175,
+            "age_grade": 0.6604000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6917436",
+            "event": "Wimmera River, Horsham",
+            "run_date": "25/12/2026",
+            "run_number": 373,
+            "position": 9,
+            "time_seconds": 1180,
+            "age_grade": 0.6576000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6917436",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 89,
+            "time_seconds": 1545,
+            "age_grade": 0.5023,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6917436",
             "event": "West Beach",
             "run_date": "12/12/2026",
             "run_number": 518,
@@ -2985,6 +3015,26 @@
         {
             "parkrun_id": "6683490",
             "event": "Mawson Lakes",
+            "run_date": "26/12/2026",
+            "run_number": 460,
+            "position": 3,
+            "time_seconds": 1196,
+            "age_grade": 0.6547,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6683490",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 15,
+            "time_seconds": 1173,
+            "age_grade": 0.6675,
+            "pb": true
+        },
+        {
+            "parkrun_id": "6683490",
+            "event": "Mawson Lakes",
             "run_date": "12/12/2026",
             "run_number": 457,
             "position": 7,
@@ -4834,6 +4884,26 @@
         }
     ],
     "4099759": [
+        {
+            "parkrun_id": "4099759",
+            "event": "Kangaroo Island",
+            "run_date": "26/12/2026",
+            "run_number": 436,
+            "position": 44,
+            "time_seconds": 3019,
+            "age_grade": 0.2908,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4099759",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 304,
+            "time_seconds": 2543,
+            "age_grade": 0.3453,
+            "pb": false
+        },
         {
             "parkrun_id": "4099759",
             "event": "Myponga Reservoir",
@@ -8348,6 +8418,26 @@
     "1888996": [
         {
             "parkrun_id": "1888996",
+            "event": "Lochiel",
+            "run_date": "26/12/2026",
+            "run_number": 556,
+            "position": 2,
+            "time_seconds": 1042,
+            "age_grade": 0.7428,
+            "pb": false
+        },
+        {
+            "parkrun_id": "1888996",
+            "event": "Torrens",
+            "run_date": "25/12/2026",
+            "run_number": 710,
+            "position": 5,
+            "time_seconds": 1077,
+            "age_grade": 0.7187,
+            "pb": true
+        },
+        {
+            "parkrun_id": "1888996",
             "event": "Victor Harbor",
             "run_date": "05/12/2026",
             "run_number": 617,
@@ -9590,6 +9680,36 @@
         }
     ],
     "7022218": [
+        {
+            "parkrun_id": "7022218",
+            "event": "Drage Reserve",
+            "run_date": "26/12/2026",
+            "run_number": 97,
+            "position": 77,
+            "time_seconds": 1652,
+            "age_grade": 0.5109,
+            "pb": true
+        },
+        {
+            "parkrun_id": "7022218",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 201,
+            "time_seconds": 2085,
+            "age_grade": 0.4048,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7022218",
+            "event": "Mawson Lakes",
+            "run_date": "19/12/2026",
+            "run_number": 458,
+            "position": 58,
+            "time_seconds": 1687,
+            "age_grade": 0.5003,
+            "pb": false
+        },
         {
             "parkrun_id": "7022218",
             "event": "Mawson Lakes",
@@ -11072,6 +11192,36 @@
         }
     ],
     "7018632": [
+        {
+            "parkrun_id": "7018632",
+            "event": "Lochiel",
+            "run_date": "26/12/2026",
+            "run_number": 556,
+            "position": 311,
+            "time_seconds": 3629,
+            "age_grade": 0.2207,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7018632",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 11,
+            "time_seconds": 1311,
+            "age_grade": 0.611,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7018632",
+            "event": "Largs Bay",
+            "run_date": "19/12/2026",
+            "run_number": 417,
+            "position": 300,
+            "time_seconds": 2559,
+            "age_grade": 0.313,
+            "pb": false
+        },
         {
             "parkrun_id": "7018632",
             "event": "Mawson Lakes",
@@ -13304,6 +13454,36 @@
         }
     ],
     "1562164": [
+        {
+            "parkrun_id": "1562164",
+            "event": "Nantu Wama",
+            "run_date": "26/12/2026",
+            "run_number": 228,
+            "position": 66,
+            "time_seconds": 1745,
+            "age_grade": 0.6395000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "1562164",
+            "event": "West Beach",
+            "run_date": "25/12/2026",
+            "run_number": 520,
+            "position": 221,
+            "time_seconds": 1694,
+            "age_grade": 0.6587999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "1562164",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 137,
+            "time_seconds": 1671,
+            "age_grade": 0.6679,
+            "pb": false
+        },
         {
             "parkrun_id": "1562164",
             "event": "Goolwa",
@@ -18211,6 +18391,16 @@
         {
             "parkrun_id": "4735500",
             "event": "Jubilee Way",
+            "run_date": "19/12/2026",
+            "run_number": 419,
+            "position": 36,
+            "time_seconds": 1488,
+            "age_grade": 0.5672,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4735500",
+            "event": "Jubilee Way",
             "run_date": "11/07/2026",
             "run_number": 396,
             "position": 16,
@@ -22634,6 +22824,26 @@
     "2476336": [
         {
             "parkrun_id": "2476336",
+            "event": "Moana",
+            "run_date": "26/12/2026",
+            "run_number": 411,
+            "position": 58,
+            "time_seconds": 1924,
+            "age_grade": 0.48700000000000004,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2476336",
+            "event": "Strathalbyn",
+            "run_date": "19/12/2026",
+            "run_number": 513,
+            "position": 54,
+            "time_seconds": 2516,
+            "age_grade": 0.3724,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2476336",
             "event": "Jubilee Way",
             "run_date": "12/12/2026",
             "run_number": 418,
@@ -25986,6 +26196,16 @@
     "3334698": [
         {
             "parkrun_id": "3334698",
+            "event": "Goolwa",
+            "run_date": "26/12/2026",
+            "run_number": 427,
+            "position": 23,
+            "time_seconds": 1388,
+            "age_grade": 0.6131,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3334698",
             "event": "Mawson Lakes",
             "run_date": "05/12/2026",
             "run_number": 456,
@@ -28538,6 +28758,16 @@
     "7630508": [
         {
             "parkrun_id": "7630508",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 30,
+            "time_seconds": 1295,
+            "age_grade": 0.6570999999999999,
+            "pb": true
+        },
+        {
+            "parkrun_id": "7630508",
             "event": "Lochiel",
             "run_date": "05/12/2026",
             "run_number": 553,
@@ -30548,6 +30778,36 @@
         }
     ],
     "4632228": [
+        {
+            "parkrun_id": "4632228",
+            "event": "Drage Reserve",
+            "run_date": "26/12/2026",
+            "run_number": 97,
+            "position": 97,
+            "time_seconds": 1806,
+            "age_grade": 0.5277000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4632228",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 156,
+            "time_seconds": 1846,
+            "age_grade": 0.5163,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4632228",
+            "event": "West Beach",
+            "run_date": "19/12/2026",
+            "run_number": 519,
+            "position": 228,
+            "time_seconds": 1775,
+            "age_grade": 0.5368999999999999,
+            "pb": true
+        },
         {
             "parkrun_id": "4632228",
             "event": "Aldinga Beach",
@@ -33636,6 +33896,26 @@
     "6733409": [
         {
             "parkrun_id": "6733409",
+            "event": "Anstey Hill Recreation",
+            "run_date": "26/12/2026",
+            "run_number": 255,
+            "position": 42,
+            "time_seconds": 2302,
+            "age_grade": 0.40399999999999997,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6733409",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 128,
+            "time_seconds": 1648,
+            "age_grade": 0.5643,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6733409",
             "event": "Victor Harbor",
             "run_date": "05/12/2026",
             "run_number": 617,
@@ -33906,6 +34186,36 @@
         }
     ],
     "4619421": [
+        {
+            "parkrun_id": "4619421",
+            "event": "Tallangatta Station",
+            "run_date": "26/12/2026",
+            "run_number": 194,
+            "position": 34,
+            "time_seconds": 2642,
+            "age_grade": 0.33649999999999997,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4619421",
+            "event": "Willow",
+            "run_date": "25/12/2026",
+            "run_number": 372,
+            "position": 124,
+            "time_seconds": 2613,
+            "age_grade": 0.34020000000000006,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4619421",
+            "event": "Pakapakanthi",
+            "run_date": "19/12/2026",
+            "run_number": 353,
+            "position": 412,
+            "time_seconds": 2713,
+            "age_grade": 0.32770000000000005,
+            "pb": true
+        },
         {
             "parkrun_id": "4619421",
             "event": "Torrens",
@@ -36678,6 +36988,26 @@
         }
     ],
     "3572568": [
+        {
+            "parkrun_id": "3572568",
+            "event": "Mawson Lakes",
+            "run_date": "26/12/2026",
+            "run_number": 460,
+            "position": 170,
+            "time_seconds": 2534,
+            "age_grade": 0.5359,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3572568",
+            "event": "Mawson Lakes",
+            "run_date": "19/12/2026",
+            "run_number": 458,
+            "position": 166,
+            "time_seconds": 2764,
+            "age_grade": 0.4913,
+            "pb": false
+        },
         {
             "parkrun_id": "3572568",
             "event": "Mawson Lakes",
@@ -41385,6 +41715,26 @@
         {
             "parkrun_id": "3572569",
             "event": "Mawson Lakes",
+            "run_date": "26/12/2026",
+            "run_number": 460,
+            "position": 180,
+            "time_seconds": 2673,
+            "age_grade": 0.4183,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3572569",
+            "event": "Mawson Lakes",
+            "run_date": "19/12/2026",
+            "run_number": 458,
+            "position": 142,
+            "time_seconds": 2316,
+            "age_grade": 0.4827,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3572569",
+            "event": "Mawson Lakes",
             "run_date": "12/12/2026",
             "run_number": 457,
             "position": 130,
@@ -44736,6 +45086,26 @@
     "5541369": [
         {
             "parkrun_id": "5541369",
+            "event": "Port Augusta",
+            "run_date": "26/12/2026",
+            "run_number": 395,
+            "position": 6,
+            "time_seconds": 1447,
+            "age_grade": 0.6268,
+            "pb": true
+        },
+        {
+            "parkrun_id": "5541369",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 73,
+            "time_seconds": 1481,
+            "age_grade": 0.6124,
+            "pb": true
+        },
+        {
+            "parkrun_id": "5541369",
             "event": "Mawson Lakes",
             "run_date": "05/12/2026",
             "run_number": 456,
@@ -46536,6 +46906,26 @@
         }
     ],
     "442779": [
+        {
+            "parkrun_id": "442779",
+            "event": "Pakapakanthi",
+            "run_date": "25/12/2026",
+            "run_number": 354,
+            "position": 11,
+            "time_seconds": 1146,
+            "age_grade": 0.7251000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "442779",
+            "event": "Largs Bay",
+            "run_date": "19/12/2026",
+            "run_number": 417,
+            "position": 3,
+            "time_seconds": 1110,
+            "age_grade": 0.7486,
+            "pb": false
+        },
         {
             "parkrun_id": "442779",
             "event": "Toowoomba",
@@ -52622,6 +53012,36 @@
     "11208745": [
         {
             "parkrun_id": "11208745",
+            "event": "Seacliff Esplanade",
+            "run_date": "26/12/2026",
+            "run_number": 400,
+            "position": 29,
+            "time_seconds": 1391,
+            "age_grade": 0.5931000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "11208745",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 40,
+            "time_seconds": 1477,
+            "age_grade": 0.5586,
+            "pb": false
+        },
+        {
+            "parkrun_id": "11208745",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 40,
+            "time_seconds": 1357,
+            "age_grade": 0.608,
+            "pb": true
+        },
+        {
+            "parkrun_id": "11208745",
             "event": "Mawson Lakes",
             "run_date": "05/12/2026",
             "run_number": 456,
@@ -52802,6 +53222,36 @@
         }
     ],
     "9081581": [
+        {
+            "parkrun_id": "9081581",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 2,
+            "time_seconds": 1214,
+            "age_grade": 0.701,
+            "pb": true
+        },
+        {
+            "parkrun_id": "9081581",
+            "event": "Stebonheath",
+            "run_date": "25/12/2026",
+            "run_number": 387,
+            "position": 7,
+            "time_seconds": 1195,
+            "age_grade": 0.7121,
+            "pb": true
+        },
+        {
+            "parkrun_id": "9081581",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 12,
+            "time_seconds": 1168,
+            "age_grade": 0.7286,
+            "pb": true
+        },
         {
             "parkrun_id": "9081581",
             "event": "Nuriootpa",
@@ -54106,6 +54556,16 @@
     "6207981": [
         {
             "parkrun_id": "6207981",
+            "event": "West Beach",
+            "run_date": "19/12/2026",
+            "run_number": 519,
+            "position": 419,
+            "time_seconds": 3016,
+            "age_grade": 0.2974,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6207981",
             "event": "Aldinga Beach",
             "run_date": "12/12/2026",
             "run_number": 455,
@@ -54806,6 +55266,26 @@
         }
     ],
     "4135072": [
+        {
+            "parkrun_id": "4135072",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 67,
+            "time_seconds": 1607,
+            "age_grade": 0.5526,
+            "pb": true
+        },
+        {
+            "parkrun_id": "4135072",
+            "event": "Pakapakanthi",
+            "run_date": "19/12/2026",
+            "run_number": 353,
+            "position": 292,
+            "time_seconds": 2059,
+            "age_grade": 0.4313,
+            "pb": false
+        },
         {
             "parkrun_id": "4135072",
             "event": "Largs Bay",
@@ -56824,6 +57304,16 @@
     "7120095": [
         {
             "parkrun_id": "7120095",
+            "event": "West Beach",
+            "run_date": "19/12/2026",
+            "run_number": 519,
+            "position": 313,
+            "time_seconds": 2016,
+            "age_grade": 0.44049999999999995,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7120095",
             "event": "Lake Claremont",
             "run_date": "05/12/2026",
             "run_number": 243,
@@ -57377,6 +57867,26 @@
         {
             "parkrun_id": "12439332",
             "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 75,
+            "time_seconds": 1808,
+            "age_grade": 0.5055,
+            "pb": true
+        },
+        {
+            "parkrun_id": "12439332",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 158,
+            "time_seconds": 1742,
+            "age_grade": 0.5246999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "12439332",
+            "event": "Carisbrooke",
             "run_date": "12/12/2026",
             "run_number": 446,
             "position": 62,
@@ -57486,6 +57996,36 @@
         }
     ],
     "7073810": [
+        {
+            "parkrun_id": "7073810",
+            "event": "Lochiel",
+            "run_date": "26/12/2026",
+            "run_number": 556,
+            "position": 48,
+            "time_seconds": 1468,
+            "age_grade": 0.611,
+            "pb": true
+        },
+        {
+            "parkrun_id": "7073810",
+            "event": "Torrens",
+            "run_date": "25/12/2026",
+            "run_number": 710,
+            "position": 108,
+            "time_seconds": 1522,
+            "age_grade": 0.5893999999999999,
+            "pb": true
+        },
+        {
+            "parkrun_id": "7073810",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 245,
+            "time_seconds": 2050,
+            "age_grade": 0.4376,
+            "pb": false
+        },
         {
             "parkrun_id": "7073810",
             "event": "Drage Reserve",
@@ -59830,6 +60370,36 @@
     "7900681": [
         {
             "parkrun_id": "7900681",
+            "event": "Edinburgh",
+            "run_date": "26/12/2026",
+            "run_number": 805,
+            "position": 52,
+            "time_seconds": 1315,
+            "age_grade": 0.6753,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7900681",
+            "event": "Holyrood",
+            "run_date": "25/12/2026",
+            "run_number": 200,
+            "position": 66,
+            "time_seconds": 1339,
+            "age_grade": 0.6631999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7900681",
+            "event": "Bushy Park",
+            "run_date": "19/12/2026",
+            "run_number": 1121,
+            "position": 176,
+            "time_seconds": 1335,
+            "age_grade": 0.6652,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7900681",
             "event": "Jubilee Way",
             "run_date": "12/12/2026",
             "run_number": 418,
@@ -61800,6 +62370,36 @@
         }
     ],
     "5735302": [
+        {
+            "parkrun_id": "5735302",
+            "event": "Oaklands Estate Reserve",
+            "run_date": "26/12/2026",
+            "run_number": 265,
+            "position": 88,
+            "time_seconds": 1664,
+            "age_grade": 0.5672999999999999,
+            "pb": true
+        },
+        {
+            "parkrun_id": "5735302",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 199,
+            "time_seconds": 2056,
+            "age_grade": 0.45909999999999995,
+            "pb": false
+        },
+        {
+            "parkrun_id": "5735302",
+            "event": "Jubilee Way",
+            "run_date": "19/12/2026",
+            "run_number": 419,
+            "position": 110,
+            "time_seconds": 1843,
+            "age_grade": 0.5122,
+            "pb": false
+        },
         {
             "parkrun_id": "5735302",
             "event": "Aldinga Beach",
@@ -64124,12 +64724,42 @@
     "2182204": [
         {
             "parkrun_id": "2182204",
+            "event": "Bright",
+            "run_date": "26/12/2026",
+            "run_number": 378,
+            "position": 70,
+            "time_seconds": 2252,
+            "age_grade": 0.4698,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2182204",
+            "event": "Bright",
+            "run_date": "25/12/2026",
+            "run_number": 377,
+            "position": 96,
+            "time_seconds": 2317,
+            "age_grade": 0.45659999999999995,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2182204",
+            "event": "Echuca Moama",
+            "run_date": "19/12/2026",
+            "run_number": 440,
+            "position": 79,
+            "time_seconds": 2352,
+            "age_grade": 0.4498,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2182204",
             "event": "Patawalonga River",
             "run_date": "12/12/2026",
             "run_number": 285,
-            "position": 161,
-            "time_seconds": 3599,
-            "age_grade": 0.294,
+            "position": 160,
+            "time_seconds": 3773,
+            "age_grade": 0.2804,
             "pb": false
         },
         {
@@ -67246,6 +67876,26 @@
     "3595922": [
         {
             "parkrun_id": "3595922",
+            "event": "Yeldulknie Weir Trail",
+            "run_date": "26/12/2026",
+            "run_number": 362,
+            "position": 40,
+            "time_seconds": 2854,
+            "age_grade": 0.3259,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3595922",
+            "event": "Port Lincoln",
+            "run_date": "25/12/2026",
+            "run_number": 458,
+            "position": 90,
+            "time_seconds": 3231,
+            "age_grade": 0.2878,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3595922",
             "event": "Anstey Hill Recreation",
             "run_date": "05/12/2026",
             "run_number": 253,
@@ -69206,6 +69856,36 @@
         }
     ],
     "5851510": [
+        {
+            "parkrun_id": "5851510",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 8,
+            "time_seconds": 1336,
+            "age_grade": 0.6085,
+            "pb": false
+        },
+        {
+            "parkrun_id": "5851510",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 17,
+            "time_seconds": 1351,
+            "age_grade": 0.6018,
+            "pb": false
+        },
+        {
+            "parkrun_id": "5851510",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 24,
+            "time_seconds": 1214,
+            "age_grade": 0.6697,
+            "pb": false
+        },
         {
             "parkrun_id": "5851510",
             "event": "Port Macquarie",
@@ -72613,6 +73293,16 @@
         {
             "parkrun_id": "10372882",
             "event": "Mawson Lakes",
+            "run_date": "26/12/2026",
+            "run_number": 460,
+            "position": 31,
+            "time_seconds": 1441,
+            "age_grade": 0.6676000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10372882",
+            "event": "Mawson Lakes",
             "run_date": "28/11/2026",
             "run_number": 455,
             "position": 75,
@@ -72812,6 +73502,36 @@
         }
     ],
     "4144455": [
+        {
+            "parkrun_id": "4144455",
+            "event": "Reynella East",
+            "run_date": "26/12/2026",
+            "run_number": 433,
+            "position": 70,
+            "time_seconds": 1816,
+            "age_grade": 0.5055,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4144455",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 164,
+            "time_seconds": 2100,
+            "age_grade": 0.4371,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4144455",
+            "event": "Jubilee Way",
+            "run_date": "19/12/2026",
+            "run_number": 419,
+            "position": 114,
+            "time_seconds": 1855,
+            "age_grade": 0.4949,
+            "pb": false
+        },
         {
             "parkrun_id": "4144455",
             "event": "Zeehan Golf Club",
@@ -76016,6 +76736,36 @@
     "7900686": [
         {
             "parkrun_id": "7900686",
+            "event": "Edinburgh",
+            "run_date": "26/12/2026",
+            "run_number": 805,
+            "position": 29,
+            "time_seconds": 1212,
+            "age_grade": 0.6386,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7900686",
+            "event": "Holyrood",
+            "run_date": "25/12/2026",
+            "run_number": 200,
+            "position": 35,
+            "time_seconds": 1237,
+            "age_grade": 0.6257,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7900686",
+            "event": "Bushy Park",
+            "run_date": "19/12/2026",
+            "run_number": 1121,
+            "position": 175,
+            "time_seconds": 1335,
+            "age_grade": 0.5798,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7900686",
             "event": "Jubilee Way",
             "run_date": "12/12/2026",
             "run_number": 418,
@@ -76758,6 +77508,26 @@
         }
     ],
     "2381257": [
+        {
+            "parkrun_id": "2381257",
+            "event": "Pakapakanthi",
+            "run_date": "25/12/2026",
+            "run_number": 354,
+            "position": 364,
+            "time_seconds": 1933,
+            "age_grade": 0.4594,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2381257",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 32,
+            "time_seconds": 1300,
+            "age_grade": 0.6831,
+            "pb": true
+        },
         {
             "parkrun_id": "2381257",
             "event": "Drage Reserve",
@@ -80042,6 +80812,36 @@
         }
     ],
     "2391518": [
+        {
+            "parkrun_id": "2391518",
+            "event": "Largs Bay",
+            "run_date": "26/12/2026",
+            "run_number": 418,
+            "position": 187,
+            "time_seconds": 2222,
+            "age_grade": 0.5023,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2391518",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 218,
+            "time_seconds": 2215,
+            "age_grade": 0.5038,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2391518",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 271,
+            "time_seconds": 2155,
+            "age_grade": 0.5179,
+            "pb": false
+        },
         {
             "parkrun_id": "2391518",
             "event": "Anstey Hill Recreation",
@@ -83926,6 +84726,16 @@
     "7688572": [
         {
             "parkrun_id": "7688572",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 267,
+            "time_seconds": 2126,
+            "age_grade": 0.4817,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7688572",
             "event": "Mawson Lakes",
             "run_date": "05/12/2026",
             "run_number": 456,
@@ -85950,6 +86760,36 @@
     "9315885": [
         {
             "parkrun_id": "9315885",
+            "event": "Carisbrooke",
+            "run_date": "26/12/2026",
+            "run_number": 449,
+            "position": 3,
+            "time_seconds": 1358,
+            "age_grade": 0.5943,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9315885",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 11,
+            "time_seconds": 1359,
+            "age_grade": 0.5938,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9315885",
+            "event": "Carisbrooke",
+            "run_date": "19/12/2026",
+            "run_number": 447,
+            "position": 9,
+            "time_seconds": 1343,
+            "age_grade": 0.6009,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9315885",
             "event": "Torrens",
             "run_date": "12/12/2026",
             "run_number": 708,
@@ -86340,6 +87180,26 @@
         }
     ],
     "5029646": [
+        {
+            "parkrun_id": "5029646",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 39,
+            "time_seconds": 1427,
+            "age_grade": 0.6054999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "5029646",
+            "event": "Surfers Paradise",
+            "run_date": "19/12/2026",
+            "run_number": 538,
+            "position": 12,
+            "time_seconds": 1415,
+            "age_grade": 0.6106,
+            "pb": false
+        },
         {
             "parkrun_id": "5029646",
             "event": "Jubilee Way",
@@ -88730,6 +89590,26 @@
     "8701505": [
         {
             "parkrun_id": "8701505",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 147,
+            "time_seconds": 2621,
+            "age_grade": 0.3319,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8701505",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 83,
+            "time_seconds": 1525,
+            "age_grade": 0.5705,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8701505",
             "event": "Anstey Hill Recreation",
             "run_date": "05/12/2026",
             "run_number": 253,
@@ -89860,6 +90740,36 @@
         }
     ],
     "3611667": [
+        {
+            "parkrun_id": "3611667",
+            "event": "Mawson Lakes",
+            "run_date": "26/12/2026",
+            "run_number": 460,
+            "position": 18,
+            "time_seconds": 1356,
+            "age_grade": 0.5832999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3611667",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 8,
+            "time_seconds": 1224,
+            "age_grade": 0.6462,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3611667",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 11,
+            "time_seconds": 1158,
+            "age_grade": 0.6831,
+            "pb": true
+        },
         {
             "parkrun_id": "3611667",
             "event": "Myponga Reservoir",
@@ -93854,6 +94764,36 @@
     "7983643": [
         {
             "parkrun_id": "7983643",
+            "event": "Memorial Park",
+            "run_date": "26/12/2026",
+            "run_number": 217,
+            "position": 11,
+            "time_seconds": 1891,
+            "age_grade": 0.4093,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7983643",
+            "event": "Stebonheath",
+            "run_date": "25/12/2026",
+            "run_number": 387,
+            "position": 41,
+            "time_seconds": 1892,
+            "age_grade": 0.40909999999999996,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7983643",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 214,
+            "time_seconds": 1905,
+            "age_grade": 0.40630000000000005,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7983643",
             "event": "Stebonheath",
             "run_date": "31/10/2026",
             "run_number": 379,
@@ -95726,6 +96666,16 @@
     "5541375": [
         {
             "parkrun_id": "5541375",
+            "event": "Port Augusta",
+            "run_date": "26/12/2026",
+            "run_number": 395,
+            "position": 49,
+            "time_seconds": 3589,
+            "age_grade": 0.2873,
+            "pb": false
+        },
+        {
+            "parkrun_id": "5541375",
             "event": "Largs Bay",
             "run_date": "17/10/2026",
             "run_number": 408,
@@ -96256,6 +97206,36 @@
         }
     ],
     "4046973": [
+        {
+            "parkrun_id": "4046973",
+            "event": "Carisbrooke",
+            "run_date": "26/12/2026",
+            "run_number": 449,
+            "position": 51,
+            "time_seconds": 1849,
+            "age_grade": 0.5251,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4046973",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 76,
+            "time_seconds": 1815,
+            "age_grade": 0.535,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4046973",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 203,
+            "time_seconds": 1874,
+            "age_grade": 0.5181,
+            "pb": false
+        },
         {
             "parkrun_id": "4046973",
             "event": "Carisbrooke",
@@ -98078,6 +99058,36 @@
         }
     ],
     "4135036": [
+        {
+            "parkrun_id": "4135036",
+            "event": "Reynella East",
+            "run_date": "26/12/2026",
+            "run_number": 433,
+            "position": 71,
+            "time_seconds": 1816,
+            "age_grade": 0.5826,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4135036",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 166,
+            "time_seconds": 2100,
+            "age_grade": 0.5038,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4135036",
+            "event": "Jubilee Way",
+            "run_date": "19/12/2026",
+            "run_number": 419,
+            "position": 115,
+            "time_seconds": 1857,
+            "age_grade": 0.5697,
+            "pb": false
+        },
         {
             "parkrun_id": "4135036",
             "event": "Zeehan Golf Club",
@@ -101302,6 +102312,36 @@
     "8480541": [
         {
             "parkrun_id": "8480541",
+            "event": "Gawler",
+            "run_date": "26/12/2026",
+            "run_number": 458,
+            "position": 55,
+            "time_seconds": 1761,
+            "age_grade": 0.44689999999999996,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8480541",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 123,
+            "time_seconds": 1732,
+            "age_grade": 0.45439999999999997,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8480541",
+            "event": "Carisbrooke",
+            "run_date": "19/12/2026",
+            "run_number": 447,
+            "position": 71,
+            "time_seconds": 1746,
+            "age_grade": 0.4507,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8480541",
             "event": "Nuriootpa",
             "run_date": "12/12/2026",
             "run_number": 446,
@@ -102912,6 +103952,16 @@
         }
     ],
     "3875102": [
+        {
+            "parkrun_id": "3875102",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 45,
+            "time_seconds": 1389,
+            "age_grade": 0.6371,
+            "pb": false
+        },
         {
             "parkrun_id": "3875102",
             "event": "Moot Yang Gunya Swamp",
@@ -105136,6 +106186,26 @@
     "3607272": [
         {
             "parkrun_id": "3607272",
+            "event": "Stebonheath",
+            "run_date": "25/12/2026",
+            "run_number": 387,
+            "position": 82,
+            "time_seconds": 3100,
+            "age_grade": 0.3045,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3607272",
+            "event": "West Beach",
+            "run_date": "19/12/2026",
+            "run_number": 519,
+            "position": 389,
+            "time_seconds": 2653,
+            "age_grade": 0.3558,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3607272",
             "event": "Aldinga Beach",
             "run_date": "12/12/2026",
             "run_number": 455,
@@ -105706,6 +106776,36 @@
         }
     ],
     "8823337": [
+        {
+            "parkrun_id": "8823337",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 149,
+            "time_seconds": 2647,
+            "age_grade": 0.34450000000000003,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8823337",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 130,
+            "time_seconds": 1880,
+            "age_grade": 0.4851,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8823337",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 251,
+            "time_seconds": 2071,
+            "age_grade": 0.4404,
+            "pb": false
+        },
         {
             "parkrun_id": "8823337",
             "event": "Anstey Hill Recreation",
@@ -106758,6 +107858,36 @@
         }
     ],
     "4144470": [
+        {
+            "parkrun_id": "4144470",
+            "event": "Anstey Hill Recreation",
+            "run_date": "26/12/2026",
+            "run_number": 255,
+            "position": 39,
+            "time_seconds": 2289,
+            "age_grade": 0.5312,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4144470",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 48,
+            "time_seconds": 1646,
+            "age_grade": 0.7387999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4144470",
+            "event": "Nantu Wama",
+            "run_date": "19/12/2026",
+            "run_number": 227,
+            "position": 43,
+            "time_seconds": 1637,
+            "age_grade": 0.7428,
+            "pb": true
+        },
         {
             "parkrun_id": "4144470",
             "event": "Oaklands Estate Reserve",
@@ -109612,6 +110742,26 @@
     "3021335": [
         {
             "parkrun_id": "3021335",
+            "event": "Nuriootpa",
+            "run_date": "26/12/2026",
+            "run_number": 449,
+            "position": 8,
+            "time_seconds": 1335,
+            "age_grade": 0.7536,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3021335",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 29,
+            "time_seconds": 1423,
+            "age_grade": 0.7070000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3021335",
             "event": "Aldinga Beach",
             "run_date": "12/12/2026",
             "run_number": 455,
@@ -110942,6 +112092,36 @@
         }
     ],
     "4452757": [
+        {
+            "parkrun_id": "4452757",
+            "event": "Mawson Lakes",
+            "run_date": "26/12/2026",
+            "run_number": 460,
+            "position": 29,
+            "time_seconds": 1415,
+            "age_grade": 0.6304,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4452757",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 5,
+            "time_seconds": 1186,
+            "age_grade": 0.7521,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4452757",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 14,
+            "time_seconds": 1171,
+            "age_grade": 0.7617,
+            "pb": false
+        },
         {
             "parkrun_id": "4452757",
             "event": "Mawson Lakes",
@@ -113666,6 +114846,16 @@
     "6048475": [
         {
             "parkrun_id": "6048475",
+            "event": "Stebonheath",
+            "run_date": "25/12/2026",
+            "run_number": 387,
+            "position": 84,
+            "time_seconds": 3147,
+            "age_grade": 0.3159,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6048475",
             "event": "Carisbrooke",
             "run_date": "28/11/2026",
             "run_number": 444,
@@ -114346,6 +115536,36 @@
         }
     ],
     "3560827": [
+        {
+            "parkrun_id": "3560827",
+            "event": "Lochiel",
+            "run_date": "26/12/2026",
+            "run_number": 556,
+            "position": 32,
+            "time_seconds": 1365,
+            "age_grade": 0.6535,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3560827",
+            "event": "Nuriootpa",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 5,
+            "time_seconds": 1397,
+            "age_grade": 0.6385000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3560827",
+            "event": "Oaklands Estate Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 263,
+            "position": 62,
+            "time_seconds": 1558,
+            "age_grade": 0.5725,
+            "pb": false
+        },
         {
             "parkrun_id": "3560827",
             "event": "Strathalbyn",
@@ -118662,6 +119882,26 @@
     "9292036": [
         {
             "parkrun_id": "9292036",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 116,
+            "time_seconds": 1719,
+            "age_grade": 0.5364,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9292036",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 132,
+            "time_seconds": 1658,
+            "age_grade": 0.5561,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9292036",
             "event": "Carisbrooke",
             "run_date": "28/11/2026",
             "run_number": 444,
@@ -119592,6 +120832,16 @@
         }
     ],
     "2114548": [
+        {
+            "parkrun_id": "2114548",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 230,
+            "time_seconds": 1985,
+            "age_grade": 0.5264,
+            "pb": false
+        },
         {
             "parkrun_id": "2114548",
             "event": "Drage Reserve",
@@ -123096,6 +124346,36 @@
     "3653770": [
         {
             "parkrun_id": "3653770",
+            "event": "Bright",
+            "run_date": "26/12/2026",
+            "run_number": 378,
+            "position": 53,
+            "time_seconds": 1924,
+            "age_grade": 0.48340000000000005,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3653770",
+            "event": "Bright",
+            "run_date": "25/12/2026",
+            "run_number": 377,
+            "position": 51,
+            "time_seconds": 1644,
+            "age_grade": 0.5657,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3653770",
+            "event": "Echuca Moama",
+            "run_date": "19/12/2026",
+            "run_number": 440,
+            "position": 80,
+            "time_seconds": 2353,
+            "age_grade": 0.39520000000000005,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3653770",
             "event": "Gawler",
             "run_date": "28/11/2026",
             "run_number": 454,
@@ -125058,6 +126338,16 @@
     "6431682": [
         {
             "parkrun_id": "6431682",
+            "event": "West Beach",
+            "run_date": "25/12/2026",
+            "run_number": 520,
+            "position": 118,
+            "time_seconds": 1464,
+            "age_grade": 0.5328,
+            "pb": true
+        },
+        {
+            "parkrun_id": "6431682",
             "event": "Cleland",
             "run_date": "12/12/2026",
             "run_number": 432,
@@ -126783,6 +128073,36 @@
         {
             "parkrun_id": "8687548",
             "event": "Gawler",
+            "run_date": "26/12/2026",
+            "run_number": 458,
+            "position": 156,
+            "time_seconds": 3189,
+            "age_grade": 0.4189,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8687548",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 179,
+            "time_seconds": 3730,
+            "age_grade": 0.3582,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8687548",
+            "event": "Gawler",
+            "run_date": "19/12/2026",
+            "run_number": 457,
+            "position": 244,
+            "time_seconds": 3660,
+            "age_grade": 0.365,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8687548",
+            "event": "Gawler",
             "run_date": "12/12/2026",
             "run_number": 456,
             "position": 142,
@@ -128184,6 +129504,26 @@
     "9081575": [
         {
             "parkrun_id": "9081575",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 140,
+            "time_seconds": 2356,
+            "age_grade": 0.4168,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9081575",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 275,
+            "time_seconds": 2242,
+            "age_grade": 0.43799999999999994,
+            "pb": true
+        },
+        {
+            "parkrun_id": "9081575",
             "event": "Nuriootpa",
             "run_date": "05/12/2026",
             "run_number": 445,
@@ -128784,6 +130124,36 @@
         }
     ],
     "10771610": [
+        {
+            "parkrun_id": "10771610",
+            "event": "Karamu Stream",
+            "run_date": "26/12/2026",
+            "run_number": 32,
+            "position": 39,
+            "time_seconds": 1724,
+            "age_grade": 0.4681,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10771610",
+            "event": "Anderson",
+            "run_date": "25/12/2026",
+            "run_number": 508,
+            "position": 51,
+            "time_seconds": 1350,
+            "age_grade": 0.5978,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10771610",
+            "event": "Jubilee Way",
+            "run_date": "19/12/2026",
+            "run_number": 419,
+            "position": 75,
+            "time_seconds": 1666,
+            "age_grade": 0.4844,
+            "pb": false
+        },
         {
             "parkrun_id": "10771610",
             "event": "Jubilee Way",
@@ -132602,6 +133972,16 @@
     "1874086": [
         {
             "parkrun_id": "1874086",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 219,
+            "time_seconds": 2224,
+            "age_grade": 0.4182,
+            "pb": false
+        },
+        {
+            "parkrun_id": "1874086",
             "event": "Drage Reserve",
             "run_date": "12/12/2026",
             "run_number": 95,
@@ -135721,7 +137101,37 @@
             "pb": false
         }
     ],
-        "6059474": [
+    "6059474": [
+        {
+            "parkrun_id": "6059474",
+            "event": "Anstey Hill Recreation",
+            "run_date": "26/12/2026",
+            "run_number": 255,
+            "position": 40,
+            "time_seconds": 2292,
+            "age_grade": 0.4869,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6059474",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 87,
+            "time_seconds": 1882,
+            "age_grade": 0.593,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6059474",
+            "event": "Nantu Wama",
+            "run_date": "19/12/2026",
+            "run_number": 227,
+            "position": 58,
+            "time_seconds": 1829,
+            "age_grade": 0.6102000000000001,
+            "pb": false
+        },
         {
             "parkrun_id": "6059474",
             "event": "Oaklands Estate Reserve",
@@ -138184,6 +139594,26 @@
         }
     ],
     "8201695": [
+        {
+            "parkrun_id": "8201695",
+            "event": "Drage Reserve",
+            "run_date": "26/12/2026",
+            "run_number": 97,
+            "position": 88,
+            "time_seconds": 1723,
+            "age_grade": 0.7626000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8201695",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 143,
+            "time_seconds": 1687,
+            "age_grade": 0.7789,
+            "pb": true
+        },
         {
             "parkrun_id": "8201695",
             "event": "Drage Reserve",
@@ -143270,6 +144700,36 @@
         }
     ],
     "6732988": [
+        {
+            "parkrun_id": "6732988",
+            "event": "Oaklands Estate Reserve",
+            "run_date": "26/12/2026",
+            "run_number": 265,
+            "position": 8,
+            "time_seconds": 1277,
+            "age_grade": 0.6061,
+            "pb": true
+        },
+        {
+            "parkrun_id": "6732988",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 23,
+            "time_seconds": 1369,
+            "age_grade": 0.5654,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6732988",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 13,
+            "time_seconds": 1168,
+            "age_grade": 0.6627,
+            "pb": false
+        },
         {
             "parkrun_id": "6732988",
             "event": "Lochiel",
@@ -148917,6 +150377,36 @@
         {
             "parkrun_id": "6306532",
             "event": "Carisbrooke",
+            "run_date": "26/12/2026",
+            "run_number": 449,
+            "position": 37,
+            "time_seconds": 1687,
+            "age_grade": 0.5205,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6306532",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 20,
+            "time_seconds": 1443,
+            "age_grade": 0.6085,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6306532",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 47,
+            "time_seconds": 1402,
+            "age_grade": 0.6262,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6306532",
+            "event": "Carisbrooke",
             "run_date": "12/12/2026",
             "run_number": 446,
             "position": 21,
@@ -151656,6 +153146,26 @@
         }
     ],
     "4363179": [
+        {
+            "parkrun_id": "4363179",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 141,
+            "time_seconds": 1928,
+            "age_grade": 0.7827,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4363179",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 211,
+            "time_seconds": 1900,
+            "age_grade": 0.7942,
+            "pb": false
+        },
         {
             "parkrun_id": "4363179",
             "event": "Anstey Hill Recreation",
@@ -154598,6 +156108,36 @@
         }
     ],
     "1587659": [
+        {
+            "parkrun_id": "1587659",
+            "event": "Lochiel",
+            "run_date": "26/12/2026",
+            "run_number": 556,
+            "position": 284,
+            "time_seconds": 3263,
+            "age_grade": 0.32420000000000004,
+            "pb": false
+        },
+        {
+            "parkrun_id": "1587659",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 379,
+            "time_seconds": 4341,
+            "age_grade": 0.2437,
+            "pb": false
+        },
+        {
+            "parkrun_id": "1587659",
+            "event": "Lochiel",
+            "run_date": "19/12/2026",
+            "run_number": 555,
+            "position": 398,
+            "time_seconds": 5231,
+            "age_grade": 0.2023,
+            "pb": false
+        },
         {
             "parkrun_id": "1587659",
             "event": "Drage Reserve",
@@ -157574,6 +159114,26 @@
     "8802328": [
         {
             "parkrun_id": "8802328",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 177,
+            "time_seconds": 2996,
+            "age_grade": 0.3331,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8802328",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 253,
+            "time_seconds": 2076,
+            "age_grade": 0.4807,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8802328",
             "event": "Anstey Hill Recreation",
             "run_date": "05/12/2026",
             "run_number": 253,
@@ -158584,6 +160144,36 @@
         }
     ],
     "3559361": [
+        {
+            "parkrun_id": "3559361",
+            "event": "Torrens",
+            "run_date": "26/12/2026",
+            "run_number": 711,
+            "position": 142,
+            "time_seconds": 1761,
+            "age_grade": 0.5236,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3559361",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 279,
+            "time_seconds": 2845,
+            "age_grade": 0.32409999999999994,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3559361",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 183,
+            "time_seconds": 1809,
+            "age_grade": 0.5097,
+            "pb": false
+        },
         {
             "parkrun_id": "3559361",
             "event": "West Beach",
@@ -162259,6 +163849,26 @@
         {
             "parkrun_id": "3139419",
             "event": "Stebonheath",
+            "run_date": "25/12/2026",
+            "run_number": 387,
+            "position": 1,
+            "time_seconds": 1072,
+            "age_grade": 0.7256999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3139419",
+            "event": "Stebonheath",
+            "run_date": "19/12/2026",
+            "run_number": 386,
+            "position": 1,
+            "time_seconds": 1075,
+            "age_grade": 0.7237,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3139419",
+            "event": "Stebonheath",
             "run_date": "12/12/2026",
             "run_number": 385,
             "position": 1,
@@ -163540,6 +165150,36 @@
     "9700969": [
         {
             "parkrun_id": "9700969",
+            "event": "Oaklands Estate Reserve",
+            "run_date": "26/12/2026",
+            "run_number": 265,
+            "position": 47,
+            "time_seconds": 1545,
+            "age_grade": 0.6764,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9700969",
+            "event": "West Beach",
+            "run_date": "25/12/2026",
+            "run_number": 520,
+            "position": 199,
+            "time_seconds": 1652,
+            "age_grade": 0.6325999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9700969",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 74,
+            "time_seconds": 1483,
+            "age_grade": 0.7047,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9700969",
             "event": "Largs Bay",
             "run_date": "12/12/2026",
             "run_number": 416,
@@ -164160,6 +165800,26 @@
         }
     ],
     "9970248": [
+        {
+            "parkrun_id": "9970248",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 8,
+            "time_seconds": 1245,
+            "age_grade": 0.7341,
+            "pb": false
+        },
+        {
+            "parkrun_id": "9970248",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 22,
+            "time_seconds": 1198,
+            "age_grade": 0.7629,
+            "pb": true
+        },
         {
             "parkrun_id": "9970248",
             "event": "Aldinga Beach",
@@ -164962,6 +166622,26 @@
         }
     ],
     "8306190": [
+        {
+            "parkrun_id": "8306190",
+            "event": "Victoria",
+            "run_date": "26/12/2026",
+            "run_number": 591,
+            "position": 63,
+            "time_seconds": 1422,
+            "age_grade": 0.6245,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8306190",
+            "event": "Elder Park",
+            "run_date": "25/12/2026",
+            "run_number": 223,
+            "position": 58,
+            "time_seconds": 1535,
+            "age_grade": 0.5785,
+            "pb": false
+        },
         {
             "parkrun_id": "8306190",
             "event": "Wormwood Scrubs",
@@ -168448,6 +170128,26 @@
     "7161441": [
         {
             "parkrun_id": "7161441",
+            "event": "Gawler",
+            "run_date": "26/12/2026",
+            "run_number": 458,
+            "position": 122,
+            "time_seconds": 2581,
+            "age_grade": 0.3603,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7161441",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 309,
+            "time_seconds": 2596,
+            "age_grade": 0.3582,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7161441",
             "event": "Aldinga Beach",
             "run_date": "12/12/2026",
             "run_number": 455,
@@ -169738,6 +171438,26 @@
         }
     ],
     "6091460": [
+        {
+            "parkrun_id": "6091460",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 120,
+            "time_seconds": 2098,
+            "age_grade": 0.4118,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6091460",
+            "event": "Stebonheath",
+            "run_date": "25/12/2026",
+            "run_number": 387,
+            "position": 55,
+            "time_seconds": 2056,
+            "age_grade": 0.4202,
+            "pb": false
+        },
         {
             "parkrun_id": "6091460",
             "event": "Carisbrooke",
@@ -171630,6 +173350,16 @@
         }
     ],
     "571015": [
+        {
+            "parkrun_id": "571015",
+            "event": "Pakapakanthi",
+            "run_date": "25/12/2026",
+            "run_number": 354,
+            "position": 365,
+            "time_seconds": 1933,
+            "age_grade": 0.4594,
+            "pb": false
+        },
         {
             "parkrun_id": "571015",
             "event": "Carisbrooke",
@@ -173724,6 +175454,36 @@
     "7514041": [
         {
             "parkrun_id": "7514041",
+            "event": "South Para Reservoir",
+            "run_date": "26/12/2026",
+            "run_number": 262,
+            "position": 5,
+            "time_seconds": 1562,
+            "age_grade": 0.5710999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7514041",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 45,
+            "time_seconds": 1610,
+            "age_grade": 0.5539999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7514041",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 84,
+            "time_seconds": 1526,
+            "age_grade": 0.5845,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7514041",
             "event": "Oaklands Estate Reserve",
             "run_date": "05/12/2026",
             "run_number": 261,
@@ -174724,6 +176484,26 @@
         }
     ],
     "6915253": [
+        {
+            "parkrun_id": "6915253",
+            "event": "Gawler",
+            "run_date": "26/12/2026",
+            "run_number": 458,
+            "position": 8,
+            "time_seconds": 1225,
+            "age_grade": 0.6947,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6915253",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 9,
+            "time_seconds": 1146,
+            "age_grade": 0.7426,
+            "pb": false
+        },
         {
             "parkrun_id": "6915253",
             "event": "Aldinga Beach",
@@ -176950,6 +178730,26 @@
     "6919234": [
         {
             "parkrun_id": "6919234",
+            "event": "Wimmera River, Horsham",
+            "run_date": "25/12/2026",
+            "run_number": 373,
+            "position": 66,
+            "time_seconds": 1977,
+            "age_grade": 0.44920000000000004,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6919234",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 153,
+            "time_seconds": 1720,
+            "age_grade": 0.5163,
+            "pb": true
+        },
+        {
+            "parkrun_id": "6919234",
             "event": "Nuriootpa",
             "run_date": "28/11/2026",
             "run_number": 444,
@@ -177990,6 +179790,16 @@
         }
     ],
     "4381613": [
+        {
+            "parkrun_id": "4381613",
+            "event": "Gawler",
+            "run_date": "19/12/2026",
+            "run_number": 457,
+            "position": 162,
+            "time_seconds": 2860,
+            "age_grade": 0.3699,
+            "pb": false
+        },
         {
             "parkrun_id": "4381613",
             "event": "Aldinga Beach",
@@ -180584,6 +182394,26 @@
     "6983489": [
         {
             "parkrun_id": "6983489",
+            "event": "Frog Hollow",
+            "run_date": "26/12/2026",
+            "run_number": 588,
+            "position": 183,
+            "time_seconds": 3171,
+            "age_grade": 0.3336,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6983489",
+            "event": "The Phar Lap Track",
+            "run_date": "25/12/2026",
+            "run_number": 68,
+            "position": 209,
+            "time_seconds": 3167,
+            "age_grade": 0.33409999999999995,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6983489",
             "event": "Lochiel",
             "run_date": "12/12/2026",
             "run_number": 554,
@@ -183176,6 +185006,26 @@
     "7581821": [
         {
             "parkrun_id": "7581821",
+            "event": "Copper Trail",
+            "run_date": "26/12/2026",
+            "run_number": 270,
+            "position": 77,
+            "time_seconds": 3008,
+            "age_grade": 0.2763,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7581821",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 268,
+            "time_seconds": 2127,
+            "age_grade": 0.3907,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7581821",
             "event": "Mawson Lakes",
             "run_date": "05/12/2026",
             "run_number": 456,
@@ -185166,6 +187016,26 @@
         }
     ],
     "3669543": [
+        {
+            "parkrun_id": "3669543",
+            "event": "Torrens",
+            "run_date": "26/12/2026",
+            "run_number": 711,
+            "position": 118,
+            "time_seconds": 1667,
+            "age_grade": 0.6035,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3669543",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 272,
+            "time_seconds": 2156,
+            "age_grade": 0.46659999999999996,
+            "pb": false
+        },
         {
             "parkrun_id": "3669543",
             "event": "Newport Lakes",
@@ -188980,6 +190850,36 @@
     "4598852": [
         {
             "parkrun_id": "4598852",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 36,
+            "time_seconds": 1551,
+            "age_grade": 0.528,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4598852",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 374,
+            "time_seconds": 3941,
+            "age_grade": 0.2078,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4598852",
+            "event": "Lochiel",
+            "run_date": "19/12/2026",
+            "run_number": 555,
+            "position": 81,
+            "time_seconds": 1536,
+            "age_grade": 0.5332,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4598852",
             "event": "Moot Yang Gunya Swamp",
             "run_date": "12/12/2026",
             "run_number": 12,
@@ -192532,6 +194432,36 @@
     "3615357": [
         {
             "parkrun_id": "3615357",
+            "event": "Lochiel",
+            "run_date": "26/12/2026",
+            "run_number": 556,
+            "position": 70,
+            "time_seconds": 1585,
+            "age_grade": 0.5407,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3615357",
+            "event": "Nuriootpa",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 10,
+            "time_seconds": 1599,
+            "age_grade": 0.536,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3615357",
+            "event": "Oaklands Estate Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 263,
+            "position": 52,
+            "time_seconds": 1519,
+            "age_grade": 0.5642,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3615357",
             "event": "Stebonheath",
             "run_date": "05/12/2026",
             "run_number": 384,
@@ -195884,6 +197814,36 @@
     "7989897": [
         {
             "parkrun_id": "7989897",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 176,
+            "time_seconds": 2994,
+            "age_grade": 0.27149999999999996,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7989897",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 131,
+            "time_seconds": 1881,
+            "age_grade": 0.4322,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7989897",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 10,
+            "time_seconds": 1150,
+            "age_grade": 0.7070000000000001,
+            "pb": true
+        },
+        {
+            "parkrun_id": "7989897",
             "event": "Anstey Hill Recreation",
             "run_date": "05/12/2026",
             "run_number": 253,
@@ -197866,6 +199826,26 @@
     "7581849": [
         {
             "parkrun_id": "7581849",
+            "event": "Copper Trail",
+            "run_date": "26/12/2026",
+            "run_number": 270,
+            "position": 13,
+            "time_seconds": 1491,
+            "age_grade": 0.6325,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7581849",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 107,
+            "time_seconds": 1601,
+            "age_grade": 0.589,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7581849",
             "event": "Mawson Lakes",
             "run_date": "05/12/2026",
             "run_number": 456,
@@ -199726,6 +201706,26 @@
         }
     ],
     "6900026": [
+        {
+            "parkrun_id": "6900026",
+            "event": "Carisbrooke",
+            "run_date": "26/12/2026",
+            "run_number": 449,
+            "position": 73,
+            "time_seconds": 2058,
+            "age_grade": 0.45530000000000004,
+            "pb": false
+        },
+        {
+            "parkrun_id": "6900026",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 278,
+            "time_seconds": 2255,
+            "age_grade": 0.4155,
+            "pb": false
+        },
         {
             "parkrun_id": "6900026",
             "event": "Aldinga Beach",
@@ -207826,6 +209826,26 @@
     "3286407": [
         {
             "parkrun_id": "3286407",
+            "event": "Gawler",
+            "run_date": "26/12/2026",
+            "run_number": 458,
+            "position": 62,
+            "time_seconds": 1802,
+            "age_grade": 0.6193,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3286407",
+            "event": "Gawler",
+            "run_date": "19/12/2026",
+            "run_number": 457,
+            "position": 200,
+            "time_seconds": 3159,
+            "age_grade": 0.3533,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3286407",
             "event": "Nantu Wama",
             "run_date": "12/12/2026",
             "run_number": 226,
@@ -211488,6 +213508,36 @@
     "7089335": [
         {
             "parkrun_id": "7089335",
+            "event": "Port Augusta",
+            "run_date": "26/12/2026",
+            "run_number": 395,
+            "position": 13,
+            "time_seconds": 1725,
+            "age_grade": 0.451,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7089335",
+            "event": "Port Augusta",
+            "run_date": "25/12/2026",
+            "run_number": 394,
+            "position": 13,
+            "time_seconds": 1692,
+            "age_grade": 0.4598,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7089335",
+            "event": "West Beach",
+            "run_date": "19/12/2026",
+            "run_number": 519,
+            "position": 312,
+            "time_seconds": 2015,
+            "age_grade": 0.3861,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7089335",
             "event": "West Beach",
             "run_date": "12/12/2026",
             "run_number": 518,
@@ -212960,6 +215010,16 @@
     "7690202": [
         {
             "parkrun_id": "7690202",
+            "event": "Mawson Lakes",
+            "run_date": "26/12/2026",
+            "run_number": 460,
+            "position": 157,
+            "time_seconds": 2306,
+            "age_grade": 0.5889,
+            "pb": false
+        },
+        {
+            "parkrun_id": "7690202",
             "event": "Anstey Hill Recreation",
             "run_date": "12/12/2026",
             "run_number": 254,
@@ -214110,6 +216170,16 @@
         }
     ],
     "7398893": [
+        {
+            "parkrun_id": "7398893",
+            "event": "Carisbrooke",
+            "run_date": "26/12/2026",
+            "run_number": 449,
+            "position": 13,
+            "time_seconds": 1470,
+            "age_grade": 0.5611999999999999,
+            "pb": false
+        },
         {
             "parkrun_id": "7398893",
             "event": "Carisbrooke",
@@ -215612,6 +217682,26 @@
         }
     ],
     "4076870": [
+        {
+            "parkrun_id": "4076870",
+            "event": "Carisbrooke",
+            "run_date": "26/12/2026",
+            "run_number": 449,
+            "position": 74,
+            "time_seconds": 2060,
+            "age_grade": 0.4296,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4076870",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 110,
+            "time_seconds": 2108,
+            "age_grade": 0.41979999999999995,
+            "pb": false
+        },
         {
             "parkrun_id": "4076870",
             "event": "Aldinga Beach",
@@ -219006,6 +221096,36 @@
     "3540188": [
         {
             "parkrun_id": "3540188",
+            "event": "Drage Reserve",
+            "run_date": "26/12/2026",
+            "run_number": 97,
+            "position": 106,
+            "time_seconds": 1889,
+            "age_grade": 0.514,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3540188",
+            "event": "Jubilee Way",
+            "run_date": "25/12/2026",
+            "run_number": 420,
+            "position": 179,
+            "time_seconds": 1979,
+            "age_grade": 0.4907,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3540188",
+            "event": "Galup Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 109,
+            "position": 217,
+            "time_seconds": 1978,
+            "age_grade": 0.49090000000000006,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3540188",
             "event": "Jubilee Way",
             "run_date": "12/12/2026",
             "run_number": 418,
@@ -222336,6 +224456,36 @@
         }
     ],
     "10273495": [
+        {
+            "parkrun_id": "10273495",
+            "event": "Torrens",
+            "run_date": "26/12/2026",
+            "run_number": 711,
+            "position": 21,
+            "time_seconds": 1285,
+            "age_grade": 0.6887000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10273495",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 24,
+            "time_seconds": 1372,
+            "age_grade": 0.645,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10273495",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 42,
+            "time_seconds": 1364,
+            "age_grade": 0.6487999999999999,
+            "pb": true
+        },
         {
             "parkrun_id": "10273495",
             "event": "Anstey Hill Recreation",
@@ -226166,6 +228316,26 @@
     "3866683": [
         {
             "parkrun_id": "3866683",
+            "event": "Stebonheath",
+            "run_date": "26/12/2026",
+            "run_number": 388,
+            "position": 17,
+            "time_seconds": 1702,
+            "age_grade": 0.5652,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3866683",
+            "event": "Stebonheath",
+            "run_date": "25/12/2026",
+            "run_number": 387,
+            "position": 17,
+            "time_seconds": 1507,
+            "age_grade": 0.6384000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3866683",
             "event": "Gawler",
             "run_date": "05/12/2026",
             "run_number": 455,
@@ -229978,6 +232148,26 @@
     "8133712": [
         {
             "parkrun_id": "8133712",
+            "event": "Berwick Waters",
+            "run_date": "26/12/2026",
+            "run_number": 304,
+            "position": 5,
+            "time_seconds": 1142,
+            "age_grade": 0.6778,
+            "pb": true
+        },
+        {
+            "parkrun_id": "8133712",
+            "event": "Jubilee Way",
+            "run_date": "19/12/2026",
+            "run_number": 419,
+            "position": 2,
+            "time_seconds": 1180,
+            "age_grade": 0.6559,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8133712",
             "event": "Jubilee Way",
             "run_date": "12/12/2026",
             "run_number": 418,
@@ -232970,6 +235160,16 @@
         }
     ],
     "5314406": [
+        {
+            "parkrun_id": "5314406",
+            "event": "Stebonheath",
+            "run_date": "19/12/2026",
+            "run_number": 386,
+            "position": 60,
+            "time_seconds": 2979,
+            "age_grade": 0.32289999999999996,
+            "pb": false
+        },
         {
             "parkrun_id": "5314406",
             "event": "Largs Bay",
@@ -237086,6 +239286,36 @@
     "5562541": [
         {
             "parkrun_id": "5562541",
+            "event": "Lochiel",
+            "run_date": "26/12/2026",
+            "run_number": 556,
+            "position": 71,
+            "time_seconds": 1590,
+            "age_grade": 0.5710999999999999,
+            "pb": true
+        },
+        {
+            "parkrun_id": "5562541",
+            "event": "Nuriootpa",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 21,
+            "time_seconds": 1645,
+            "age_grade": 0.552,
+            "pb": false
+        },
+        {
+            "parkrun_id": "5562541",
+            "event": "Oaklands Estate Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 263,
+            "position": 98,
+            "time_seconds": 1669,
+            "age_grade": 0.544,
+            "pb": false
+        },
+        {
+            "parkrun_id": "5562541",
             "event": "Torrens",
             "run_date": "12/12/2026",
             "run_number": 708,
@@ -239998,6 +242228,26 @@
     "10889047": [
         {
             "parkrun_id": "10889047",
+            "event": "Karamu Stream",
+            "run_date": "26/12/2026",
+            "run_number": 32,
+            "position": 30,
+            "time_seconds": 1566,
+            "age_grade": 0.5728,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10889047",
+            "event": "Anderson",
+            "run_date": "25/12/2026",
+            "run_number": 508,
+            "position": 60,
+            "time_seconds": 1372,
+            "age_grade": 0.6537999999999999,
+            "pb": false
+        },
+        {
+            "parkrun_id": "10889047",
             "event": "Carisbrooke",
             "run_date": "28/11/2026",
             "run_number": 444,
@@ -240308,6 +242558,36 @@
         }
     ],
     "2012295": [
+        {
+            "parkrun_id": "2012295",
+            "event": "Lochiel",
+            "run_date": "26/12/2026",
+            "run_number": 556,
+            "position": 91,
+            "time_seconds": 1661,
+            "age_grade": 0.6454000000000001,
+            "pb": false
+        },
+        {
+            "parkrun_id": "2012295",
+            "event": "Torrens",
+            "run_date": "25/12/2026",
+            "run_number": 710,
+            "position": 121,
+            "time_seconds": 1561,
+            "age_grade": 0.6867,
+            "pb": true
+        },
+        {
+            "parkrun_id": "2012295",
+            "event": "Lochiel",
+            "run_date": "19/12/2026",
+            "run_number": 555,
+            "position": 79,
+            "time_seconds": 1531,
+            "age_grade": 0.7001999999999999,
+            "pb": false
+        },
         {
             "parkrun_id": "2012295",
             "event": "Lochiel",
@@ -244159,8 +246439,27 @@
             "pb": false
         }
     ],
-    
     "8802420": [
+        {
+            "parkrun_id": "8802420",
+            "event": "Drage Reserve",
+            "run_date": "26/12/2026",
+            "run_number": 97,
+            "position": 100,
+            "time_seconds": 1850,
+            "age_grade": 0.5719,
+            "pb": false
+        },
+        {
+            "parkrun_id": "8802420",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 177,
+            "time_seconds": 1791,
+            "age_grade": 0.5907,
+            "pb": false
+        },
         {
             "parkrun_id": "8802420",
             "event": "Drage Reserve",
@@ -245653,6 +247952,26 @@
         }
     ],
     "3521345": [
+        {
+            "parkrun_id": "3521345",
+            "event": "Jubilee Way",
+            "run_date": "26/12/2026",
+            "run_number": 421,
+            "position": 126,
+            "time_seconds": 2142,
+            "age_grade": 0.4304,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3521345",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 277,
+            "time_seconds": 2253,
+            "age_grade": 0.4092,
+            "pb": false
+        },
         {
             "parkrun_id": "3521345",
             "event": "Drage Reserve",
@@ -249168,6 +251487,36 @@
         {
             "parkrun_id": "4046974",
             "event": "Carisbrooke",
+            "run_date": "26/12/2026",
+            "run_number": 449,
+            "position": 96,
+            "time_seconds": 2363,
+            "age_grade": 0.4926,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4046974",
+            "event": "Carisbrooke",
+            "run_date": "25/12/2026",
+            "run_number": 448,
+            "position": 127,
+            "time_seconds": 2433,
+            "age_grade": 0.47840000000000005,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4046974",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 290,
+            "time_seconds": 2405,
+            "age_grade": 0.484,
+            "pb": false
+        },
+        {
+            "parkrun_id": "4046974",
+            "event": "Carisbrooke",
             "run_date": "12/12/2026",
             "run_number": 446,
             "position": 111,
@@ -250983,6 +253332,228 @@
             "position": 64,
             "time_seconds": 1904,
             "age_grade": 0.5415,
+            "pb": false
+        }
+    ],
+    "3893574": [
+        {
+            "parkrun_id": "3893574",
+            "event": "Seacliff Esplanade",
+            "run_date": "26/12/2026",
+            "run_number": 400,
+            "position": 105,
+            "time_seconds": 1697,
+            "age_grade": 0.5374,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Mawson Lakes",
+            "run_date": "25/12/2026",
+            "run_number": 459,
+            "position": 119,
+            "time_seconds": 1841,
+            "age_grade": 0.4954,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Drage Reserve",
+            "run_date": "19/12/2026",
+            "run_number": 96,
+            "position": 176,
+            "time_seconds": 1786,
+            "age_grade": 0.5106,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Mawson Lakes",
+            "run_date": "05/12/2026",
+            "run_number": 456,
+            "position": 97,
+            "time_seconds": 1779,
+            "age_grade": 0.5126,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Carisbrooke",
+            "run_date": "28/11/2026",
+            "run_number": 444,
+            "position": 93,
+            "time_seconds": 1754,
+            "age_grade": 0.52,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Waikerie Wetlands",
+            "run_date": "21/11/2026",
+            "run_number": 97,
+            "position": 13,
+            "time_seconds": 1812,
+            "age_grade": 0.5033,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Torrens",
+            "run_date": "14/11/2026",
+            "run_number": 704,
+            "position": 136,
+            "time_seconds": 1741,
+            "age_grade": 0.5238,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Nantu Wama",
+            "run_date": "07/11/2026",
+            "run_number": 221,
+            "position": 100,
+            "time_seconds": 1913,
+            "age_grade": 0.4767,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Oaklands Estate Reserve",
+            "run_date": "31/10/2026",
+            "run_number": 256,
+            "position": 78,
+            "time_seconds": 1736,
+            "age_grade": 0.5253,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Anstey Hill Recreation",
+            "run_date": "24/10/2026",
+            "run_number": 247,
+            "position": 44,
+            "time_seconds": 2521,
+            "age_grade": 0.3618,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Largs Bay",
+            "run_date": "17/10/2026",
+            "run_number": 408,
+            "position": 196,
+            "time_seconds": 1726,
+            "age_grade": 0.5284,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "West Beach",
+            "run_date": "10/10/2026",
+            "run_number": 509,
+            "position": 179,
+            "time_seconds": 1766,
+            "age_grade": 0.5164,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Largs Bay",
+            "run_date": "03/10/2026",
+            "run_number": 406,
+            "position": 139,
+            "time_seconds": 1857,
+            "age_grade": 0.4911,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Mawson Lakes",
+            "run_date": "26/09/2026",
+            "run_number": 453,
+            "position": 140,
+            "time_seconds": 1891,
+            "age_grade": 0.48229999999999995,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Mawson Lakes",
+            "run_date": "19/09/2026",
+            "run_number": 452,
+            "position": 99,
+            "time_seconds": 1887,
+            "age_grade": 0.4833,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Drage Reserve",
+            "run_date": "12/09/2026",
+            "run_number": 82,
+            "position": 132,
+            "time_seconds": 1914,
+            "age_grade": 0.4765,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Carisbrooke",
+            "run_date": "05/09/2026",
+            "run_number": 432,
+            "position": 85,
+            "time_seconds": 2031,
+            "age_grade": 0.449,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Mawson Lakes",
+            "run_date": "15/08/2026",
+            "run_number": 447,
+            "position": 145,
+            "time_seconds": 1938,
+            "age_grade": 0.4706,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Mawson Lakes",
+            "run_date": "03/01/2026",
+            "run_number": 422,
+            "position": 249,
+            "time_seconds": 2287,
+            "age_grade": 0.397,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Jubilee Way",
+            "run_date": "01/01/2026",
+            "run_number": 369,
+            "position": 110,
+            "time_seconds": 2327,
+            "age_grade": 0.39020000000000005,
+            "pb": false
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Mawson Lakes",
+            "run_date": "19/07/2025",
+            "run_number": 399,
+            "position": 175,
+            "time_seconds": 2093,
+            "age_grade": 0.4338,
+            "pb": true
+        },
+        {
+            "parkrun_id": "3893574",
+            "event": "Mawson Lakes",
+            "run_date": "30/09/2017",
+            "run_number": 19,
+            "position": 82,
+            "time_seconds": 2185,
+            "age_grade": 0.4064,
             "pb": false
         }
     ]

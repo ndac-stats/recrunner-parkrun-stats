@@ -55,7 +55,16 @@ def get_next_p_index_event(
     breakdown: pd.DataFrame,
     p_index: int,
 ) -> pd.Series | None:
-    """Return the event that will next increase the p-index."""
+    """
+    Return the event that will next increase the p-index.
+
+    Args:
+        breakdown (pd.DataFrame): The output of `calculate_p_index()`.
+        p_index (int): The current p index.
+
+    Returns:
+        next_event (pd.Series | None): The next event to increase the p index, or None if no events exist.
+    """
 
     next_event = breakdown[breakdown["rank"] == p_index + 1]
 
@@ -127,7 +136,7 @@ def save_p_index(p_index: int, breakdown: pd.DataFrame, storage: StorageConfig):
         "next_p_index_events": next_n.to_dict(orient="records"),
     }
 
-    write_json_atomic(output, CONFIG.storage.p_index_file, storage)
+    write_json_atomic(output, storage.p_index_file, storage)
 
     logger.success(f"Results saved to {storage.p_index_file}")
 
@@ -141,7 +150,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Find the p index")
 
-    parser.add_argument("--json", action="store_true", help="Calculate the p Index")
+    parser.add_argument("--json", action="store_true", help="Generate json output of the p Index")
 
     parser.add_argument(
         "--text",

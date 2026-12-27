@@ -73317,38 +73317,6 @@
             "pb": false
         }
     ],
-    "3893547": [
-        {
-            "parkrun_id": "3893547",
-            "event": "Porirua",
-            "run_date": "11/11/2017",
-            "run_number": 228,
-            "position": 133,
-            "time_seconds": 3222,
-            "age_grade": 0.2849,
-            "pb": false
-        },
-        {
-            "parkrun_id": "3893547",
-            "event": "Porirua",
-            "run_date": "21/10/2017",
-            "run_number": 225,
-            "position": 100,
-            "time_seconds": 2839,
-            "age_grade": 0.3234,
-            "pb": true
-        },
-        {
-            "parkrun_id": "3893547",
-            "event": "Porirua",
-            "run_date": "30/09/2017",
-            "run_number": 222,
-            "position": 75,
-            "time_seconds": 3034,
-            "age_grade": 0.30260000000000004,
-            "pb": false
-        }
-    ],
     "10372882": [
         {
             "parkrun_id": "10372882",

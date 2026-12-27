@@ -10,7 +10,17 @@ def get_best_performance(
     column: str,
     ascending: bool = True,
 ) -> dict | None:
-    """Return the best result for a given performance column."""
+    """
+    Return the best result for a given performance column.
+    
+    Args:
+        df (pd.DataFrame): DataFrame of parkrun results.
+        column (str): Name of column to find best (least) value.
+        ascending (bool): Sort the column in ascending order. Defaults to True.
+
+    Returns:
+        best_performance (dict | None): Best performance, or None if no values exist.
+    """
 
     valid = df.dropna(subset=[column])
 
@@ -30,14 +40,23 @@ def get_best_performance(
             if pd.notna(result.get(Columns.STATE))
             else None
         ),
-        "date": result[Columns.RUN_DATE].strftime("%Y-%m-%d"),
+        "date": result[Columns.RUN_DATE],
         "time": format_time(result[Columns.TIME_SECONDS]),
         "age_grade": round(float(result[Columns.AGE_GRADE]), 4),
     }
 
 
 def get_monthly_statistics(df: pd.DataFrame, year: int) -> dict:
-    """Calculate monthly participation."""
+    """
+    Calculate monthly participation.
+
+    Args:
+        df (pd.DataFrame): DataFrame of parkrun results.
+        year (int): Year to calculate monthly results for.
+    
+    Returns:
+        monthly_results (dict): breakdown of results by month.
+    """
 
     monthly = (
         df.assign(month=df[Columns.RUN_DATE].dt.month)
@@ -69,11 +88,19 @@ def get_monthly_statistics(df: pd.DataFrame, year: int) -> dict:
 
 
 def get_popular_events(df: pd.DataFrame) -> list[dict]:
-    """Rank parkrun events by number of club appearances."""
+    """
+    Rank parkrun events by number of club appearances.
+
+    Args:
+        df (pd.DataFrame): DataFrame of parkrun results.
+
+    Returns:
+        events (list[dict]): Breakdown of events attended.
+    """
 
     events = (
         df.groupby(
-            [Columns.EVENT, Columns.EVENT, Columns.STATE, Columns.COUNTRY],
+            [Columns.EVENT, "event_location", Columns.STATE, Columns.COUNTRY],
             dropna=False,
         )
         .size()
@@ -102,11 +129,19 @@ def generate_year_in_review(
     df: pd.DataFrame,
     year: int
 ) -> dict:
-    """Generate the club's annual parkrun statistics."""
+    """
+    Generate the club's annual parkrun statistics.
+
+    Args:
+        df (pd.DataFrame): DataFrame of parkrun results.
+        year (int): Year to calculate results for.
+
+    Returns:
+        summary (dict): Summary of parkrun year.
+    """
 
     # Ensure dates are datetime values.
     df = df.copy()
-    df[Columns.RUN_DATE] = pd.to_datetime(df[Columns.RUN_DATE])
 
     # Restrict all calculations to the calendar year.
     df = df[
@@ -220,7 +255,7 @@ def print_year_in_review_stats(report: pd.DataFrame) -> None:
     Print year in review stats
 
     Args:
-        breakdown (pd.DataFrame): year in review info
+        report (pd.DataFrame): year in review info
     """
     print()
     print("=" * 55)
@@ -301,6 +336,7 @@ if __name__ == "__main__":
         "--year",
         type=int,
         help="Generate stats for the given year",
+        required=True
     )
 
     args = parser.parse_args()

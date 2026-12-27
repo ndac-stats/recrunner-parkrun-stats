@@ -2,14 +2,14 @@
     "start_date": null,
     "end_date": null,
     "events": null,
-    "mean_finish_position": 80.52729310068833,
-    "median_finish_position": 53.0,
+    "mean_finish_position": 80.73960188373105,
+    "median_finish_position": 54.0,
     "mode_finish_positions": [
         2
     ],
-    "mode_position_count": 470,
-    "mean_finish_time": 1912.1821674403714,
-    "median_finish_time": 1773.0,
+    "mode_position_count": 473,
+    "mean_finish_time": 1911.7633068186315,
+    "median_finish_time": 1772.0,
     "mode_finish_times": [
         1576
     ],

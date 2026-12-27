@@ -3,63 +3,63 @@
     "p_index_contributors": [
         {
             "event": "Mawson Lakes",
-            "event_runs": 5218
+            "event_runs": 5250
         },
         {
             "event": "Carisbrooke",
-            "event_runs": 3123
+            "event_runs": 3144
         },
         {
             "event": "Gawler",
-            "event_runs": 2320
+            "event_runs": 2328
         },
         {
             "event": "Lochiel",
-            "event_runs": 2082
+            "event_runs": 2093
         },
         {
             "event": "Jubilee Way",
-            "event_runs": 2009
+            "event_runs": 2039
         },
         {
             "event": "Stebonheath",
-            "event_runs": 1177
+            "event_runs": 1187
         },
         {
             "event": "Drage Reserve",
-            "event_runs": 699
+            "event_runs": 752
         },
         {
             "event": "Torrens",
-            "event_runs": 673
+            "event_runs": 680
         },
         {
             "event": "Largs Bay",
-            "event_runs": 651
+            "event_runs": 656
         },
         {
             "event": "West Beach",
-            "event_runs": 451
+            "event_runs": 460
         },
         {
             "event": "Anstey Hill Recreation",
-            "event_runs": 376
+            "event_runs": 380
         },
         {
             "event": "Pakapakanthi",
-            "event_runs": 340
+            "event_runs": 345
         },
         {
             "event": "Nuriootpa",
-            "event_runs": 314
+            "event_runs": 318
         },
         {
             "event": "South Para Reservoir",
-            "event_runs": 308
+            "event_runs": 309
         },
         {
             "event": "Nantu Wama",
-            "event_runs": 260
+            "event_runs": 264
         },
         {
             "event": "Patawalonga River",
@@ -67,11 +67,11 @@
         },
         {
             "event": "Oaklands Estate Reserve",
-            "event_runs": 207
+            "event_runs": 214
         },
         {
             "event": "Seacliff Esplanade",
-            "event_runs": 178
+            "event_runs": 180
         },
         {
             "event": "Victor Harbor",
@@ -87,7 +87,7 @@
         },
         {
             "event": "Reynella East",
-            "event_runs": 131
+            "event_runs": 133
         },
         {
             "event": "Renmark",
@@ -98,11 +98,11 @@
             "event_runs": 119
         },
         {
-            "event": "Mount Barker",
+            "event": "Cleland",
             "event_runs": 118
         },
         {
-            "event": "Cleland",
+            "event": "Mount Barker",
             "event_runs": 118
         },
         {
@@ -115,7 +115,7 @@
         },
         {
             "event": "Copper Trail",
-            "event_runs": 107
+            "event_runs": 109
         },
         {
             "event": "Warragul",
@@ -131,7 +131,7 @@
         },
         {
             "event": "Goolwa",
-            "event_runs": 94
+            "event_runs": 95
         },
         {
             "event": "Belair National Park",
@@ -143,7 +143,7 @@
         },
         {
             "event": "Moana",
-            "event_runs": 78
+            "event_runs": 79
         },
         {
             "event": "Port Broughton",
@@ -151,26 +151,26 @@
         },
         {
             "event": "Waikerie Wetlands",
-            "event_runs": 75
-        },
-        {
-            "event": "Strathalbyn",
-            "event_runs": 71
+            "event_runs": 76
         },
         {
             "event": "Port Augusta",
-            "event_runs": 69
+            "event_runs": 73
+        },
+        {
+            "event": "Strathalbyn",
+            "event_runs": 72
         },
         {
             "event": "Meningie",
             "event_runs": 67
         },
         {
-            "event": "Parkindula Reserve",
-            "event_runs": 65
+            "event": "Kangaroo Island",
+            "event_runs": 66
         },
         {
-            "event": "Kangaroo Island",
+            "event": "Parkindula Reserve",
             "event_runs": 65
         },
         {
@@ -198,13 +198,13 @@
         },
         {
             "event": "Port Lincoln",
-            "event_runs": 40,
-            "runs_to_qualify": 9
+            "event_runs": 41,
+            "runs_to_qualify": 8
         },
         {
             "event": "Memorial Park",
-            "event_runs": 40,
-            "runs_to_qualify": 10
+            "event_runs": 41,
+            "runs_to_qualify": 9
         },
         {
             "event": "Naracoorte Lake",
@@ -217,12 +217,12 @@
             "runs_to_qualify": 14
         },
         {
-            "event": "Mildura Weir",
-            "event_runs": 35,
-            "runs_to_qualify": 18
+            "event": "Wimmera River, Horsham",
+            "event_runs": 38,
+            "runs_to_qualify": 15
         },
         {
-            "event": "Wimmera River, Horsham",
+            "event": "Mildura Weir",
             "event_runs": 35,
             "runs_to_qualify": 19
         },

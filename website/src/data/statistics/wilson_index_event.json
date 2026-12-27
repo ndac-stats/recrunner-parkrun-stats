@@ -537,6 +537,7 @@
                 "Anstey Hill Recreation",
                 "Carisbrooke",
                 "Drage Reserve",
+                "Fairpark Reserve",
                 "Gawler",
                 "Lochiel",
                 "Mawson Lakes",
@@ -549,7 +550,7 @@
                 "Port Broughton",
                 "South Para Reservoir"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 25,
@@ -697,6 +698,7 @@
                 "Drage Reserve",
                 "Gawler",
                 "Jamestown Golf Course",
+                "Karamu Stream",
                 "Lochiel",
                 "Mawson Lakes",
                 "Nuriootpa",
@@ -707,7 +709,7 @@
                 "Warrnambool",
                 "Ōrākei Bay"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 33,
@@ -1462,9 +1464,10 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Nantu Wama",
-                "Pakapakanthi"
+                "Pakapakanthi",
+                "The Phar Lap Track"
             ],
-            "number_of_events": 11
+            "number_of_events": 12
         },
         {
             "run_number": 69,
@@ -1494,6 +1497,7 @@
                 "Jubilee Way",
                 "Largs Bay",
                 "Lochiel",
+                "Lorne Beach",
                 "Mawson Lakes",
                 "Nantu Wama",
                 "Pakapakanthi",
@@ -1501,7 +1505,7 @@
                 "Port Augusta",
                 "Warragul"
             ],
-            "number_of_events": 13
+            "number_of_events": 14
         },
         {
             "run_number": 71,
@@ -2053,6 +2057,7 @@
                 "Anstey Hill Recreation",
                 "Bright",
                 "Carisbrooke",
+                "Drage Reserve",
                 "Gawler",
                 "Jubilee Way",
                 "Kirkdale Reserve",
@@ -2063,7 +2068,7 @@
                 "Stebonheath",
                 "Torrens"
             ],
-            "number_of_events": 12
+            "number_of_events": 13
         },
         {
             "run_number": 97,
@@ -2072,6 +2077,7 @@
                 "Belair National Park",
                 "Carisbrooke",
                 "Clare Valley",
+                "Drage Reserve",
                 "Gawler",
                 "Jubilee Way",
                 "Kangaroo Island",
@@ -2084,7 +2090,7 @@
                 "Torrens",
                 "Waikerie Wetlands"
             ],
-            "number_of_events": 15
+            "number_of_events": 16
         },
         {
             "run_number": 98,
@@ -2164,6 +2170,7 @@
                 "Maria Creek Reserve",
                 "Mawson Lakes",
                 "Moana",
+                "Murray Bridge",
                 "Nuriootpa",
                 "Oaklands Estate Reserve",
                 "Pakapakanthi",
@@ -2171,7 +2178,7 @@
                 "Torrens",
                 "Wimmera River, Horsham"
             ],
-            "number_of_events": 17
+            "number_of_events": 18
         },
         {
             "run_number": 102,
@@ -2332,6 +2339,7 @@
                 "Carisbrooke",
                 "Clare Valley",
                 "Copper Trail",
+                "Galup Reserve",
                 "Gawler",
                 "Jubilee Way",
                 "Lochiel",
@@ -2345,7 +2353,7 @@
                 "Stebonheath",
                 "Torrens"
             ],
-            "number_of_events": 15
+            "number_of_events": 16
         },
         {
             "run_number": 110,
@@ -3096,6 +3104,7 @@
         {
             "run_number": 146,
             "contributing_events": [
+                "Byxbee",
                 "Carisbrooke",
                 "Christies Beach",
                 "Edithburgh",
@@ -3113,7 +3122,7 @@
                 "Portland",
                 "Torrens"
             ],
-            "number_of_events": 16
+            "number_of_events": 17
         },
         {
             "run_number": 147,
@@ -4032,6 +4041,7 @@
             "run_number": 190,
             "contributing_events": [
                 "Aldinga Beach",
+                "Ballarat",
                 "Carisbrooke",
                 "Coober Pedy Oval",
                 "Gawler",
@@ -4048,7 +4058,7 @@
                 "Stebonheath",
                 "The Avenues"
             ],
-            "number_of_events": 16
+            "number_of_events": 17
         },
         {
             "run_number": 191,
@@ -4133,9 +4143,10 @@
                 "Rooty Hill",
                 "South Para Reservoir",
                 "Stebonheath",
+                "Tallangatta Station",
                 "West Beach"
             ],
-            "number_of_events": 19
+            "number_of_events": 20
         },
         {
             "run_number": 195,
@@ -4263,6 +4274,7 @@
                 "Carisbrooke",
                 "Christies Beach",
                 "Gawler",
+                "Holyrood",
                 "Ipswich QLD",
                 "Jubilee Way",
                 "Lochiel",
@@ -4274,7 +4286,7 @@
                 "The Avenues",
                 "Torrens"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 201,
@@ -4427,6 +4439,7 @@
                 "Ipswich QLD",
                 "Jubilee Way",
                 "Mawson Lakes",
+                "Murray Bridge",
                 "Myponga Reservoir",
                 "Nantu Wama",
                 "Oaklands Estate Reserve",
@@ -4435,7 +4448,7 @@
                 "The Avenues",
                 "Torrens"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 208,
@@ -4661,6 +4674,7 @@
                 "Jubilee Way",
                 "Lochiel",
                 "Mawson Lakes",
+                "Memorial Park",
                 "Myponga Reservoir",
                 "Nantu Wama",
                 "Oaklands Estate Reserve",
@@ -4671,7 +4685,7 @@
                 "Stebonheath",
                 "Torrens"
             ],
-            "number_of_events": 16
+            "number_of_events": 17
         },
         {
             "run_number": 218,
@@ -4785,6 +4799,7 @@
             "contributing_events": [
                 "Carisbrooke",
                 "Copper Trail",
+                "Elder Park",
                 "Gawler",
                 "Harrow",
                 "Jubilee Way",
@@ -4801,7 +4816,7 @@
                 "Torrens",
                 "University of Western Australia"
             ],
-            "number_of_events": 17
+            "number_of_events": 18
         },
         {
             "run_number": 224,
@@ -4877,6 +4892,7 @@
                 "Largs Bay",
                 "Lochiel",
                 "Mawson Lakes",
+                "Nantu Wama",
                 "Oaklands Estate Reserve",
                 "Pakapakanthi",
                 "Patawalonga River",
@@ -4888,7 +4904,7 @@
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 19
+            "number_of_events": 20
         },
         {
             "run_number": 228,
@@ -4902,6 +4918,7 @@
                 "Jubilee Way",
                 "Lochiel",
                 "Mawson Lakes",
+                "Nantu Wama",
                 "Pakapakanthi",
                 "Patawalonga River",
                 "Porirua",
@@ -4913,7 +4930,7 @@
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 19
+            "number_of_events": 20
         },
         {
             "run_number": 229,
@@ -5293,6 +5310,7 @@
                 "Lillydale Lake",
                 "Lochiel",
                 "Mawson Lakes",
+                "Murray Bridge",
                 "Nhill",
                 "Pakapakanthi",
                 "Patawalonga River",
@@ -5305,7 +5323,7 @@
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 18
+            "number_of_events": 19
         },
         {
             "run_number": 247,
@@ -5493,6 +5511,7 @@
         {
             "run_number": 255,
             "contributing_events": [
+                "Anstey Hill Recreation",
                 "Carisbrooke",
                 "Gawler",
                 "Jubilee Way",
@@ -5506,7 +5525,7 @@
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 12
+            "number_of_events": 13
         },
         {
             "run_number": 256,
@@ -5565,13 +5584,14 @@
                 "Jubilee Way",
                 "Lochiel",
                 "Mawson Lakes",
+                "Murray Bridge",
                 "Noosa",
                 "Oaklands Estate Reserve",
                 "Pakapakanthi",
                 "Stebonheath",
                 "Torrens"
             ],
-            "number_of_events": 11
+            "number_of_events": 12
         },
         {
             "run_number": 259,
@@ -5650,15 +5670,17 @@
                 "Renmark",
                 "Reynella East",
                 "Rushcliffe",
+                "South Para Reservoir",
                 "Stebonheath",
                 "Tampere",
                 "Torrens"
             ],
-            "number_of_events": 19
+            "number_of_events": 20
         },
         {
             "run_number": 263,
             "contributing_events": [
+                "Bois de Boulogne",
                 "Cairns",
                 "Carisbrooke",
                 "Charleston, South Australia",
@@ -5667,6 +5689,7 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Nhill",
+                "Oaklands Estate Reserve",
                 "Pakapakanthi",
                 "Parkville",
                 "Reynella East",
@@ -5677,7 +5700,7 @@
                 "Victor Harbor",
                 "West Beach"
             ],
-            "number_of_events": 17
+            "number_of_events": 19
         },
         {
             "run_number": 264,
@@ -5718,13 +5741,14 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Naracoorte Lake",
+                "Oaklands Estate Reserve",
                 "Pakapakanthi",
                 "Rushcliffe",
                 "Stebonheath",
                 "Tampere",
                 "The Avenues"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 266,
@@ -5764,13 +5788,14 @@
                 "Largs Bay",
                 "Lochiel",
                 "Mawson Lakes",
+                "Murray Bridge",
                 "Patawalonga River",
                 "Seacliff Esplanade",
                 "Stebonheath",
                 "Torrens",
                 "Yeldulknie Weir Trail"
             ],
-            "number_of_events": 17
+            "number_of_events": 18
         },
         {
             "run_number": 268,
@@ -5818,6 +5843,7 @@
             "run_number": 270,
             "contributing_events": [
                 "Christies Beach",
+                "Copper Trail",
                 "Gawler",
                 "Jubilee Way",
                 "Kadina Trail",
@@ -5831,7 +5857,7 @@
                 "Torrens",
                 "Wimmera River, Horsham"
             ],
-            "number_of_events": 13
+            "number_of_events": 14
         },
         {
             "run_number": 271,
@@ -5878,13 +5904,14 @@
                 "Largs Bay",
                 "Lochiel",
                 "Mawson Lakes",
+                "Murray Bridge",
                 "Pakapakanthi",
                 "Port Augusta",
                 "Seacliff Esplanade",
                 "Stebonheath",
                 "Torrens"
             ],
-            "number_of_events": 12
+            "number_of_events": 13
         },
         {
             "run_number": 274,
@@ -6081,6 +6108,7 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Mount Gambier",
+                "Murray Bridge",
                 "Nuriootpa",
                 "Pakapakanthi",
                 "Port Augusta",
@@ -6091,7 +6119,7 @@
                 "Torrens",
                 "Victor Harbor"
             ],
-            "number_of_events": 18
+            "number_of_events": 19
         },
         {
             "run_number": 285,
@@ -6324,6 +6352,7 @@
                 "Carisbrooke",
                 "Cleland",
                 "Frog Hollow",
+                "Gainsborough Greens",
                 "Gawler",
                 "Jubilee Way",
                 "Largs Bay",
@@ -6334,7 +6363,7 @@
                 "Strathalbyn",
                 "West Beach"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 298,
@@ -6448,6 +6477,7 @@
             "run_number": 304,
             "contributing_events": [
                 "Aldinga Beach",
+                "Berwick Waters",
                 "Carisbrooke",
                 "Gardiners Creek",
                 "Gawler",
@@ -6458,7 +6488,7 @@
                 "Mount Gambier",
                 "Stebonheath"
             ],
-            "number_of_events": 10
+            "number_of_events": 11
         },
         {
             "run_number": 305,
@@ -6660,13 +6690,14 @@
                 "Mawson Lakes",
                 "Mildura Weir",
                 "Mount Gambier",
+                "Murray Bridge",
                 "Nuriootpa",
                 "Renmark",
                 "Stebonheath",
                 "Torrens",
                 "Victor Harbor"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 315,
@@ -6801,13 +6832,14 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Mount Gambier",
+                "Murray Bridge",
                 "Pakapakanthi",
                 "Rushcliffe",
                 "Stebonheath",
                 "Victor Harbor",
                 "West Beach"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 321,
@@ -7174,13 +7206,14 @@
                 "Lochiel",
                 "Maribyrnong",
                 "Mawson Lakes",
+                "Murray Bridge",
                 "Nuriootpa",
                 "Port Augusta",
                 "Queenstown",
                 "Stebonheath",
                 "Torrens"
             ],
-            "number_of_events": 13
+            "number_of_events": 14
         },
         {
             "run_number": 339,
@@ -7191,6 +7224,7 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Mount Gambier",
+                "Murray Bridge",
                 "Nuriootpa",
                 "Pakapakanthi",
                 "Renmark",
@@ -7200,7 +7234,7 @@
                 "Tøyen",
                 "West Beach"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 340,
@@ -7217,12 +7251,13 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Mernda",
+                "Murray Bridge",
                 "Pakapakanthi",
                 "Renmark",
                 "Stebonheath",
                 "Torrens"
             ],
-            "number_of_events": 16
+            "number_of_events": 17
         },
         {
             "run_number": 341,
@@ -7354,6 +7389,7 @@
                 "Largs Bay",
                 "Lochiel",
                 "Mawson Lakes",
+                "Murray Bridge",
                 "Naracoorte Lake",
                 "Pakapakanthi",
                 "Reynella East",
@@ -7362,7 +7398,7 @@
                 "Victor Harbor",
                 "Wimmera River, Horsham"
             ],
-            "number_of_events": 15
+            "number_of_events": 16
         },
         {
             "run_number": 348,
@@ -7376,6 +7412,7 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Moana",
+                "Murray Bridge",
                 "Queens Domain",
                 "Shiraz Trail",
                 "Stebonheath",
@@ -7383,7 +7420,7 @@
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 15
+            "number_of_events": 16
         },
         {
             "run_number": 349,
@@ -7479,12 +7516,13 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Nuriootpa",
+                "Pakapakanthi",
                 "Seacliff Esplanade",
                 "Shiraz Trail",
                 "Stebonheath",
                 "Yeldulknie Weir Trail"
             ],
-            "number_of_events": 12
+            "number_of_events": 13
         },
         {
             "run_number": 354,
@@ -7498,6 +7536,7 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Nuriootpa",
+                "Pakapakanthi",
                 "Parkville",
                 "Reynella East",
                 "Seacliff Esplanade",
@@ -7507,7 +7546,7 @@
                 "West Beach",
                 "Wimmera River, Horsham"
             ],
-            "number_of_events": 17
+            "number_of_events": 18
         },
         {
             "run_number": 355,
@@ -7667,9 +7706,10 @@
                 "Seacliff Esplanade",
                 "Stebonheath",
                 "Torrens",
-                "Wynyard Foreshore"
+                "Wynyard Foreshore",
+                "Yeldulknie Weir Trail"
             ],
-            "number_of_events": 15
+            "number_of_events": 16
         },
         {
             "run_number": 363,
@@ -7867,9 +7907,10 @@
                 "Strathalbyn",
                 "Tampere",
                 "Torrens",
-                "West Beach"
+                "West Beach",
+                "Willow"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 373,
@@ -7884,9 +7925,10 @@
                 "Mawson Lakes",
                 "Stebonheath",
                 "Tampere",
-                "West Beach"
+                "West Beach",
+                "Wimmera River, Horsham"
             ],
-            "number_of_events": 11
+            "number_of_events": 12
         },
         {
             "run_number": 374,
@@ -7901,9 +7943,10 @@
                 "Mount Barker",
                 "Orange",
                 "Stebonheath",
-                "West Beach"
+                "West Beach",
+                "Wimmera River, Horsham"
             ],
-            "number_of_events": 11
+            "number_of_events": 12
         },
         {
             "run_number": 375,
@@ -7950,6 +7993,7 @@
         {
             "run_number": 377,
             "contributing_events": [
+                "Bright",
                 "Carisbrooke",
                 "Christies Beach",
                 "Clare Valley",
@@ -7968,11 +8012,12 @@
                 "West Beach",
                 "Wyndham Vale"
             ],
-            "number_of_events": 17
+            "number_of_events": 18
         },
         {
             "run_number": 378,
             "contributing_events": [
+                "Bright",
                 "Burley Griffin",
                 "Cairns",
                 "Carisbrooke",
@@ -7988,7 +8033,7 @@
                 "Stebonheath",
                 "West Beach"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 379,
@@ -8129,9 +8174,10 @@
                 "Nuriootpa",
                 "Reynella East",
                 "Shelley",
+                "Stebonheath",
                 "Torrens"
             ],
-            "number_of_events": 12
+            "number_of_events": 13
         },
         {
             "run_number": 387,
@@ -8148,9 +8194,10 @@
                 "Queenstown",
                 "Roosevelt Island DC",
                 "Seacliff Esplanade",
+                "Stebonheath",
                 "West Beach"
             ],
-            "number_of_events": 13
+            "number_of_events": 14
         },
         {
             "run_number": 388,
@@ -8165,9 +8212,10 @@
                 "Moana",
                 "Nuriootpa",
                 "Seacliff Esplanade",
+                "Stebonheath",
                 "Toolern Creek"
             ],
-            "number_of_events": 11
+            "number_of_events": 12
         },
         {
             "run_number": 389,
@@ -8270,10 +8318,11 @@
                 "Lochiel",
                 "Main Beach",
                 "Mawson Lakes",
+                "Port Augusta",
                 "Reynella East",
                 "South Bank"
             ],
-            "number_of_events": 8
+            "number_of_events": 9
         },
         {
             "run_number": 395,
@@ -8284,10 +8333,11 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Nuriootpa",
+                "Port Augusta",
                 "Seacliff Esplanade",
                 "West Beach"
             ],
-            "number_of_events": 8
+            "number_of_events": 9
         },
         {
             "run_number": 396,
@@ -8371,9 +8421,10 @@
                 "Nuriootpa",
                 "Reynella East",
                 "Rushcliffe",
+                "Seacliff Esplanade",
                 "Torrens"
             ],
-            "number_of_events": 12
+            "number_of_events": 13
         },
         {
             "run_number": 401,
@@ -8563,12 +8614,13 @@
                 "Largs Bay",
                 "Lochiel",
                 "Mawson Lakes",
+                "Moana",
                 "Nuriootpa",
                 "Surfers Paradise",
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 11
+            "number_of_events": 12
         },
         {
             "run_number": 412,
@@ -8668,6 +8720,7 @@
                 "Gawler",
                 "Goolwa",
                 "Jubilee Way",
+                "Largs Bay",
                 "Lochiel",
                 "Mawson Lakes",
                 "Mount Gambier",
@@ -8675,7 +8728,7 @@
                 "Victor Harbor",
                 "Wilson Botanic"
             ],
-            "number_of_events": 12
+            "number_of_events": 13
         },
         {
             "run_number": 418,
@@ -8686,12 +8739,13 @@
                 "Gawler",
                 "Jubilee Way",
                 "Kangaroo Island",
+                "Largs Bay",
                 "Lochiel",
                 "Mawson Lakes",
                 "Port Sorell",
                 "Victor Harbor"
             ],
-            "number_of_events": 10
+            "number_of_events": 11
         },
         {
             "run_number": 419,
@@ -8704,6 +8758,7 @@
                 "Cleland",
                 "Cooks River",
                 "Gawler",
+                "Jubilee Way",
                 "Lochiel",
                 "Mawson Lakes",
                 "Penrith Lakes",
@@ -8711,7 +8766,7 @@
                 "Renmark",
                 "South Bank"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 420,
@@ -8720,13 +8775,14 @@
                 "Cleland",
                 "Darwin",
                 "Gawler",
+                "Jubilee Way",
                 "Lochiel",
                 "Mawson Lakes",
                 "Renmark",
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 9
+            "number_of_events": 10
         },
         {
             "run_number": 421,
@@ -8734,6 +8790,7 @@
                 "Carisbrooke",
                 "Cleland",
                 "Gawler",
+                "Jubilee Way",
                 "Lochiel",
                 "Mawson Lakes",
                 "Nightcliff",
@@ -8743,7 +8800,7 @@
                 "South Bank",
                 "West Beach"
             ],
-            "number_of_events": 11
+            "number_of_events": 12
         },
         {
             "run_number": 422,
@@ -8835,6 +8892,7 @@
                 "East Coast Park",
                 "Edithburgh",
                 "Gawler",
+                "Goolwa",
                 "Lochiel",
                 "Mawson Lakes",
                 "Nuriootpa",
@@ -8844,7 +8902,7 @@
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 14
+            "number_of_events": 15
         },
         {
             "run_number": 428,
@@ -8934,11 +8992,12 @@
                 "Lochiel",
                 "Mawson Lakes",
                 "Mount Gambier",
+                "Reynella East",
                 "Rushcliffe",
                 "Strathalbyn",
                 "West Beach"
             ],
-            "number_of_events": 12
+            "number_of_events": 13
         },
         {
             "run_number": 434,
@@ -8985,6 +9044,7 @@
                 "Carisbrooke",
                 "Christies Beach",
                 "Gawler",
+                "Kangaroo Island",
                 "Lochiel",
                 "Mawson Lakes",
                 "Milano Nord",
@@ -8993,7 +9053,7 @@
                 "Nose Hill",
                 "South Bank"
             ],
-            "number_of_events": 13
+            "number_of_events": 14
         },
         {
             "run_number": 437,
@@ -9042,12 +9102,13 @@
             "run_number": 440,
             "contributing_events": [
                 "Carisbrooke",
+                "Echuca Moama",
                 "Gawler",
                 "Lochiel",
                 "Mawson Lakes",
                 "Torrens"
             ],
-            "number_of_events": 5
+            "number_of_events": 6
         },
         {
             "run_number": 441,
@@ -9139,6 +9200,7 @@
         {
             "run_number": 447,
             "contributing_events": [
+                "Carisbrooke",
                 "Gawler",
                 "Lochiel",
                 "Mawson Lakes",
@@ -9146,33 +9208,37 @@
                 "Underwood Park",
                 "West Beach"
             ],
-            "number_of_events": 6
+            "number_of_events": 7
         },
         {
             "run_number": 448,
             "contributing_events": [
                 "Cairns",
+                "Carisbrooke",
                 "Gawler",
                 "Lochiel",
                 "Mawson Lakes",
+                "Nuriootpa",
                 "Strathalbyn",
                 "West Beach"
             ],
-            "number_of_events": 6
+            "number_of_events": 8
         },
         {
             "run_number": 449,
             "contributing_events": [
+                "Carisbrooke",
                 "Gawler",
                 "Inveresk Precinct",
                 "Lochiel",
                 "Mawson Lakes",
+                "Nuriootpa",
                 "Renmark",
                 "Torrens",
                 "Victor Harbor",
                 "West Beach"
             ],
-            "number_of_events": 8
+            "number_of_events": 10
         },
         {
             "run_number": 450,
@@ -9265,37 +9331,43 @@
             "run_number": 457,
             "contributing_events": [
                 "Clare Valley",
+                "Gawler",
                 "Lochiel",
                 "Mawson Lakes"
             ],
-            "number_of_events": 3
+            "number_of_events": 4
         },
         {
             "run_number": 458,
             "contributing_events": [
                 "Christies Beach",
                 "Clare Valley",
+                "Gawler",
                 "Lochiel",
+                "Mawson Lakes",
+                "Port Lincoln",
                 "West Beach"
             ],
-            "number_of_events": 4
+            "number_of_events": 7
         },
         {
             "run_number": 459,
             "contributing_events": [
                 "Lochiel",
+                "Mawson Lakes",
                 "Strathalbyn",
                 "West Beach"
             ],
-            "number_of_events": 3
+            "number_of_events": 4
         },
         {
             "run_number": 460,
             "contributing_events": [
                 "Lochiel",
+                "Mawson Lakes",
                 "Victor Harbor"
             ],
-            "number_of_events": 2
+            "number_of_events": 3
         },
         {
             "run_number": 461,
@@ -9779,13 +9851,14 @@
         {
             "run_number": 508,
             "contributing_events": [
+                "Anderson",
                 "Kirra",
                 "Lochiel",
                 "Torrens",
                 "Victor Harbor",
                 "West Beach"
             ],
-            "number_of_events": 5
+            "number_of_events": 6
         },
         {
             "run_number": 509,
@@ -9833,10 +9906,11 @@
                 "Lochiel",
                 "Mount Barker",
                 "Port Macquarie",
+                "Strathalbyn",
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 5
+            "number_of_events": 6
         },
         {
             "run_number": 514,
@@ -9894,17 +9968,19 @@
                 "Maribyrnong",
                 "Risdon Brook",
                 "Torrens",
-                "Victor Harbor"
+                "Victor Harbor",
+                "West Beach"
             ],
-            "number_of_events": 5
+            "number_of_events": 6
         },
         {
             "run_number": 520,
             "contributing_events": [
                 "Cassiobury",
-                "Lochiel"
+                "Lochiel",
+                "West Beach"
             ],
-            "number_of_events": 2
+            "number_of_events": 3
         },
         {
             "run_number": 521,
@@ -10065,9 +10141,10 @@
             "contributing_events": [
                 "Highbury Fields",
                 "Lochiel",
+                "Surfers Paradise",
                 "Torrens"
             ],
-            "number_of_events": 3
+            "number_of_events": 4
         },
         {
             "run_number": 539,
@@ -10222,18 +10299,20 @@
             "run_number": 555,
             "contributing_events": [
                 "Ipswich QLD",
+                "Lochiel",
                 "Torrens",
                 "Victor Harbor"
             ],
-            "number_of_events": 3
+            "number_of_events": 4
         },
         {
             "run_number": 556,
             "contributing_events": [
                 "Darwin",
+                "Lochiel",
                 "Rushcliffe"
             ],
-            "number_of_events": 2
+            "number_of_events": 3
         },
         {
             "run_number": 557,
@@ -10494,9 +10573,10 @@
         {
             "run_number": 588,
             "contributing_events": [
+                "Frog Hollow",
                 "Victor Harbor"
             ],
-            "number_of_events": 1
+            "number_of_events": 2
         },
         {
             "run_number": 589,
@@ -10519,9 +10599,10 @@
                 "Claisebrook Cove",
                 "Darwin",
                 "Mount Gambier",
-                "Torrens"
+                "Torrens",
+                "Victoria"
             ],
-            "number_of_events": 4
+            "number_of_events": 5
         },
         {
             "run_number": 592,
@@ -11315,7 +11396,15 @@
         {
             "run_number": 710,
             "contributing_events": [
-                "Albert Melbourne"
+                "Albert Melbourne",
+                "Torrens"
+            ],
+            "number_of_events": 2
+        },
+        {
+            "run_number": 711,
+            "contributing_events": [
+                "Torrens"
             ],
             "number_of_events": 1
         },
@@ -11358,6 +11447,13 @@
             "run_number": 785,
             "contributing_events": [
                 "Bushy Park"
+            ],
+            "number_of_events": 1
+        },
+        {
+            "run_number": 805,
+            "contributing_events": [
+                "Edinburgh"
             ],
             "number_of_events": 1
         },
@@ -11440,6 +11536,13 @@
         },
         {
             "run_number": 1119,
+            "contributing_events": [
+                "Bushy Park"
+            ],
+            "number_of_events": 1
+        },
+        {
+            "run_number": 1121,
             "contributing_events": [
                 "Bushy Park"
             ],

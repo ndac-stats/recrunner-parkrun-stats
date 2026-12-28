@@ -1,6 +1,8 @@
 import pandas as pd
 from loguru import logger
 
+from .output import print_header
+
 from . import AnalysisConfig, write_json_atomic, Columns, ParsingConfig, StorageConfig
 
 
@@ -73,12 +75,12 @@ def print_milestones(milestones: pd.DataFrame) -> None:
     Args:
         milestones (pd.DataFrame): The output of `get_latest_milestones`.
     """
-    logger.info("Latest parkrun milestones")
+    print_header("Latest parkrun milestones")
 
     for _, row in milestones.iterrows():
-        logger.info(f"{row['display_name']:<25} {row['run_count']:>3} runs  ")
+        print(f"{row['display_name']:<25} {row['run_count']:>3} runs  ")
 
-    logger.info(f"Total milestones achieved: {len(milestones)}")
+    print_header(f"Total milestones achieved: {len(milestones)}")
 
 
 def save_milestones(milestones: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig) -> None:

@@ -1,9 +1,8 @@
 import pandas as pd
 from loguru import logger
 
+from . import AnalysisConfig, Columns, ParsingConfig, StorageConfig, write_json_atomic
 from .output import print_header
-
-from . import AnalysisConfig, write_json_atomic, Columns, ParsingConfig, StorageConfig
 
 
 def get_milestones(df: pd.DataFrame, milestones: list[int]) -> pd.DataFrame:
@@ -39,7 +38,9 @@ def get_milestones(df: pd.DataFrame, milestones: list[int]) -> pd.DataFrame:
     return milestone_results[columns].reset_index(drop=True)
 
 
-def get_latest_milestones(df: pd.DataFrame, analysis_config: AnalysisConfig) -> pd.DataFrame:
+def get_latest_milestones(
+    df: pd.DataFrame, analysis_config: AnalysisConfig
+) -> pd.DataFrame:
     """
     Return the latest milestone achieved by each athlete,
     irrespective of year or month.
@@ -61,7 +62,9 @@ def get_latest_milestones(df: pd.DataFrame, analysis_config: AnalysisConfig) -> 
 
     # Keep only the highest milestone achieved by each athlete
     latest_results = (
-        results.sort_values("run_count").groupby(Columns.PARKRUN_ID, as_index=False).tail(1)
+        results.sort_values("run_count")
+        .groupby(Columns.PARKRUN_ID, as_index=False)
+        .tail(1)
     )
 
     return latest_results.sort_values(["run_count", Columns.DISPLAY_NAME]).reset_index(
@@ -83,7 +86,9 @@ def print_milestones(milestones: pd.DataFrame) -> None:
     print_header(f"Total milestones achieved: {len(milestones)}")
 
 
-def save_milestones(milestones: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig) -> None:
+def save_milestones(
+    milestones: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig
+) -> None:
     """Save milestone statistics to a JSON file
 
     Args:

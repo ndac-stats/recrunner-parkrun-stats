@@ -1,7 +1,7 @@
-from enum import StrEnum
 import json
 from collections.abc import Iterable
 from datetime import date
+from enum import StrEnum
 from pathlib import Path
 
 import geopandas as gpd
@@ -44,6 +44,7 @@ class Columns(StrEnum):
         AGE_GRADE (float): The age grade percentage of the result, expressed as a decimal.
         PB (bool): True if the result was a personal best, False otherwise. No distinction is made between an all-time or event personal best.
     """
+
     PARKRUN_ID = "parkrun_id"
     FIRST_NAME = "first_name"
     LAST_NAME = "last_name"
@@ -134,8 +135,12 @@ class ParkrunAnalysis:
             df[Columns.RUN_DATE] = pd.to_datetime(
                 df[Columns.RUN_DATE], format=parsing_config.date_format
             )
-            df[Columns.TIME_SECONDS] = pd.to_numeric(df[Columns.TIME_SECONDS], errors="coerce")
-            df[Columns.AGE_GRADE] = pd.to_numeric(df[Columns.AGE_GRADE], errors="coerce")
+            df[Columns.TIME_SECONDS] = pd.to_numeric(
+                df[Columns.TIME_SECONDS], errors="coerce"
+            )
+            df[Columns.AGE_GRADE] = pd.to_numeric(
+                df[Columns.AGE_GRADE], errors="coerce"
+            )
             df[Columns.PB] = df[Columns.PB].astype("boolean")
 
         return df
@@ -246,7 +251,8 @@ class ParkrunAnalysis:
         event_points = gpd.GeoDataFrame(
             australian_events,
             geometry=gpd.points_from_xy(
-                australian_events[Columns.LONGITUDE], australian_events[Columns.LATITUDE]
+                australian_events[Columns.LONGITUDE],
+                australian_events[Columns.LATITUDE],
             ),
             crs="EPSG:4326",
         )
@@ -775,9 +781,7 @@ def exclude_by_parkrun_join_date(
     return exclude_by_date(df, Columns.PARKRUN_JOIN_DATE, start_date, end_date)
 
 
-def filter_by_gender(
-    df: pd.DataFrame, gender: str | None = None
-) -> pd.DataFrame:
+def filter_by_gender(df: pd.DataFrame, gender: str | None = None) -> pd.DataFrame:
     """Filter results by athlete gender.
 
     Args:
@@ -791,9 +795,7 @@ def filter_by_gender(
     return filter_by_values(df, Columns.GENDER, gender)
 
 
-def exclude_by_gender(
-    df: pd.DataFrame, gender: str | None = None
-) -> pd.DataFrame:
+def exclude_by_gender(df: pd.DataFrame, gender: str | None = None) -> pd.DataFrame:
     """Exclude results for athletes with specified gender.
 
     Args:
@@ -804,6 +806,7 @@ def exclude_by_gender(
         results (pd.DataFrame): A filtered copy of the DataFrame.
     """
     return exclude_by_values(df, Columns.GENDER, gender)
+
 
 # Result Filters
 def filter_by_run_date(

@@ -6,16 +6,15 @@ import pandas as pd
 from loguru import logger
 from numpy import int64
 
-from .output import print_header
-
 from . import (
+    Columns,
+    ParsingConfig,
     StorageConfig,
     filter_parkruns,
     format_time,
     write_json_atomic,
-    Columns,
-    ParsingConfig
 )
+from .output import print_header
 
 
 def calculate_average_finisher(
@@ -114,7 +113,6 @@ def print_average_finisher(result: dict) -> None:
 
     mode_positions = ", ".join([str(pos) for pos in result["mode_finish_positions"]])
     mode_str = f"{mode_positions} ({result['mode_position_count']} times)"
-    max_word_len = max("Mean: ", "Median: ", "Mode: ")
 
     print_header("Finish Position")
     print(f"Mean:     {round(result['mean_finish_position']):,}")
@@ -132,7 +130,9 @@ def print_average_finisher(result: dict) -> None:
     print(f"Mode:     {mode_times} ({result['mode_time_count']} times)")
 
 
-def save_average_finisher(result: dict, parsing: ParsingConfig, storage: StorageConfig) -> None:
+def save_average_finisher(
+    result: dict, parsing: ParsingConfig, storage: StorageConfig
+) -> None:
     """
     Save average finisher results to a JSON file.
 

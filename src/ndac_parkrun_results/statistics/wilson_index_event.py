@@ -3,13 +3,12 @@
 import pandas as pd
 from loguru import logger
 
-from .output import print_header, print_horizontal_rule
-
 from . import (
+    Columns,
     StorageConfig,
     write_json_atomic,
-    Columns,
 )
+from .output import print_header, print_horizontal_rule
 
 
 def calculate_wilson_index(df: pd.DataFrame) -> tuple[int, list[dict]]:
@@ -79,7 +78,9 @@ def print_wilson_index(
     print(f"Wilson Index: {wilson_index}")
 
 
-def save_wilson_index(wilson_index: int, breakdown: list[dict], storage: StorageConfig) -> None:
+def save_wilson_index(
+    wilson_index: int, breakdown: list[dict], storage: StorageConfig
+) -> None:
     """
     Save wilson index results to a JSON file.
 

@@ -3,13 +3,12 @@
 import pandas as pd
 from loguru import logger
 
-from .output import print_header, print_sub_header
-
 from . import (
+    Columns,
     StorageConfig,
     write_json_atomic,
-    Columns,
 )
+from .output import print_header, print_sub_header
 
 
 def calculate_p_index(df: pd.DataFrame) -> tuple[int, pd.DataFrame]:
@@ -151,7 +150,9 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Find the p index")
 
-    parser.add_argument("--json", action="store_true", help="Generate json output of the p Index")
+    parser.add_argument(
+        "--json", action="store_true", help="Generate json output of the p Index"
+    )
 
     parser.add_argument(
         "--text",

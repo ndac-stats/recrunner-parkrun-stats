@@ -5,16 +5,15 @@ from datetime import date
 import pandas as pd
 from loguru import logger
 
-from .output import print_header, print_sub_header
-
 from . import (
+    Columns,
+    ParsingConfig,
     StorageConfig,
     filter_parkruns,
     haversine_distance,
     write_json_atomic,
-    Columns,
-    ParsingConfig
 )
+from .output import print_header, print_sub_header
 
 
 def _calculate_weighted_location(df: pd.DataFrame) -> dict:
@@ -125,7 +124,7 @@ def calculate_average_location(
 
 def print_average_location(result: dict) -> None:
     """Print average parkrun attendance locations.
-    
+
     Args:
         result (dict): The output of `calculate_average_location`.
     """
@@ -169,7 +168,9 @@ def print_average_location(result: dict) -> None:
         )
 
 
-def save_average_location(result: dict, parsing: ParsingConfig, storage: StorageConfig) -> None:
+def save_average_location(
+    result: dict, parsing: ParsingConfig, storage: StorageConfig
+) -> None:
     """
     Save average parkrun location results to a JSON file.
 

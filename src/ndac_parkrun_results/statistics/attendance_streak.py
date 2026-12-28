@@ -5,14 +5,13 @@ from datetime import date, datetime
 import pandas as pd
 from loguru import logger
 
-from .output import print_header
-
 from . import (
-    StorageConfig,
-    write_json_atomic,
     Columns,
     ParsingConfig,
+    StorageConfig,
+    write_json_atomic,
 )
+from .output import print_header
 
 
 def calculate_attendance_streaks(
@@ -157,7 +156,9 @@ def print_attendance_streaks(breakdown: pd.DataFrame, top_n: int = 10) -> None:
     )
 
 
-def save_attendance_streaks(breakdown: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig) -> None:
+def save_attendance_streaks(
+    breakdown: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig
+) -> None:
     """
     Save attendance streak results to a JSON file.
 
@@ -166,13 +167,11 @@ def save_attendance_streaks(breakdown: pd.DataFrame, parsing: ParsingConfig, sto
         parsing (ParsingConfig): parsing configuration.
         storage (StorageConfig): storage configuration.
     """
-    all_time_result = (
-        breakdown.sort_values("longest_streak", ascending=False)
-        .to_dict(orient="records")
+    all_time_result = breakdown.sort_values("longest_streak", ascending=False).to_dict(
+        orient="records"
     )
-    current_result = (
-        breakdown.sort_values("current_streak", ascending=False)
-        .to_dict(orient="records")
+    current_result = breakdown.sort_values("current_streak", ascending=False).to_dict(
+        orient="records"
     )
 
     output = {"all_time": [], "current": []}
@@ -221,7 +220,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--top-n",
         type=int,
-        help="Display the top N results in the --text output. Defaults to 10 if not specified."
+        help="Display the top N results in the --text output. Defaults to 10 if not specified.",
     )
 
     args = parser.parse_args()

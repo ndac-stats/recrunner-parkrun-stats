@@ -2,9 +2,8 @@
 
 import pandas as pd
 
-from .output import print_horizontal_rule, print_sub_header, print_header
-
-from . import format_time, filter_parkruns, Columns
+from . import Columns, filter_parkruns, format_time
+from .output import print_header
 
 
 def get_best_performance(
@@ -14,7 +13,7 @@ def get_best_performance(
 ) -> dict | None:
     """
     Return the best result for a given performance column.
-    
+
     Args:
         df (pd.DataFrame): DataFrame of parkrun results.
         column (str): Name of column to find best (least) value.
@@ -38,9 +37,7 @@ def get_best_performance(
         "name": result[Columns.DISPLAY_NAME],
         "event": result[Columns.EVENT],
         "state": (
-            str(result[Columns.STATE])
-            if pd.notna(result.get(Columns.STATE))
-            else None
+            str(result[Columns.STATE]) if pd.notna(result.get(Columns.STATE)) else None
         ),
         "date": result[Columns.RUN_DATE],
         "time": format_time(result[Columns.TIME_SECONDS]),
@@ -55,16 +52,12 @@ def get_monthly_statistics(df: pd.DataFrame, year: int) -> dict:
     Args:
         df (pd.DataFrame): DataFrame of parkrun results.
         year (int): Year to calculate monthly results for.
-    
+
     Returns:
         monthly_results (dict): breakdown of results by month.
     """
 
-    monthly = (
-        df.assign(month=df[Columns.RUN_DATE].dt.month)
-        .groupby("month")
-        .size()
-    )
+    monthly = df.assign(month=df[Columns.RUN_DATE].dt.month).groupby("month").size()
 
     if monthly.empty:
         return {}
@@ -117,9 +110,7 @@ def get_popular_events(df: pd.DataFrame) -> list[dict]:
         {
             "event": row.event,
             "location": row.event_location,
-            "state": (
-                str(row.state) if pd.notna(row.state) else None
-            ),
+            "state": (str(row.state) if pd.notna(row.state) else None),
             "country": row.country,
             "appearances": int(row.appearances),
         }
@@ -127,10 +118,7 @@ def get_popular_events(df: pd.DataFrame) -> list[dict]:
     ]
 
 
-def generate_year_in_review(
-    df: pd.DataFrame,
-    year: int
-) -> dict:
+def generate_year_in_review(df: pd.DataFrame, year: int) -> dict:
     """
     Generate the club's annual parkrun statistics.
 
@@ -170,9 +158,7 @@ def generate_year_in_review(
 
     # Average performance.
     average_time = (
-        int(valid_times[Columns.TIME_SECONDS].mean())
-        if not valid_times.empty
-        else None
+        int(valid_times[Columns.TIME_SECONDS].mean()) if not valid_times.empty else None
     )
 
     average_age_grade = (
@@ -185,13 +171,9 @@ def generate_year_in_review(
     male_results = filter_parkruns(df, gender="Male")
     female_results = filter_parkruns(df, gender="Female")
 
-    fastest_male = get_best_performance(
-        male_results, Columns.TIME_SECONDS
-    )
+    fastest_male = get_best_performance(male_results, Columns.TIME_SECONDS)
 
-    fastest_female = get_best_performance(
-        female_results, Columns.TIME_SECONDS
-    )
+    fastest_female = get_best_performance(female_results, Columns.TIME_SECONDS)
 
     highest_age_grade_male = get_best_performance(
         male_results, Columns.AGE_GRADE, ascending=False
@@ -208,41 +190,29 @@ def generate_year_in_review(
     # Assemble the report.
     report = {
         "year": year,
-
         "participation": {
             "total_parkruns": int(total_runs),
             "unique_members": int(total_members),
         },
-
         "monthly_statistics": monthly,
-
         "locations": {
             "different_locations": int(unique_events),
             "popular_events": popular_events,
-            "most_popular_event": (
-                popular_events[0] if popular_events else None
-            )
+            "most_popular_event": (popular_events[0] if popular_events else None),
         },
-
         "averages": {
-            "average_finishing_time": format_time(
-                average_time
-            ),
+            "average_finishing_time": format_time(average_time),
             "average_finishing_time_seconds": (
-                average_time
-                if average_time is not None else None
+                average_time if average_time is not None else None
             ),
             "average_age_grade": (
-                average_age_grade
-                if average_age_grade is not None else None
+                average_age_grade if average_age_grade is not None else None
             ),
         },
-
         "fastest_times": {
             "male": fastest_male,
             "female": fastest_female,
         },
-
         "highest_age_grades": {
             "male": highest_age_grade_male,
             "female": highest_age_grade_female,
@@ -276,14 +246,13 @@ def print_year_in_review_stats(report: pd.DataFrame) -> None:
     month_data = monthly["monthly_runs"]
 
     for month, run_count in month_data.items():
-        print(f"{month:<12}: {run_count} runs {"(Busiest)" if month == monthly.get('busiest_month') else ""}")
+        print(
+            f"{month:<12}: {run_count} runs {'(Busiest)' if month == monthly.get('busiest_month') else ''}"
+        )
     print()
 
     print_header("Locations")
-    print(
-        f"Different locations: "
-        f"{locations['different_locations']}"
-    )
+    print(f"Different locations: {locations['different_locations']}")
 
     popular = locations["most_popular_event"]
     if popular:
@@ -294,14 +263,8 @@ def print_year_in_review_stats(report: pd.DataFrame) -> None:
     print()
 
     print_header("Averages")
-    print(
-        f"Average finishing time: "
-        f"{averages['average_finishing_time']}"
-    )
-    print(
-        f"Average age grade: "
-        f"{averages['average_age_grade']:.2%}"
-    )
+    print(f"Average finishing time: {averages['average_finishing_time']}")
+    print(f"Average age grade: {averages['average_age_grade']:.2%}")
     print()
 
     print("Fastest Times")
@@ -328,12 +291,9 @@ if __name__ == "__main__":
     from . import CONFIG, ParkrunAnalysis
 
     parser = argparse.ArgumentParser(description="Calculate year in review stats")
-    
+
     parser.add_argument(
-        "--year",
-        type=int,
-        help="Generate stats for the given year",
-        required=True
+        "--year", type=int, help="Generate stats for the given year", required=True
     )
 
     args = parser.parse_args()

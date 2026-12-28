@@ -3,6 +3,8 @@
 import pandas as pd
 from loguru import logger
 
+from .output import print_header, print_sub_header
+
 from . import (
     StorageConfig,
     write_json_atomic,
@@ -82,18 +84,17 @@ def print_p_index(p_index: int, breakdown: pd.DataFrame) -> None:
         p_index (int): wilson index.
         breakdown (pd.DataFrame): supporting info
     """
-    print(f"parkrun p Index: {p_index}")
-    print("-----------------------------------")
+    print_header(f"parkrun p Index: {p_index}")
+    print()
 
-    print("p Index Contributors")
-    print("-----------------------------------")
+    print_header("p Index Contributors")
     events = breakdown[breakdown["qualifies"] == True].drop(
         columns=["rank", "qualifies", "runs_to_qualify", "next_p_index"]
     )
     print(events)
+    print()
 
-    print("Next p Index")
-    print("-----------------------------------")
+    print_header("Next p Index")
 
     next_p_index = get_next_p_index_event(breakdown, p_index)
     print(
@@ -102,10 +103,10 @@ def print_p_index(p_index: int, breakdown: pd.DataFrame) -> None:
     print(
         f"{next_p_index['event']} currently has {next_p_index['event_runs']} and needs {next_p_index['runs_to_qualify']} runs to increase the p index."
     )
+    print()
 
     next_n_events = 10
-    print(f"Next {next_n_events} events to contribute to p index")
-    print("-----------------------------------")
+    print_sub_header(f"Next {next_n_events} events to contribute to p index")
 
     next_n = breakdown[breakdown["qualifies"] == False].drop(
         columns=["rank", "qualifies", "next_p_index"]

@@ -5,6 +5,8 @@ from datetime import date
 import pandas as pd
 from loguru import logger
 
+from .output import print_header, print_sub_header
+
 from . import (
     StorageConfig,
     filter_parkruns,
@@ -131,17 +133,17 @@ def print_average_location(result: dict) -> None:
     if not result:
         return
 
-    print("\nAverage Parkrun Attendance Location")
-    print("-----------------------------------")
+    print_header("Average Parkrun Attendance Location")
 
     print(
-        f"Period:             {result['start_date'] or 'All time'} "
+        f"{'Period:':<20}{result['start_date'] or 'All time'} "
         f"to {result['end_date'] or 'Present'}"
     )
 
-    print(f"Total runs:         {result['total_runs']}")
-    print(f"Unique events:      {result['unique_events']}")
-    print(f"Unique countries:   {result['unique_countries']}")
+    print(f"{'Total runs:':<20}{result['total_runs']}")
+    print(f"{'Unique events:':<20}{result['unique_events']}")
+    print(f"{'Unique countries:':<20}{result['unique_countries']}")
+    print()
 
     weighting_labels = {
         "attendance_weighted": "Attendance-weighted",
@@ -151,15 +153,14 @@ def print_average_location(result: dict) -> None:
     for weighting, label in weighting_labels.items():
         location = result[weighting]
 
-        print(f"\n{label} Average Location")
-        print("-" * (len(label) + 19))
+        print_sub_header(f"{label} Average Location")
 
-        print(f"Latitude:           {location['latitude']:.6f}")
-        print(f"Longitude:          {location['longitude']:.6f}")
+        print(f"{'Latitude:':<20}{location['latitude']:.7f}")
+        print(f"{'Longitude:':<20}{location['longitude']:.7f}")
 
         print("\nNearest Parkrun Event")
-        print(f"Event:              {location['nearest_event']}")
-        print(f"Distance:           {location['nearest_distance_km']:.2f} km")
+        print(f"{'Event:':<20}{location['nearest_event']}")
+        print(f"{'Distance:':<20}{location['nearest_distance_km']:.2f} km")
 
         print(
             "\nGoogle Maps: "

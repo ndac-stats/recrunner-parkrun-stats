@@ -15,6 +15,20 @@ f"""+{"-"*border_len}+
 
     print(header)
 
+
+def print_sub_header(subtitle: str) -> None:
+    """Print an underline under the subtitle
+    
+    Args:
+        subtitle (str): The subtitle to appear above the underline.
+    """
+    subtitle_buffer = 6
+    border_len = len(subtitle) + subtitle_buffer * 2
+    subtitle = \
+f"""{" "*subtitle_buffer}{subtitle.title()}{" "*subtitle_buffer}
+{"-"*border_len}"""
+    print(subtitle)
+
 if __name__ == "__main__":
-    title = "Statistics"
-    print_header(title)
+    print_header("Statistics")
+    print_sub_header("All time")

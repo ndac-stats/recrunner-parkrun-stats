@@ -2,6 +2,8 @@
 
 import pandas as pd
 
+from .output import print_horizontal_rule, print_sub_header, print_header
+
 from . import format_time, filter_parkruns, Columns
 
 
@@ -42,7 +44,7 @@ def get_best_performance(
         ),
         "date": result[Columns.RUN_DATE],
         "time": format_time(result[Columns.TIME_SECONDS]),
-        "age_grade": round(float(result[Columns.AGE_GRADE]), 4),
+        "age_grade": float(result[Columns.AGE_GRADE]),
     }
 
 
@@ -168,7 +170,7 @@ def generate_year_in_review(
 
     # Average performance.
     average_time = (
-        float(valid_times[Columns.TIME_SECONDS].mean())
+        int(valid_times[Columns.TIME_SECONDS].mean())
         if not valid_times.empty
         else None
     )
@@ -227,11 +229,11 @@ def generate_year_in_review(
                 average_time
             ),
             "average_finishing_time_seconds": (
-                round(average_time, 2)
+                average_time
                 if average_time is not None else None
             ),
             "average_age_grade": (
-                round(average_age_grade, 4)
+                average_age_grade
                 if average_age_grade is not None else None
             ),
         },
@@ -257,30 +259,27 @@ def print_year_in_review_stats(report: pd.DataFrame) -> None:
     Args:
         report (pd.DataFrame): year in review info
     """
+    print_header(f"NDAC year in review {report['year']}")
     print()
-    print("=" * 55)
-    print(f"        PARKRUN CLUB year IN REVIEW {report['year']}")
-    print("=" * 55)
 
     participation = report["participation"]
     locations = report["locations"]
     averages = report["averages"]
 
-    print("\nPARTICIPATION")
-    print("-" * 55)
+    print_header("Participation")
     print(f"Total parkruns: {participation['total_parkruns']:,}")
     print(f"Club members: {participation['unique_members']:,}")
+    print()
 
-    print("\nMONTHLY STATISTICS")
-    print("-" * 55)
+    print_header("MONTHLY STATISTICS")
     monthly = report["monthly_statistics"]
     month_data = monthly["monthly_runs"]
 
     for month, run_count in month_data.items():
         print(f"{month:<12}: {run_count} runs {"(Busiest)" if month == monthly.get('busiest_month') else ""}")
+    print()
 
-    print("\nLOCATIONS")
-    print("-" * 55)
+    print_header("Locations")
     print(
         f"Different locations: "
         f"{locations['different_locations']}"
@@ -292,37 +291,35 @@ def print_year_in_review_stats(report: pd.DataFrame) -> None:
             f"Most popular parkrun: {popular['event']} "
             f"({popular['appearances']} appearances)"
         )
+    print()
 
-    print("\nAVERAGES")
-    print("-" * 55)
+    print_header("Averages")
     print(
         f"Average finishing time: "
         f"{averages['average_finishing_time']}"
     )
     print(
         f"Average age grade: "
-        f"{averages['average_age_grade']*100}%"
+        f"{averages['average_age_grade']:.2%}"
     )
+    print()
 
-    print("\nFASTEST TIMES")
-    print("-" * 55)
+    print("Fastest Times")
     for gender, result in report["fastest_times"].items():
         if result:
             print(
                 f"{gender.title()}: {result['name']} - "
                 f"{result['time']} at {result['event']}"
             )
+    print()
 
-    print("\nHIGHEST AGE GRADES")
-    print("-" * 55)
+    print_header("Highest Age Grades")
     for gender, result in report["highest_age_grades"].items():
         if result:
             print(
                 f"{gender.title()}: {result['name']} - "
-                f"{result['age_grade']*100}% at {result['event']}"
+                f"{result['age_grade']:.2%} at {result['event']}"
             )
-
-    print("\n" + "=" * 55)
 
 
 if __name__ == "__main__":

@@ -1,14 +1,14 @@
 {
     "start_date": null,
     "end_date": null,
-    "total_runs": 25269,
+    "total_runs": 25275,
     "unique_events": 445,
     "unique_countries": 17,
     "attendance_weighted": {
-        "latitude": -33.869211861114664,
-        "longitude": 137.62634109941638,
+        "latitude": -33.869445508981464,
+        "longitude": 137.62658003027312,
         "nearest_event": "Copper Trail",
-        "nearest_distance_km": 10.15704022974203
+        "nearest_distance_km": 10.124716257232734
     },
     "event_weighted": {
         "latitude": -12.644363966033639,

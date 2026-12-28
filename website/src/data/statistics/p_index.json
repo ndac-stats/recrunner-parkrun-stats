@@ -3,7 +3,7 @@
     "p_index_contributors": [
         {
             "event": "Mawson Lakes",
-            "event_runs": 5250
+            "event_runs": 5252
         },
         {
             "event": "Carisbrooke",
@@ -19,7 +19,7 @@
         },
         {
             "event": "Jubilee Way",
-            "event_runs": 2039
+            "event_runs": 2040
         },
         {
             "event": "Stebonheath",
@@ -27,11 +27,11 @@
         },
         {
             "event": "Drage Reserve",
-            "event_runs": 752
+            "event_runs": 754
         },
         {
             "event": "Torrens",
-            "event_runs": 680
+            "event_runs": 681
         },
         {
             "event": "Largs Bay",
@@ -98,11 +98,11 @@
             "event_runs": 119
         },
         {
-            "event": "Cleland",
+            "event": "Mount Barker",
             "event_runs": 118
         },
         {
-            "event": "Mount Barker",
+            "event": "Cleland",
             "event_runs": 118
         },
         {
@@ -110,11 +110,11 @@
             "event_runs": 110
         },
         {
-            "event": "Shiraz Trail",
+            "event": "Copper Trail",
             "event_runs": 109
         },
         {
-            "event": "Copper Trail",
+            "event": "Shiraz Trail",
             "event_runs": 109
         },
         {
@@ -197,12 +197,12 @@
             "runs_to_qualify": 3
         },
         {
-            "event": "Port Lincoln",
+            "event": "Memorial Park",
             "event_runs": 41,
             "runs_to_qualify": 8
         },
         {
-            "event": "Memorial Park",
+            "event": "Port Lincoln",
             "event_runs": 41,
             "runs_to_qualify": 9
         },
@@ -232,12 +232,12 @@
             "runs_to_qualify": 23
         },
         {
-            "event": "Coober Pedy Oval",
+            "event": "Rushcliffe",
             "event_runs": 30,
             "runs_to_qualify": 26
         },
         {
-            "event": "Rushcliffe",
+            "event": "Coober Pedy Oval",
             "event_runs": 30,
             "runs_to_qualify": 27
         }

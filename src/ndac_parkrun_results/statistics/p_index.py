@@ -4,9 +4,11 @@ import pandas as pd
 from loguru import logger
 
 from . import (
+    Columns,
     StorageConfig,
     write_json_atomic,
 )
+from .output import print_header, print_sub_header
 
 
 def calculate_p_index(df: pd.DataFrame) -> tuple[int, pd.DataFrame]:
@@ -21,7 +23,7 @@ def calculate_p_index(df: pd.DataFrame) -> tuple[int, pd.DataFrame]:
         result (tuple[int, pd.DataFrame]): p index and supported data
     """
     # Count visits to each event
-    event_data = df.groupby("event").size().reset_index(name="event_runs")
+    event_data = df.groupby(Columns.EVENT).size().reset_index(name="event_runs")
 
     # Sort by visit count, highest first
     event_data = event_data.sort_values(
@@ -54,7 +56,16 @@ def get_next_p_index_event(
     breakdown: pd.DataFrame,
     p_index: int,
 ) -> pd.Series | None:
-    """Return the event that will next increase the p-index."""
+    """
+    Return the event that will next increase the p-index.
+
+    Args:
+        breakdown (pd.DataFrame): The output of `calculate_p_index()`.
+        p_index (int): The current p index.
+
+    Returns:
+        next_event (pd.Series | None): The next event to increase the p index, or None if no events exist.
+    """
 
     next_event = breakdown[breakdown["rank"] == p_index + 1]
 
@@ -72,18 +83,17 @@ def print_p_index(p_index: int, breakdown: pd.DataFrame) -> None:
         p_index (int): wilson index.
         breakdown (pd.DataFrame): supporting info
     """
-    print(f"parkrun p Index: {p_index}")
-    print("-----------------------------------")
+    print_header(f"parkrun p Index: {p_index}")
+    print()
 
-    print("p Index Contributors")
-    print("-----------------------------------")
+    print_header("p Index Contributors")
     events = breakdown[breakdown["qualifies"] == True].drop(
         columns=["rank", "qualifies", "runs_to_qualify", "next_p_index"]
     )
     print(events)
+    print()
 
-    print("Next p Index")
-    print("-----------------------------------")
+    print_header("Next p Index")
 
     next_p_index = get_next_p_index_event(breakdown, p_index)
     print(
@@ -92,10 +102,10 @@ def print_p_index(p_index: int, breakdown: pd.DataFrame) -> None:
     print(
         f"{next_p_index['event']} currently has {next_p_index['event_runs']} and needs {next_p_index['runs_to_qualify']} runs to increase the p index."
     )
+    print()
 
     next_n_events = 10
-    print(f"Next {next_n_events} events to contribute to p index")
-    print("-----------------------------------")
+    print_sub_header(f"Next {next_n_events} events to contribute to p index")
 
     next_n = breakdown[breakdown["qualifies"] == False].drop(
         columns=["rank", "qualifies", "next_p_index"]
@@ -126,7 +136,7 @@ def save_p_index(p_index: int, breakdown: pd.DataFrame, storage: StorageConfig):
         "next_p_index_events": next_n.to_dict(orient="records"),
     }
 
-    write_json_atomic(output, CONFIG.storage.p_index_file, storage)
+    write_json_atomic(output, storage.p_index_file, storage)
 
     logger.success(f"Results saved to {storage.p_index_file}")
 
@@ -140,7 +150,9 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Find the p index")
 
-    parser.add_argument("--json", action="store_true", help="Calculate the p Index")
+    parser.add_argument(
+        "--json", action="store_true", help="Generate json output of the p Index"
+    )
 
     parser.add_argument(
         "--text",

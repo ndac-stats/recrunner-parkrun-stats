@@ -6,12 +6,14 @@ import pandas as pd
 from loguru import logger
 
 from . import (
-    AnalysisConfig,
+    Columns,
+    ParsingConfig,
     StorageConfig,
     filter_parkruns,
     haversine_distance,
     write_json_atomic,
 )
+from .output import print_header, print_sub_header
 
 
 def _calculate_weighted_location(df: pd.DataFrame) -> dict:
@@ -19,20 +21,26 @@ def _calculate_weighted_location(df: pd.DataFrame) -> dict:
     Calculate average coordinates and nearest event for a dataframe.
 
     Each row contributes equally to the average.
+
+    Args:
+        df (pd.DataFrame): DataFrame containing parkrun results with locations.
+
+    Returns:
+        location (dict): Average location and distance to nearest event.
     """
 
-    average_latitude = df["latitude"].mean()
-    average_longitude = df["longitude"].mean()
+    average_latitude = df[Columns.LATITUDE].mean()
+    average_longitude = df[Columns.LONGITUDE].mean()
 
     # Find the nearest unique event to the average location
-    events = df.drop_duplicates(subset="event_id").copy()
+    events = df.drop_duplicates(subset=Columns.EVENT_ID).copy()
 
     events["distance_km"] = events.apply(
         lambda row: haversine_distance(
             average_latitude,
             average_longitude,
-            row["latitude"],
-            row["longitude"],
+            row[Columns.LATITUDE],
+            row[Columns.LONGITUDE],
         ),
         axis=1,
     )
@@ -49,7 +57,6 @@ def _calculate_weighted_location(df: pd.DataFrame) -> dict:
 
 def calculate_average_location(
     df: pd.DataFrame,
-    analysis_config: AnalysisConfig,
     start_date: date | None = None,
     end_date: date | None = None,
 ) -> dict:
@@ -59,13 +66,12 @@ def calculate_average_location(
     Calculates both attendance-weighted and event-weighted averages.
 
     Args:
-        df: DataFrame containing parkrun results.
-        analysis_config: Analysis configuration.
-        start_date: Earliest run date to include (inclusive).
-        end_date: Latest run date to include (inclusive).
+        df (pd.DataFrame): DataFrame containing parkrun results.
+        start_date (date): Earliest run date to include (inclusive).
+        end_date (date): Latest run date to include (inclusive).
 
     Returns:
-        Dictionary containing attendance statistics and both
+        result (dict): Dictionary containing attendance statistics and both
         average location calculations.
     """
 
@@ -87,7 +93,7 @@ def calculate_average_location(
         return {}
 
     # Remove results without valid coordinates
-    df = df.dropna(subset=["latitude", "longitude"]).copy()
+    df = df.dropna(subset=[Columns.LATITUDE, Columns.LONGITUDE]).copy()
 
     if df.empty:
         logger.warning("No results with valid geographic coordinates.")
@@ -95,14 +101,14 @@ def calculate_average_location(
 
     # Calculate shared attendance statistics
     total_runs = len(df)
-    unique_events = df["event_id"].nunique()
-    unique_countries = df["country"].nunique()
+    unique_events = df[Columns.EVENT_ID].nunique()
+    unique_countries = df[Columns.COUNTRY].nunique()
 
     # Calculate attendance-weighted average
     attendance_weighted = _calculate_weighted_location(df)
 
     # Calculate event-weighted average
-    unique_event_df = df.drop_duplicates(subset="event_id")
+    unique_event_df = df.drop_duplicates(subset=Columns.EVENT_ID)
     event_weighted = _calculate_weighted_location(unique_event_df)
 
     return {
@@ -116,23 +122,27 @@ def calculate_average_location(
     }
 
 
-def print_average_location(result: dict):
-    """Print average parkrun attendance locations."""
+def print_average_location(result: dict) -> None:
+    """Print average parkrun attendance locations.
+
+    Args:
+        result (dict): The output of `calculate_average_location`.
+    """
 
     if not result:
         return
 
-    print("\nAverage Parkrun Attendance Location")
-    print("-----------------------------------")
+    print_header("Average Parkrun Attendance Location")
 
     print(
-        f"Period:             {result['start_date'] or 'All time'} "
+        f"{'Period:':<20}{result['start_date'] or 'All time'} "
         f"to {result['end_date'] or 'Present'}"
     )
 
-    print(f"Total runs:         {result['total_runs']}")
-    print(f"Unique events:      {result['unique_events']}")
-    print(f"Unique countries:   {result['unique_countries']}")
+    print(f"{'Total runs:':<20}{result['total_runs']}")
+    print(f"{'Unique events:':<20}{result['unique_events']}")
+    print(f"{'Unique countries:':<20}{result['unique_countries']}")
+    print()
 
     weighting_labels = {
         "attendance_weighted": "Attendance-weighted",
@@ -142,15 +152,14 @@ def print_average_location(result: dict):
     for weighting, label in weighting_labels.items():
         location = result[weighting]
 
-        print(f"\n{label} Average Location")
-        print("-" * (len(label) + 19))
+        print_sub_header(f"{label} Average Location")
 
-        print(f"Latitude:           {location['latitude']:.6f}")
-        print(f"Longitude:          {location['longitude']:.6f}")
+        print(f"{'Latitude:':<20}{location['latitude']:.7f}")
+        print(f"{'Longitude:':<20}{location['longitude']:.7f}")
 
         print("\nNearest Parkrun Event")
-        print(f"Event:              {location['nearest_event']}")
-        print(f"Distance:           {location['nearest_distance_km']:.2f} km")
+        print(f"{'Event:':<20}{location['nearest_event']}")
+        print(f"{'Distance:':<20}{location['nearest_distance_km']:.2f} km")
 
         print(
             "\nGoogle Maps: "
@@ -159,13 +168,16 @@ def print_average_location(result: dict):
         )
 
 
-def save_average_location(result: dict, storage: StorageConfig):
+def save_average_location(
+    result: dict, parsing: ParsingConfig, storage: StorageConfig
+) -> None:
     """
     Save average parkrun location results to a JSON file.
 
     Args:
-        result: Dictionary returned by calculate_average_location().
-        output_file: Destination JSON file.
+        result (dict): Dictionary returned by calculate_average_location().
+        parsing: (ParsingConfig): parsing configuration.
+        storage (StorageConfig): storage configuration.
     """
 
     if result is None:
@@ -175,11 +187,11 @@ def save_average_location(result: dict, storage: StorageConfig):
     output = {}
     for key, value in result.items():
         if isinstance(value, (date, datetime)):
-            output[key] = value.strftime(CONFIG.parsing.date_format)
+            output[key] = value.strftime(parsing.date_format)
         else:
             output[key] = value
 
-    write_json_atomic(output, CONFIG.storage.average_location_file, storage)
+    write_json_atomic(output, storage.average_location_file, storage)
 
     logger.success(f"Results saved to {storage.average_location_file}")
 
@@ -223,7 +235,6 @@ if __name__ == "__main__":
     # Average location
     avg_location = calculate_average_location(
         df,
-        analysis_config=CONFIG.analysis,
         start_date=args.start_date,
         end_date=args.end_date,
     )
@@ -236,4 +247,4 @@ if __name__ == "__main__":
         print_average_location(avg_location)
 
     if args.json:
-        save_average_location(avg_location, CONFIG.storage)
+        save_average_location(avg_location, CONFIG.parsing, CONFIG.storage)

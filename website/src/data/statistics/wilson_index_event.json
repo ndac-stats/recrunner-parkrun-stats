@@ -4783,7 +4783,6 @@
                 "Oaklands Estate Reserve",
                 "Pakapakanthi",
                 "Perry Lakes",
-                "Porirua",
                 "Port Broughton",
                 "Renmark",
                 "Rocks Riverside",
@@ -4792,7 +4791,7 @@
                 "Torrens",
                 "Tsurumi Ryokuchi"
             ],
-            "number_of_events": 22
+            "number_of_events": 21
         },
         {
             "run_number": 223,
@@ -4848,14 +4847,13 @@
                 "Nantu Wama",
                 "Nuriootpa",
                 "Oaklands Estate Reserve",
-                "Porirua",
                 "Port Broughton",
                 "Renmark",
                 "Rooty Hill",
                 "Stebonheath",
                 "Zillmere"
             ],
-            "number_of_events": 14
+            "number_of_events": 13
         },
         {
             "run_number": 226,
@@ -4921,7 +4919,6 @@
                 "Nantu Wama",
                 "Pakapakanthi",
                 "Patawalonga River",
-                "Porirua",
                 "Reynella East",
                 "Rooty Hill",
                 "Rushcliffe",
@@ -4930,7 +4927,7 @@
                 "Torrens",
                 "West Beach"
             ],
-            "number_of_events": 20
+            "number_of_events": 19
         },
         {
             "run_number": 229,

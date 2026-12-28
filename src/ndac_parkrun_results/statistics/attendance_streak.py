@@ -6,9 +6,12 @@ import pandas as pd
 from loguru import logger
 
 from . import (
+    Columns,
+    ParsingConfig,
     StorageConfig,
     write_json_atomic,
 )
+from .output import print_header
 
 
 def calculate_attendance_streaks(
@@ -20,16 +23,16 @@ def calculate_attendance_streaks(
     Non-Saturday parkrun attendances are ignored completely.
 
     Args:
-        df: DataFrame containing parkrun results.
+        df (pd.DataFrame): DataFrame containing parkrun results.
 
     Returns:
-        DataFrame containing each athlete's longest streak,
+        breakdown (pd.DataFrame): DataFrame containing each athlete's longest streak,
         current streak and relevant streak dates.
     """
 
     columns = [
-        "parkrun_id",
-        "display_name",
+        Columns.PARKRUN_ID,
+        Columns.DISPLAY_NAME,
         "longest_streak",
         "longest_streak_start",
         "longest_streak_end",
@@ -42,23 +45,21 @@ def calculate_attendance_streaks(
 
     results = df.copy()
 
-    results["run_date"] = pd.to_datetime(results["run_date"])
-
-    # Only count Saturday attendances
-    results = results[results["run_date"].dt.day_of_week == 5].copy()
+    # Only count Saturday (=5) attendances
+    results = results[results[Columns.RUN_DATE].dt.day_of_week == 5].copy()
 
     if results.empty:
         return pd.DataFrame(columns=columns)
 
     # One attendance per athlete per Saturday
-    results = results.drop_duplicates(subset=["parkrun_id", "run_date"])
+    results = results.drop_duplicates(subset=[Columns.PARKRUN_ID, Columns.RUN_DATE])
 
-    results["run_date"] = results["run_date"].dt.normalize()
+    results[Columns.RUN_DATE] = results[Columns.RUN_DATE].dt.normalize()
 
     athlete_results = []
 
-    for athlete_id, athlete_df in results.groupby("parkrun_id"):
-        dates = sorted(athlete_df["run_date"].unique())
+    for _athlete_id, athlete_df in results.groupby(Columns.PARKRUN_ID):
+        dates = sorted(athlete_df[Columns.RUN_DATE].unique())
 
         streaks = []
         streak_start = dates[0]
@@ -101,8 +102,8 @@ def calculate_attendance_streaks(
 
         # Get athlete display name
         display_name = (
-            athlete_df["display_name"].iloc[0]
-            if "display_name" in athlete_df.columns
+            athlete_df[Columns.DISPLAY_NAME].iloc[0]
+            if Columns.DISPLAY_NAME in athlete_df.columns
             else None
         )
 
@@ -127,51 +128,50 @@ def calculate_attendance_streaks(
     )
 
 
-def print_attendance_streaks(breakdown: pd.DataFrame) -> None:
+def print_attendance_streaks(breakdown: pd.DataFrame, top_n: int = 10) -> None:
     """
     Print attendance streaks.
 
     Args:
         breakdown (pd.DataFrame): attendance streak info
+        top_n (int): Display the top N results. Defaults to 10.
     """
-    print("parkrun Attendance Streaks")
-    print("-----------------------------------")
-    print("* Consecutive Saturday's, doesn't count special events\n")
+    print_header("parkrun Attendance Streaks")
+    print("* Consecutive Saturday's, doesn't count special events")
+    print()
 
-    print("All Time Attendance Streak")
-    print("-----------------------------------")
+    print_header(f"All Time Attendance Streak (Top {top_n})")
     print(
         breakdown.sort_values("longest_streak", ascending=False)
-        .head(10)
+        .head(top_n)
         .drop(columns=["current_streak", "current_streak_start"])
     )
+    print()
 
-    print("Current Attendance Streak")
-    print("-----------------------------------")
+    print_header(f"Current Attendance Streak (Top {top_n})")
     print(
         breakdown.sort_values("current_streak", ascending=False)
-        .head(10)
+        .head(top_n)
         .drop(columns=["longest_streak", "longest_streak_start", "longest_streak_end"])
     )
 
 
-def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig):
+def save_attendance_streaks(
+    breakdown: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig
+) -> None:
     """
     Save attendance streak results to a JSON file.
 
     Args:
         df (pd.DataFrame): attendance streak info
+        parsing (ParsingConfig): parsing configuration.
         storage (StorageConfig): storage configuration.
     """
-    all_time_result = (
-        breakdown.sort_values("longest_streak", ascending=False)
-        .head(10)
-        .to_dict(orient="records")
+    all_time_result = breakdown.sort_values("longest_streak", ascending=False).to_dict(
+        orient="records"
     )
-    current_result = (
-        breakdown.sort_values("current_streak", ascending=False)
-        .head(10)
-        .to_dict(orient="records")
+    current_result = breakdown.sort_values("current_streak", ascending=False).to_dict(
+        orient="records"
     )
 
     output = {"all_time": [], "current": []}
@@ -186,12 +186,12 @@ def save_attendance_streaks(breakdown: pd.DataFrame, storage: StorageConfig):
             parsed_row = {}
             for key, value in row.items():
                 if isinstance(value, (date, datetime)):
-                    parsed_row[key] = value.strftime(CONFIG.parsing.date_format)
+                    parsed_row[key] = value.strftime(parsing.date_format)
                 else:
                     parsed_row[key] = value
             output[result_type].append(parsed_row)
 
-    write_json_atomic(output, CONFIG.storage.attendance_streak_file, storage)
+    write_json_atomic(output, storage.attendance_streak_file, storage)
 
     logger.success(f"Results saved to {storage.attendance_streak_file}")
 
@@ -217,6 +217,12 @@ if __name__ == "__main__":
         help="Generate console output for attendance streaks",
     )
 
+    parser.add_argument(
+        "--top-n",
+        type=int,
+        help="Display the top N results in the --text output. Defaults to 10 if not specified.",
+    )
+
     args = parser.parse_args()
 
     analysis = ParkrunAnalysis(CONFIG)
@@ -230,7 +236,8 @@ if __name__ == "__main__":
         logger.warning("--text and --json not specified, no actions taken. Exiting...")
 
     if args.text:
-        print_attendance_streaks(breakdown)
+        top_n = args.top_n if args.top_n else 10
+        print_attendance_streaks(breakdown, top_n)
 
     if args.json:
-        save_attendance_streaks(breakdown, CONFIG.storage)
+        save_attendance_streaks(breakdown, CONFIG.parsing, CONFIG.storage)

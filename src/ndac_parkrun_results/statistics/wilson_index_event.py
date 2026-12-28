@@ -3,6 +3,8 @@
 import pandas as pd
 from loguru import logger
 
+from .output import print_header, print_horizontal_rule
+
 from . import (
     StorageConfig,
     write_json_atomic,
@@ -58,8 +60,7 @@ def print_wilson_index(
         breakdown (list[dict]): events contributing to the wilson index
         verbose (bool): Display verbose level of information. Defaults to False.
     """
-    print(f"parkrun Event Wilson Index: {wilson_index}")
-    print("-----------------------------------")
+    print_header(f"parkrun Event Wilson Index: {wilson_index}")
 
     for row in breakdown:
         run = row[Columns.RUN_NUMBER]
@@ -73,7 +74,7 @@ def print_wilson_index(
             for event in events:
                 print(f"    • {event}")
 
-    print("-----------------------------------")
+    print_horizontal_rule()
     print(f"Total unique events: {df['event'].nunique()}")
     print(f"Wilson Index: {wilson_index}")
 

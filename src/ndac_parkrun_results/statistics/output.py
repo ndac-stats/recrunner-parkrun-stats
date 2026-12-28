@@ -29,6 +29,17 @@ f"""{" "*subtitle_buffer}{subtitle.title()}{" "*subtitle_buffer}
 {"-"*border_len}"""
     print(subtitle)
 
+
+def print_horizontal_rule(length: int = 20) -> None:
+    """Print a horizontal line of dashes
+
+    Args:
+        length (int, optional): Length of line. Defaults to 20.
+    """
+    print("-"*length)
+
+
 if __name__ == "__main__":
     print_header("Statistics")
     print_sub_header("All time")
+    print_horizontal_rule()

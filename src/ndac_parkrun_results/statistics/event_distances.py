@@ -4,16 +4,15 @@ import pandas as pd
 from loguru import logger
 
 from . import (
-    Columns,
     AnalysisConfig,
-    ParsingConfig,
+    Columns,
+    Countries,
+    ParkrunAnalysis,
     StorageConfig,
     haversine_distance,
     write_json_atomic,
-    Countries,
-    ParkrunAnalysis,
 )
-from .output import print_header, print_sub_header, print_horizontal_rule
+from .output import print_header, print_horizontal_rule, print_sub_header
 
 
 def normalise_location(location: str) -> str:
@@ -22,7 +21,9 @@ def normalise_location(location: str) -> str:
     return " ".join(str(location).casefold().split())
 
 
-def calculate_event_distances(analysis: ParkrunAnalysis, analysis_config: AnalysisConfig) -> pd.DataFrame:
+def calculate_event_distances(
+    analysis: ParkrunAnalysis, analysis_config: AnalysisConfig
+) -> pd.DataFrame:
     """
     Calculate distances and completion status for every parkrun event.
 
@@ -36,13 +37,11 @@ def calculate_event_distances(analysis: ParkrunAnalysis, analysis_config: Analys
 
     events = analysis.get_events()
     # remove junior parkruns since `ParkrunAnalysis.get_events` doesn't do this for us
-    events = events[events["series_id"]!=2]
+    events = events[events["series_id"] != 2]
 
     # Add country information.
     events = events.merge(
-        analysis.countries[
-            [Columns.COUNTRY_CODE, Columns.COUNTRY]
-        ],
+        analysis.countries[[Columns.COUNTRY_CODE, Columns.COUNTRY]],
         on=Columns.COUNTRY_CODE,
         how="left",
         validate="many_to_one",
@@ -51,29 +50,20 @@ def calculate_event_distances(analysis: ParkrunAnalysis, analysis_config: Analys
     # Identify events completed by at least one club member.
     results = analysis.get_dataframe()
 
-    completed_event_ids = set(
-        results[Columns.EVENT_ID].dropna().astype(int)
-    )
+    completed_event_ids = set(results[Columns.EVENT_ID].dropna().astype(int))
 
-    events["completed"] = (
-        events[Columns.EVENT_ID].isin(completed_event_ids)
-    )
+    events["completed"] = events[Columns.EVENT_ID].isin(completed_event_ids)
 
     # Load yellow top locations.
     yellow_tops = analysis.get_yellow_tops()
 
     yellow_locations = {
         normalise_location(location)
-        for location in yellow_tops[
-            Columns.YELLOW_TOP_LOCATION
-        ].dropna()
+        for location in yellow_tops[Columns.YELLOW_TOP_LOCATION].dropna()
     }
 
     events["yellow_top"] = (
-        events[Columns.EVENT]
-        .fillna("")
-        .map(normalise_location)
-        .isin(yellow_locations)
+        events[Columns.EVENT].fillna("").map(normalise_location).isin(yellow_locations)
     )
 
     # Calculate distances.
@@ -91,19 +81,14 @@ def calculate_event_distances(analysis: ParkrunAnalysis, analysis_config: Analys
     return events
 
 
-def get_extreme_event(
-    events: pd.DataFrame,
-    furthest: bool = False
-) -> pd.Series | None:
+def get_extreme_event(events: pd.DataFrame, furthest: bool = False) -> pd.Series | None:
     """Find the nearest or furthest events."""
 
     if events.empty:
         return None
 
     index = (
-        events["distance_km"].idxmax()
-        if furthest
-        else events["distance_km"].idxmin()
+        events["distance_km"].idxmax() if furthest else events["distance_km"].idxmin()
     )
 
     return events.loc[index]
@@ -128,25 +113,17 @@ def calculate_statistic(
         furthest: True for furthest, False for nearest.
     """
 
-    result = events[
-        events["completed"] == completed
-    ].copy()
+    result = events[events["completed"] == completed].copy()
 
     # Optional yellow top restriction.
     if yellow_top is not None:
-        result = result[
-            result["yellow_top"] == yellow_top
-        ]
+        result = result[result["yellow_top"] == yellow_top]
 
     # Optional country restriction.
     if country is None:
-            result = result[
-                result[Columns.COUNTRY] != Countries.AUSTRALIA
-            ]
+        result = result[result[Columns.COUNTRY] != Countries.AUSTRALIA]
     if country is not None:
-        result = result[
-            result[Columns.COUNTRY] == country
-        ]
+        result = result[result[Columns.COUNTRY] == country]
 
     return get_extreme_event(
         result,
@@ -174,28 +151,18 @@ def display_event(
     print()
 
 
-# def save_event_distances(
-#     furthest_parkruns_df: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig
-# ) -> None:
-#     """
-#     Save event distance results to a JSON file.
+def save_event_distances(output: dict, storage: StorageConfig) -> None:
+    """
+    Save event distance results to a JSON file.
 
-#     Args:
-#         furthest_parkruns_df (pd.DataFrame): DataFrame returned by `get_completed_runs`().
-#         parsing: (ParsingConfig): parsing configuration.
-#         storage (StorageConfig): storage configuration.
-#     """
-#     output = {"furthest_parkruns": []}
+    Args:
+        output (dict): summary of event distnaces
+        storage (StorageConfig): storage configuration.
+    """
 
-#     # furthest parkruns
-#     furthest_parkrun_cols = ["rank", "event", "country", "distance_km"]
-#     output["furthest_parkruns"] = furthest_parkruns_df[furthest_parkrun_cols].to_dict(
-#         orient="records"
-#     )
+    write_json_atomic(output, storage.event_distances_file, storage)
 
-#     write_json_atomic(output, storage.event_distances_file, storage)
-
-#     logger.success(f"Results saved to {storage.event_distances_file}")
+    logger.success(f"Results saved to {storage.event_distances_file}")
 
 
 if __name__ == "__main__":
@@ -223,56 +190,105 @@ if __name__ == "__main__":
 
     events = calculate_event_distances(analysis, CONFIG.analysis)
 
+    # title, key, completed, yellow_top, country, furthest
     statistics = [
         # events not done yet (N/FENDY)
         (
             "Nearest event not done yet in a yellow top, within Australia",
-            False, False, Countries.AUSTRALIA, False,
+            "nendy_yellow_australia",
+            False,
+            False,
+            Countries.AUSTRALIA,
+            False,
         ),
         (
             "Furthest event not done yet in a yellow top, within Australia",
-            False, False, Countries.AUSTRALIA, True,
+            "fendy_yellow_australia",
+            False,
+            False,
+            Countries.AUSTRALIA,
+            True,
         ),
         (
             "Nearest event not done yet in a yellow top, outside of Australia",
-            False, False, None, False,
+            "nendy_yellow_international",
+            False,
+            False,
+            None,
+            False,
         ),
         (
             "Furthest event not done yet in a yellow top, outside of Australia",
-            False, False, None, True,
+            "fendy_yellow_international",
+            False,
+            False,
+            None,
+            True,
         ),
         (
             "Nearest event not done yet, irrespective of yellow top, within Australia",
-            False, None, Countries.AUSTRALIA, False,
+            "nendy_all_australia",
+            False,
+            None,
+            Countries.AUSTRALIA,
+            False,
         ),
         (
             "Furthest event not done yet, irrespective of yellow top, within Australia",
-            False, None, Countries.AUSTRALIA, True,
+            "fendy_all_australia",
+            False,
+            None,
+            Countries.AUSTRALIA,
+            True,
         ),
         (
             "Nearest event not done yet, irrespective of yellow top, outside of Australia",
-            False, None, None, False,
+            "nendy_all_international",
+            False,
+            None,
+            None,
+            False,
         ),
         (
             "Furthest event not done yet, irrespective of yellow top, outside of Australia",
-            False, None, None, True,
+            "fendy_all_international",
+            False,
+            None,
+            None,
+            True,
         ),
         # furthest events done
         (
             "Furthest event done in a yellow top, within Australia",
-            True, True, Countries.AUSTRALIA, True,
+            "fed_yellow_australia",
+            True,
+            True,
+            Countries.AUSTRALIA,
+            True,
         ),
         (
             "Furthest event done in a yellow top, outside of Australia",
-            True, True, None, True,
+            "fed_yellow_international",
+            True,
+            True,
+            None,
+            True,
         ),
         (
             "Furthest event done, irrespective of yellow top, within Australia",
-            True, True, Countries.AUSTRALIA, True,
+            "fed_all_australia",
+            True,
+            True,
+            Countries.AUSTRALIA,
+            True,
         ),
         (
             "Furthest event done, irrespective of yellow top, outside of Australia",
-            True, None, None, True,
+            "fed_all_international",
+            True,
+            None,
+            None,
+            True,
         ),
     ]
 
@@ -283,25 +299,19 @@ if __name__ == "__main__":
     if args.text:
         print_header("Event Distance-Related Statistics")
 
-        print(
-            f"Completed events: "
-            f"{events['completed'].sum()}"
-        )
+        print(f"Completed events: {events['completed'].sum()}")
 
-        print(
-            f"Uncompleted events: "
-            f"{(~events['completed']).sum()}"
-        )
+        print(f"Uncompleted events: {(~events['completed']).sum()}")
         print_horizontal_rule()
 
         for (
             title,
+            _key,
             completed,
             yellow_top,
             country,
             furthest,
         ) in statistics:
-
             event = calculate_statistic(
                 events,
                 completed=completed,
@@ -312,5 +322,24 @@ if __name__ == "__main__":
 
             display_event(event, title)
 
-    # if args.json:
-    #     save_event_distances(furthest_parkruns, CONFIG.parsing, CONFIG.storage)
+    if args.json:
+        output = {}
+        for (
+            title,
+            key,
+            completed,
+            yellow_top,
+            country,
+            furthest,
+        ) in statistics:
+            event = calculate_statistic(
+                events,
+                completed=completed,
+                yellow_top=yellow_top,
+                country=country,
+                furthest=furthest,
+            )
+
+            output[key] = event.to_dict()
+
+        save_event_distances(output, CONFIG.storage)

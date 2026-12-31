@@ -8,6 +8,7 @@ __all__ = [
     "CONFIG",
     "AnalysisConfig",
     "Columns",
+    "Countries",
     "ParkrunAnalysis",
     "ParsingConfig",
     "StorageConfig",
@@ -15,5 +16,4 @@ __all__ = [
     "format_time",
     "haversine_distance",
     "write_json_atomic",
-    "Countries",
 ]

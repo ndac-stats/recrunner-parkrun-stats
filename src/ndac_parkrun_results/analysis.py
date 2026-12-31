@@ -74,6 +74,9 @@ class Columns(StrEnum):
     AGE_GRADE = "age_grade"
     PB = "pb"
 
+    YELLOW_TOP_LOCATION = "yellow_top_location"
+    YELLOW_TOP_ATHLETE = "yellow_top_athlete"
+
 
 class ParkrunAnalysis:
     def __init__(
@@ -83,6 +86,7 @@ class ParkrunAnalysis:
         events_file: Path | None = None,
         events_override_file: Path | None = None,
         athletes_file: Path | None = None,
+        yellow_tops_file: Path | None = None,
         include_junior_data: bool = False,
     ):
         parsing_config = app_config.parsing
@@ -101,10 +105,15 @@ class ParkrunAnalysis:
             athletes_file if athletes_file else storage_config.athletes_file
         )
 
+        self.yellow_tops_file = (
+            yellow_tops_file if yellow_tops_file else storage_config.yellow_tops_file
+        )
+
         self.results = self._load_results(parsing_config)
         self.events = self._load_events()
         self.countries = self._load_countries()
         self.athletes = self._load_athletes()
+        self.yellow_tops = self._load_yellow_tops()
 
         self.events = self._assign_australian_states(self.events, storage_config)
 
@@ -290,6 +299,35 @@ class ParkrunAnalysis:
 
         return df
 
+    def _load_yellow_tops(self) -> pd.DataFrame:
+        """Load yellow top sightings.
+
+        The JSON structure maps locations to lists of club members.
+
+        Returns:
+            df (pd.DataFrame): One row per member/location combination.
+        """
+        data = self._load_json(self.yellow_tops_file)
+
+        rows = [
+            {
+                Columns.YELLOW_TOP_LOCATION: location,
+                Columns.YELLOW_TOP_ATHLETE: athlete,
+            }
+            for location, athletes in data.items()
+            for athlete in athletes
+        ]
+
+        df = pd.DataFrame(
+            rows,
+            columns=[
+                Columns.YELLOW_TOP_LOCATION,
+                Columns.YELLOW_TOP_ATHLETE,
+            ],
+        )
+
+        return df.drop_duplicates().reset_index(drop=True)
+
     def _build_dataframe(self):
         df = self.results.copy()
 
@@ -316,6 +354,64 @@ class ParkrunAnalysis:
 
     def get_events(self):
         return self.events.copy()
+
+    def get_yellow_tops(self) -> pd.DataFrame:
+        """Return all yellow top sightings."""
+        return self.yellow_tops.copy()
+
+    def get_yellow_top_locations(self) -> list[str]:
+        """Return unique locations where club members have worn yellow tops."""
+        return sorted(
+            self.yellow_tops[Columns.YELLOW_TOP_LOCATION].dropna().unique().tolist()
+        )
+
+    def get_yellow_top_athletes(self) -> list[str]:
+        """Return unique club members who have worn yellow tops."""
+        return sorted(
+            self.yellow_tops[Columns.YELLOW_TOP_ATHLETE].dropna().unique().tolist()
+        )
+
+    def get_yellow_top_athletes_by_location(self, location: str) -> list[str]:
+        """Return club members who have worn yellow tops at a location."""
+        result = self.yellow_tops[
+            self.yellow_tops[Columns.YELLOW_TOP_LOCATION] == location
+        ]
+
+        return sorted(result[Columns.YELLOW_TOP_ATHLETE].dropna().unique().tolist())
+
+    def get_yellow_top_locations_by_athlete(self, athlete: str) -> list[str]:
+        """Return locations where an athlete has worn a yellow top."""
+        result = self.yellow_tops[
+            self.yellow_tops[Columns.YELLOW_TOP_ATHLETE] == athlete
+        ]
+
+        return sorted(result[Columns.YELLOW_TOP_LOCATION].dropna().unique().tolist())
+
+    def get_yellow_top_location_counts(self) -> pd.DataFrame:
+        """Return the number of club members wearing yellow tops at each location."""
+        return (
+            self.yellow_tops.groupby(Columns.YELLOW_TOP_LOCATION)
+            .size()
+            .reset_index(name="athlete_count")
+            .sort_values(
+                "athlete_count",
+                ascending=False,
+            )
+            .reset_index(drop=True)
+        )
+
+    def get_yellow_top_athlete_counts(self) -> pd.DataFrame:
+        """Return the number of locations visited by each athlete."""
+        return (
+            self.yellow_tops.groupby(Columns.YELLOW_TOP_ATHLETE)
+            .size()
+            .reset_index(name="location_count")
+            .sort_values(
+                "location_count",
+                ascending=False,
+            )
+            .reset_index(drop=True)
+        )
 
 
 # General Filter Functions

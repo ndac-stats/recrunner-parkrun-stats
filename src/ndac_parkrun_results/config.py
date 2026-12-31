@@ -39,6 +39,7 @@ class StorageConfig:
     results_file: Path = WEBSITE_DATA_DIR / "results.json"
     events_file: Path = WEBSITE_DATA_DIR / "events.json"
     events_override_file: Path = WEBSITE_DATA_DIR / "events-override.json"
+    yellow_tops_file: Path = WEBSITE_DATA_DIR / "yellow-tops.json"
     australian_states_file: Path = (
         PYTHON_DATA_DIR / "australian_states" / "STE_2026_AUST_GDA2020.shp"
     )

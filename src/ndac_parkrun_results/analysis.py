@@ -186,7 +186,13 @@ class ParkrunAnalysis:
         return df
 
     def _load_countries(self):
-        data = self._load_json(self.events_file)
+        standard_data = self._load_json(self.events_file)
+        override_data = self._load_json(self.events_override_file)
+
+        data = standard_data.copy()
+
+        for country_code, country_data in override_data["countries"].items():
+            data["countries"][country_code] = country_data
 
         rows = []
 

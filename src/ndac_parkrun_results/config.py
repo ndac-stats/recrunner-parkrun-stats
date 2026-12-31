@@ -50,6 +50,7 @@ class StorageConfig:
     wilson_index_event_file: Path = STATS_DIR / "wilson_index_event.json"
     p_index_file: Path = STATS_DIR / "p_index.json"
     attendance_streak_file: Path = STATS_DIR / "attendance_streak.json"
+    event_distances_file: Path = STATS_DIR / "event_distances.json"
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,7 @@ class AnalysisConfig:
     milestones: list[int] = field(
         default_factory=lambda: [25] + [milestone for milestone in range(50, 1000, 50)]
     )
+    home_location: tuple[float, float] = -34.77507868373446, 138.6388169905678
 
 
 @dataclass(frozen=True)

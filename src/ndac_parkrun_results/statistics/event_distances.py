@@ -13,7 +13,7 @@ from . import (
     Countries,
     ParkrunAnalysis,
 )
-from .output import print_header, print_sub_header
+from .output import print_header, print_sub_header, print_horizontal_rule
 
 
 def normalise_location(location: str) -> str:
@@ -160,10 +160,10 @@ def display_event(
 ) -> None:
     """Display an individual event."""
 
-    print(f"\n  {title}")
+    print_sub_header(title)
 
     if event is None:
-        print("    No eligible events found.")
+        print("No eligible events found.")
         return
 
     print(f"    Event:       {event[Columns.EVENT]}")
@@ -171,6 +171,7 @@ def display_event(
     print(f"    Distance:    {event['distance_km']:,.2f} km")
     print(f"    Latitude:    {event[Columns.LATITUDE]:.5f}")
     print(f"    Longitude:   {event[Columns.LONGITUDE]:.5f}")
+    print()
 
 
 # def save_event_distances(
@@ -291,6 +292,7 @@ if __name__ == "__main__":
             f"Uncompleted events: "
             f"{(~events['completed']).sum()}"
         )
+        print_horizontal_rule()
 
         for (
             title,

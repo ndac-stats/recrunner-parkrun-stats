@@ -1,137 +1,200 @@
 """Calculate the stats about distances of events, including NENDY, FENDY and furthest completed"""
 
-from datetime import date
-
 import pandas as pd
 from loguru import logger
 
 from . import (
     Columns,
+    AnalysisConfig,
     ParsingConfig,
     StorageConfig,
     haversine_distance,
     write_json_atomic,
+    Countries,
+    ParkrunAnalysis,
 )
 from .output import print_header, print_sub_header
 
 
-def get_completed_parkruns(
-    df: pd.DataFrame,
-    home_location: tuple[float, float],
-) -> pd.DataFrame:
+def normalise_location(location: str) -> str:
+    """Normalise location strings for matching."""
+
+    return " ".join(str(location).casefold().split())
+
+
+def calculate_event_distances(analysis: ParkrunAnalysis, analysis_config: AnalysisConfig) -> pd.DataFrame:
     """
-    Return unique completed parkruns sorted by distance from home.
+    Calculate distances and completion status for every parkrun event.
 
     Args:
-        df (pd.DataFrame): DataFrame of parkrun results.
-        home_location (tuple[float, float]): Latitude and longitude of home location.
+        analysis (ParkrunAnalysis): An instance of the parkrun analysis module.
+        analysis_config (AnalysisConfig): analysis configuration.
 
     Returns:
-        breakdown (pd.DataFrame) DataFrame containing one row per completed parkrun,
-        sorted by distance from home.
+        events (pd.DataFrame): parkrun events irrespective of completion by club, with distances from the track in km.
     """
 
-    home_lat, home_lon = home_location
+    events = analysis.get_events()
+    # remove junior parkruns since `ParkrunAnalysis.get_events` doesn't do this for us
+    events = events[events["series_id"]!=2]
 
-    if df.empty:
-        return pd.DataFrame()
-
-    # Group results by event to get unique completed parkruns.
-    completed = (
-        df.groupby(Columns.EVENT_ID)
-        .agg(
-            event=(Columns.EVENT, "first"),
-            event_long_name=(Columns.EVENT_LONG_NAME, "first"),
-            event_location=(Columns.EVENT_LOCATION, "first"),
-            country=(Columns.COUNTRY, "first"),
-            state=(Columns.STATE, "first"),
-            latitude=(Columns.LATITUDE, "first"),
-            longitude=(Columns.LONGITUDE, "first"),
-            times_completed=(Columns.RUN_DATE, "count"),
-            first_visit=(Columns.RUN_DATE, "min"),
-            last_visit=(Columns.RUN_DATE, "max"),
-        )
-        .reset_index()
+    # Add country information.
+    events = events.merge(
+        analysis.countries[
+            [Columns.COUNTRY_CODE, Columns.COUNTRY]
+        ],
+        on=Columns.COUNTRY_CODE,
+        how="left",
+        validate="many_to_one",
     )
 
-    # Calculate distance from home.
-    completed["distance_km"] = completed.apply(
-    lambda row: haversine_distance(
-        home_lat,
-        home_lon,
-        row[Columns.LATITUDE],
-        row[Columns.LONGITUDE],
-    ),
-    axis=1,
-)
+    # Identify events completed by at least one club member.
+    results = analysis.get_dataframe()
 
-    # Sort furthest to nearest.
-    completed = completed.sort_values(
-        "distance_km",
-        ascending=False,
-    ).reset_index(drop=True)
-
-    # Add a distance rank.
-    completed.insert(
-        0,
-        "rank",
-        range(1, len(completed) + 1),
+    completed_event_ids = set(
+        results[Columns.EVENT_ID].dropna().astype(int)
     )
 
-    return completed
+    events["completed"] = (
+        events[Columns.EVENT_ID].isin(completed_event_ids)
+    )
 
+    # Load yellow top locations.
+    yellow_tops = analysis.get_yellow_tops()
 
-def _print_furthest_parkrun(breakdown: pd.DataFrame) -> None:
-    """Print further parkruns visited from home location.
-
-    Args:
-        breakdown (pd.DataFrame): The output of `get_completed_parkruns()`.
-    """
-
-    if breakdown.empty:
-        return
-
-    display_cols = ["rank", "event", "country", "distance_km"]
-    print(breakdown[display_cols].head(10).to_string(index=False))
-
-
-def print_event_distances(furthest_parkruns_df: pd.DataFrame) -> None:
-    """Print all distance related stats
-
-    Args:
-        furthest_parkruns_df (pd.DataFrame): The output of `get_completed_parkruns()`.
-    """
-    print_header("Event Distance-Related Statistics")
-
-    print_sub_header("Furthest parkruns Attended")
-    _print_furthest_parkrun(furthest_parkruns_df)
-    print()
-
-
-def save_event_distances(
-    furthest_parkruns_df: pd.DataFrame,
-    parsing: ParsingConfig,
-    storage: StorageConfig
-) -> None:
-    """
-    Save event distance results to a JSON file.
-
-    Args:
-        furthest_parkruns_df (pd.DataFrame): DataFrame returned by `get_completed_runs`().
-        parsing: (ParsingConfig): parsing configuration.
-        storage (StorageConfig): storage configuration.
-    """
-    output = {
-        "furthest_parkruns": []
+    yellow_locations = {
+        normalise_location(location)
+        for location in yellow_tops[
+            Columns.YELLOW_TOP_LOCATION
+        ].dropna()
     }
 
-    # furthest parkruns
-    furthest_parkrun_cols = ["rank", "event", "country", "distance_km"]
-    output["furthest_parkruns"] = furthest_parkruns_df[furthest_parkrun_cols].to_dict(orient="records")
+    events["yellow_top"] = (
+        events[Columns.EVENT]
+        .fillna("")
+        .map(normalise_location)
+        .isin(yellow_locations)
+    )
 
-    write_json_atomic(output, storage.event_distances_file, storage)
+    # Calculate distances.
+    home_lat, home_lon = analysis_config.home_location
+    events["distance_km"] = events.apply(
+        lambda event: haversine_distance(
+            home_lat,
+            home_lon,
+            event[Columns.LATITUDE],
+            event[Columns.LONGITUDE],
+        ),
+        axis=1,
+    )
 
-    logger.success(f"Results saved to {storage.event_distances_file}")
+    return events
+
+
+def get_extreme_event(
+    events: pd.DataFrame,
+    furthest: bool = False
+) -> pd.Series | None:
+    """Find the nearest or furthest events."""
+
+    if events.empty:
+        return None
+
+    index = (
+        events["distance_km"].idxmax()
+        if furthest
+        else events["distance_km"].idxmin()
+    )
+
+    return events.loc[index]
+
+
+def calculate_statistic(
+    events: pd.DataFrame,
+    *,
+    completed: bool,
+    yellow_top: bool | None,
+    country: str | None,
+    furthest: bool,
+) -> pd.Series | None:
+    """Calculate one of the requested event statistics.
+
+    Args:
+        events: Complete event DataFrame.
+        completed: True for completed events, False for uncompleted.
+        yellow_top: True for yellow top locations.
+            None includes all locations.
+        country: Country name, or None for all countries except Australia.
+        furthest: True for furthest, False for nearest.
+    """
+
+    result = events[
+        events["completed"] == completed
+    ].copy()
+
+    # Optional yellow top restriction.
+    if yellow_top is not None:
+        result = result[
+            result["yellow_top"] == yellow_top
+        ]
+
+    # Optional country restriction.
+    if country is None:
+            result = result[
+                result[Columns.COUNTRY] != Countries.AUSTRALIA
+            ]
+    if country is not None:
+        result = result[
+            result[Columns.COUNTRY] == country
+        ]
+
+    return get_extreme_event(
+        result,
+        furthest=furthest,
+    )
+
+
+def display_event(
+    event: pd.Series | None,
+    title: str,
+) -> None:
+    """Display an individual event."""
+
+    print(f"\n  {title}")
+
+    if event is None:
+        print("    No eligible events found.")
+        return
+
+    print(f"    Event:       {event[Columns.EVENT]}")
+    print(f"    Country:     {event[Columns.COUNTRY]}")
+    print(f"    Distance:    {event['distance_km']:,.2f} km")
+    print(f"    Latitude:    {event[Columns.LATITUDE]:.5f}")
+    print(f"    Longitude:   {event[Columns.LONGITUDE]:.5f}")
+
+
+# def save_event_distances(
+#     furthest_parkruns_df: pd.DataFrame, parsing: ParsingConfig, storage: StorageConfig
+# ) -> None:
+#     """
+#     Save event distance results to a JSON file.
+
+#     Args:
+#         furthest_parkruns_df (pd.DataFrame): DataFrame returned by `get_completed_runs`().
+#         parsing: (ParsingConfig): parsing configuration.
+#         storage (StorageConfig): storage configuration.
+#     """
+#     output = {"furthest_parkruns": []}
+
+#     # furthest parkruns
+#     furthest_parkrun_cols = ["rank", "event", "country", "distance_km"]
+#     output["furthest_parkruns"] = furthest_parkruns_df[furthest_parkrun_cols].to_dict(
+#         orient="records"
+#     )
+
+#     write_json_atomic(output, storage.event_distances_file, storage)
+
+#     logger.success(f"Results saved to {storage.event_distances_file}")
 
 
 if __name__ == "__main__":
@@ -141,7 +204,9 @@ if __name__ == "__main__":
 
     from . import CONFIG, ParkrunAnalysis
 
-    parser = argparse.ArgumentParser(description="Find distance-related stats about events")
+    parser = argparse.ArgumentParser(
+        description="Find distance-related stats about events"
+    )
 
     parser.add_argument(
         "--json", action="store_true", help="Generate json output of event distances"
@@ -155,20 +220,95 @@ if __name__ == "__main__":
 
     analysis = ParkrunAnalysis(CONFIG)
 
-    df = analysis.get_dataframe()
+    events = calculate_event_distances(analysis, CONFIG.analysis)
 
-    # Average location
-    furthest_parkruns = get_completed_parkruns(
-        df,
-        CONFIG.analysis.home_location
-    )
+    statistics = [
+        # events not done yet (N/FENDY)
+        (
+            "Nearest event not done yet in a yellow top, within Australia",
+            False, False, Countries.AUSTRALIA, False,
+        ),
+        (
+            "Furthest event not done yet in a yellow top, within Australia",
+            False, False, Countries.AUSTRALIA, True,
+        ),
+        (
+            "Nearest event not done yet in a yellow top, outside of Australia",
+            False, False, None, False,
+        ),
+        (
+            "Furthest event not done yet in a yellow top, outside of Australia",
+            False, False, None, True,
+        ),
+        (
+            "Nearest event not done yet, irrespective of yellow top, within Australia",
+            False, None, Countries.AUSTRALIA, False,
+        ),
+        (
+            "Furthest event not done yet, irrespective of yellow top, within Australia",
+            False, None, Countries.AUSTRALIA, True,
+        ),
+        (
+            "Nearest event not done yet, irrespective of yellow top, outside of Australia",
+            False, None, None, False,
+        ),
+        (
+            "Furthest event not done yet, irrespective of yellow top, outside of Australia",
+            False, None, None, True,
+        ),
+        # furthest events done
+        (
+            "Furthest event done in a yellow top, within Australia",
+            True, True, Countries.AUSTRALIA, True,
+        ),
+        (
+            "Furthest event done in a yellow top, outside of Australia",
+            True, True, None, True,
+        ),
+        (
+            "Furthest event done, irrespective of yellow top, within Australia",
+            True, True, Countries.AUSTRALIA, True,
+        ),
+        (
+            "Furthest event done, irrespective of yellow top, outside of Australia",
+            True, None, None, True,
+        ),
+    ]
 
     # Display results
     if not args.text and not args.json:
         logger.warning("--text and --json not specified, no actions taken. Exiting...")
 
     if args.text:
-        print_event_distances(furthest_parkruns)
+        print_header("Event Distance-Related Statistics")
 
-    if args.json:
-        save_event_distances(furthest_parkruns, CONFIG.parsing, CONFIG.storage)
+        print(
+            f"Completed events: "
+            f"{events['completed'].sum()}"
+        )
+
+        print(
+            f"Uncompleted events: "
+            f"{(~events['completed']).sum()}"
+        )
+
+        for (
+            title,
+            completed,
+            yellow_top,
+            country,
+            furthest,
+        ) in statistics:
+
+            event = calculate_statistic(
+                events,
+                completed=completed,
+                yellow_top=yellow_top,
+                country=country,
+                furthest=furthest,
+            )
+
+            display_event(event, title)
+
+    # if args.json:
+    #     save_event_distances(furthest_parkruns, CONFIG.parsing, CONFIG.storage)

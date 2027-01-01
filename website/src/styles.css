@@ -14,6 +14,7 @@
 @import "styles/average-finisher.css";
 @import "styles/yellow-tops.css";
 @import "styles/event-distances.css";
+@import "styles/map.css";
 
 :root {
     font-family: 'DM Sans', sans-serif;

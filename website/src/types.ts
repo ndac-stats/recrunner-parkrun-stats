@@ -29,3 +29,16 @@ export interface Milestone {
   athleteId?: string;
   value: number;
 }
+
+export interface EventFeature {
+  id: number;
+  geometry: {
+    coordinates: [number, number];
+  };
+  properties: {
+    eventname: string;
+    EventLongName: string;
+    EventShortName: string;
+    countrycode: number;
+  };
+}

@@ -26,6 +26,7 @@ export default function SiteLayout() {
     { to: '/stats/attendance-streak', label: 'Attendance Streak' },
     { to: '/stats/average-finisher', label: 'Average Finisher' },
     { to: '/stats/average-location', label: 'Average Location' },
+    { to: '/stats/event-distances', label: 'Event Distances' },
     { to: '/stats/p-index', label: 'P Index' },
     { to: '/stats/wilson-index-events', label: 'Wilson Index (Events)' },
   ];

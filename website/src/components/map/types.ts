@@ -25,7 +25,7 @@ export interface MapSettings {
 export interface EventFeature {
     id: number;
     geometry: {
-        type: "Point";
+        type: string;
         coordinates: [number, number];
     };
     properties: {

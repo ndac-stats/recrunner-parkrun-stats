@@ -13,6 +13,7 @@
 @import "styles/attendance-streak.css";
 @import "styles/average-finisher.css";
 @import "styles/yellow-tops.css";
+@import "styles/event-distances.css";
 
 :root {
     font-family: 'DM Sans', sans-serif;

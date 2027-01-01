@@ -106,6 +106,7 @@ class Countries(StrEnum):
     CANADA = auto()
     DENMARK = auto()
     FINLAND = auto()
+    FRANCE = auto()
     GERMANY = auto()
     IRELAND = auto()
     ITALY = auto()
@@ -116,6 +117,7 @@ class Countries(StrEnum):
     NEW_ZEALAND = auto()
     NORWAY = auto()
     POLAND = auto()
+    RUSSIA = auto()
     SINGAPORE = auto()
     SOUTH_AFRICA = auto()
     SWEDEN = auto()
@@ -130,6 +132,7 @@ COUNTRY_CODES = {
     14: Countries.CANADA,
     23: Countries.DENMARK,
     30: Countries.FINLAND,
+    31: Countries.FRANCE,
     32: Countries.GERMANY,
     42: Countries.IRELAND,
     44: Countries.ITALY,
@@ -140,6 +143,7 @@ COUNTRY_CODES = {
     65: Countries.NEW_ZEALAND,
     67: Countries.NORWAY,
     74: Countries.POLAND,
+    79: Countries.RUSSIA,
     82: Countries.SINGAPORE,
     85: Countries.SOUTH_AFRICA,
     88: Countries.SWEDEN,

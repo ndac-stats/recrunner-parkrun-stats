@@ -714,8 +714,8 @@
     {
       "parkrun_id": "2391518",
       "first_name": "Michelle",
-      "last_name": "Debrenne",
-      "display_name": "Michelle Debrenne",
+      "last_name": "DeBrenne",
+      "display_name": "Michelle DeBrenne",
       "gender": "Female",
       "parkrun_join_date": "2016-04-16",
       "active": true
@@ -911,9 +911,9 @@
     },
     {
       "parkrun_id": "3875102",
-      "first_name": "Sami",
+      "first_name": "Samii",
       "last_name": "Chan",
-      "display_name": "Sami Chan",
+      "display_name": "Samii Chan",
       "gender": "Male",
       "parkrun_join_date": "2017-09-23",
       "active": true

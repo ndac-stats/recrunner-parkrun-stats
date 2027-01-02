@@ -52,6 +52,7 @@ class StorageConfig:
     p_index_file: Path = STATS_DIR / "p_index.json"
     attendance_streak_file: Path = STATS_DIR / "attendance_streak.json"
     event_distances_file: Path = STATS_DIR / "event_distances.json"
+    group_runs_file: Path = STATS_DIR / "group_runs.json"
 
 
 @dataclass(frozen=True)

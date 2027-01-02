@@ -4,7 +4,7 @@ from itertools import combinations
 
 import pandas as pd
 
-from . import Columns, CONFIG, ParkrunAnalysis, ParsingConfig, StorageConfig
+from . import Columns, CONFIG, ParkrunAnalysis, ParsingConfig, StorageConfig, write_json_atomic
 from .output import print_header, print_sub_header
 
 
@@ -383,10 +383,10 @@ def print_group_runs(attendance: AttendanceAnalysis, top_n: int) -> None:
     print(shared.head(top_n).to_string(index=False))
     print()
 
-    run_min = 200
-    print_sub_header(f"One Shared Attendance Pairs Where Both Athletes Have Completed {run_min} runs")
+    min_run = 200
+    print_sub_header(f"One Shared Attendance Pairs Where Both Athletes Have Completed {min_run} runs")
     shared = attendance.get_shared_attendance(exclude_couples=False)
-    shared = shared[(shared["shared_runs"] == 1) & (shared["runs_a"] > run_min) & (shared["runs_b"] > run_min)]
+    shared = shared[(shared["shared_runs"] == 1) & (shared["runs_a"] > min_run) & (shared["runs_b"] > min_run)]
     print(shared[["athlete_a", "runs_a", "athlete_b", "runs_b"]].to_string(index=False))
     print()
 
@@ -416,7 +416,51 @@ def save_group_runs(
         parsing: (ParsingConfig): parsing configuration.
         storage (StorageConfig): storage configuration.
     """
-    pass
+    shared_incl_couples = attendance.get_shared_attendance(exclude_couples=False)
+    shared_excl_couples = attendance.get_shared_attendance(exclude_couples=True)
+
+    min_run = 200
+    one_common_run = attendance.get_shared_attendance(exclude_couples=False)
+    one_common_run = one_common_run[(one_common_run["shared_runs"] == 1) & (one_common_run["runs_a"] > min_run) & (one_common_run["runs_b"] > min_run)]
+    one_common_run = one_common_run[["athlete_a", "runs_a", "athlete_b", "runs_b"]]
+
+    consecutive_incl_couples = attendance.get_consecutive_shared_attendance(exclude_couples=False)    
+    consecutive_excl_couples = attendance.get_consecutive_shared_attendance(exclude_couples=True)    
+    for consecutive in [consecutive_incl_couples, consecutive_excl_couples]:
+        consecutive["streak_start"] = consecutive["streak_start"].dt.strftime(
+            parsing.date_format
+        )
+        consecutive["streak_end"] = consecutive["streak_end"].dt.strftime(
+            parsing.date_format
+        )
+
+    connected = attendance.get_most_connected_members()
+
+    output = {}
+
+    dfs = {
+        "shared_including_couples": shared_incl_couples,
+        "shared_excluding_couples": shared_excl_couples,
+        "consecutive_including_couples": consecutive_incl_couples,
+        "consecutive_excluding_couples": consecutive_excl_couples,
+        "connected": connected,
+    }
+
+    for df_name, df in dfs.items():
+        output[df_name] = df.head(10).to_dict(orient="records")
+
+    output["one_common_run"] = {
+        "min_run": min_run,
+        "one_common_run": one_common_run.head(10).to_dict(orient="records")
+    }
+
+    write_json_atomic(
+        output,
+        storage.group_runs_file,
+        storage,
+    )
+
+    logger.success(f"JSON report saved to: {storage.group_runs_file}")
 
 if __name__ == "__main__":
     import argparse

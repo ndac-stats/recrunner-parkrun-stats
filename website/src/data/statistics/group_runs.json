@@ -1,0 +1,587 @@
+{
+    "shared_including_couples": [
+        {
+            "athlete_a_id": "3559336",
+            "athlete_a": "Denise Visciglio",
+            "athlete_b_id": "3559361",
+            "athlete_b": "David Visciglio",
+            "shared_runs": 341,
+            "runs_a": 415,
+            "runs_b": 370,
+            "pct_a": 82.16867469879519,
+            "pct_b": 92.16216216216216,
+            "jaccard": 76.8018018018018
+        },
+        {
+            "athlete_a_id": "3572568",
+            "athlete_a": "Carol Fallon",
+            "athlete_b_id": "3572569",
+            "athlete_b": "Dave Fallon",
+            "shared_runs": 324,
+            "runs_a": 357,
+            "runs_b": 337,
+            "pct_a": 90.75630252100841,
+            "pct_b": 96.14243323442136,
+            "jaccard": 87.56756756756756
+        },
+        {
+            "athlete_a_id": "3559336",
+            "athlete_a": "Denise Visciglio",
+            "athlete_b_id": "3669543",
+            "athlete_b": "Lyn Chan",
+            "shared_runs": 257,
+            "runs_a": 415,
+            "runs_b": 383,
+            "pct_a": 61.9277108433735,
+            "pct_b": 67.1018276762402,
+            "jaccard": 47.504621072088725
+        },
+        {
+            "athlete_a_id": "3866683",
+            "athlete_a": "Trevor Fitzgerald",
+            "athlete_b_id": "3893426",
+            "athlete_b": "Patrice Thorpe",
+            "shared_runs": 246,
+            "runs_a": 383,
+            "runs_b": 262,
+            "pct_a": 64.22976501305483,
+            "pct_b": 93.89312977099236,
+            "jaccard": 61.65413533834587
+        },
+        {
+            "athlete_a_id": "3559361",
+            "athlete_a": "David Visciglio",
+            "athlete_b_id": "3669543",
+            "athlete_b": "Lyn Chan",
+            "shared_runs": 217,
+            "runs_a": 370,
+            "runs_b": 383,
+            "pct_a": 58.648648648648646,
+            "pct_b": 56.65796344647519,
+            "jaccard": 40.485074626865675
+        },
+        {
+            "athlete_a_id": "4135036",
+            "athlete_a": "Ruth Denton",
+            "athlete_b_id": "4144455",
+            "athlete_b": "Laura Price",
+            "shared_runs": 210,
+            "runs_a": 325,
+            "runs_b": 323,
+            "pct_a": 64.61538461538461,
+            "pct_b": 65.015479876161,
+            "jaccard": 47.945205479452056
+        },
+        {
+            "athlete_a_id": "2391518",
+            "athlete_a": "Michelle DeBrenne",
+            "athlete_b_id": "2610019",
+            "athlete_b": "Jacko Jackman",
+            "shared_runs": 206,
+            "runs_a": 391,
+            "runs_b": 220,
+            "pct_a": 52.68542199488491,
+            "pct_b": 93.63636363636364,
+            "jaccard": 50.864197530864196
+        },
+        {
+            "athlete_a_id": "3823761",
+            "athlete_a": "Chris Drakard",
+            "athlete_b_id": "6459961",
+            "athlete_b": "Tomas Drakard",
+            "shared_runs": 198,
+            "runs_a": 309,
+            "runs_b": 206,
+            "pct_a": 64.07766990291262,
+            "pct_b": 96.11650485436893,
+            "jaccard": 62.46056782334385
+        },
+        {
+            "athlete_a_id": "3669543",
+            "athlete_a": "Lyn Chan",
+            "athlete_b_id": "3875102",
+            "athlete_b": "Samii Chan",
+            "shared_runs": 194,
+            "runs_a": 383,
+            "runs_b": 223,
+            "pct_a": 50.652741514360315,
+            "pct_b": 86.99551569506727,
+            "jaccard": 47.0873786407767
+        },
+        {
+            "athlete_a_id": "3560827",
+            "athlete_a": "Toby Griffiths",
+            "athlete_b_id": "3615357",
+            "athlete_b": "Matthew Skeen",
+            "shared_runs": 190,
+            "runs_a": 377,
+            "runs_b": 338,
+            "pct_a": 50.39787798408488,
+            "pct_b": 56.21301775147929,
+            "jaccard": 36.19047619047619
+        }
+    ],
+    "shared_excluding_couples": [
+        {
+            "athlete_a_id": "3559336",
+            "athlete_a": "Denise Visciglio",
+            "athlete_b_id": "3669543",
+            "athlete_b": "Lyn Chan",
+            "shared_runs": 257,
+            "runs_a": 415,
+            "runs_b": 383,
+            "pct_a": 61.9277108433735,
+            "pct_b": 67.1018276762402,
+            "jaccard": 47.504621072088725
+        },
+        {
+            "athlete_a_id": "3559361",
+            "athlete_a": "David Visciglio",
+            "athlete_b_id": "3669543",
+            "athlete_b": "Lyn Chan",
+            "shared_runs": 217,
+            "runs_a": 370,
+            "runs_b": 383,
+            "pct_a": 58.648648648648646,
+            "pct_b": 56.65796344647519,
+            "jaccard": 40.485074626865675
+        },
+        {
+            "athlete_a_id": "4135036",
+            "athlete_a": "Ruth Denton",
+            "athlete_b_id": "4144455",
+            "athlete_b": "Laura Price",
+            "shared_runs": 210,
+            "runs_a": 325,
+            "runs_b": 323,
+            "pct_a": 64.61538461538461,
+            "pct_b": 65.015479876161,
+            "jaccard": 47.945205479452056
+        },
+        {
+            "athlete_a_id": "3560827",
+            "athlete_a": "Toby Griffiths",
+            "athlete_b_id": "3615357",
+            "athlete_b": "Matthew Skeen",
+            "shared_runs": 190,
+            "runs_a": 377,
+            "runs_b": 338,
+            "pct_a": 50.39787798408488,
+            "pct_b": 56.21301775147929,
+            "jaccard": 36.19047619047619
+        },
+        {
+            "athlete_a_id": "3560827",
+            "athlete_a": "Toby Griffiths",
+            "athlete_b_id": "5562541",
+            "athlete_b": "Renee Olds",
+            "shared_runs": 184,
+            "runs_a": 377,
+            "runs_b": 294,
+            "pct_a": 48.80636604774536,
+            "pct_b": 62.585034013605444,
+            "jaccard": 37.782340862423
+        },
+        {
+            "athlete_a_id": "3572568",
+            "athlete_a": "Carol Fallon",
+            "athlete_b_id": "4363179",
+            "athlete_b": "Christine Love",
+            "shared_runs": 182,
+            "runs_a": 357,
+            "runs_b": 296,
+            "pct_a": 50.98039215686274,
+            "pct_b": 61.486486486486484,
+            "jaccard": 38.6411889596603
+        },
+        {
+            "athlete_a_id": "4144470",
+            "athlete_a": "Sian Bisschop",
+            "athlete_b_id": "6059474",
+            "athlete_b": "Carol Fidge",
+            "shared_runs": 178,
+            "runs_a": 288,
+            "runs_b": 249,
+            "pct_a": 61.80555555555556,
+            "pct_b": 71.4859437751004,
+            "jaccard": 49.58217270194986
+        },
+        {
+            "athlete_a_id": "3572568",
+            "athlete_a": "Carol Fallon",
+            "athlete_b_id": "4452757",
+            "athlete_b": "Stuart Nunn",
+            "shared_runs": 170,
+            "runs_a": 357,
+            "runs_b": 275,
+            "pct_a": 47.61904761904762,
+            "pct_b": 61.81818181818182,
+            "jaccard": 36.7965367965368
+        },
+        {
+            "athlete_a_id": "3572569",
+            "athlete_a": "Dave Fallon",
+            "athlete_b_id": "4363179",
+            "athlete_b": "Christine Love",
+            "shared_runs": 169,
+            "runs_a": 337,
+            "runs_b": 296,
+            "pct_a": 50.14836795252226,
+            "pct_b": 57.0945945945946,
+            "jaccard": 36.422413793103445
+        },
+        {
+            "athlete_a_id": "3572569",
+            "athlete_a": "Dave Fallon",
+            "athlete_b_id": "4452757",
+            "athlete_b": "Stuart Nunn",
+            "shared_runs": 164,
+            "runs_a": 337,
+            "runs_b": 275,
+            "pct_a": 48.6646884272997,
+            "pct_b": 59.63636363636363,
+            "jaccard": 36.607142857142854
+        }
+    ],
+    "consecutive_including_couples": [
+        {
+            "athlete_a_id": "3572568",
+            "athlete_a": "Carol Fallon",
+            "athlete_b_id": "3572569",
+            "athlete_b": "Dave Fallon",
+            "shared_runs": 324,
+            "longest_streak": 50,
+            "streak_start": "19/11/2022",
+            "streak_end": "28/10/2023"
+        },
+        {
+            "athlete_a_id": "7989897",
+            "athlete_a": "Matthew Taylor",
+            "athlete_b_id": "8823337",
+            "athlete_b": "Sarah Taylor",
+            "shared_runs": 102,
+            "longest_streak": 26,
+            "streak_start": "05/07/2025",
+            "streak_end": "27/12/2025"
+        },
+        {
+            "athlete_a_id": "8701505",
+            "athlete_a": "Owen Taylor",
+            "athlete_b_id": "8823337",
+            "athlete_b": "Sarah Taylor",
+            "shared_runs": 95,
+            "longest_streak": 21,
+            "streak_start": "14/06/2025",
+            "streak_end": "01/11/2025"
+        },
+        {
+            "athlete_a_id": "7989897",
+            "athlete_a": "Matthew Taylor",
+            "athlete_b_id": "8701505",
+            "athlete_b": "Owen Taylor",
+            "shared_runs": 110,
+            "longest_streak": 18,
+            "streak_start": "05/07/2025",
+            "streak_end": "01/11/2025"
+        },
+        {
+            "athlete_a_id": "3823761",
+            "athlete_a": "Chris Drakard",
+            "athlete_b_id": "6459961",
+            "athlete_b": "Tomas Drakard",
+            "shared_runs": 198,
+            "longest_streak": 17,
+            "streak_start": "06/06/2026",
+            "streak_end": "26/09/2026"
+        },
+        {
+            "athlete_a_id": "3559336",
+            "athlete_a": "Denise Visciglio",
+            "athlete_b_id": "3559361",
+            "athlete_b": "David Visciglio",
+            "shared_runs": 341,
+            "longest_streak": 16,
+            "streak_start": "05/01/2019",
+            "streak_end": "20/04/2019"
+        },
+        {
+            "athlete_a_id": "3866683",
+            "athlete_a": "Trevor Fitzgerald",
+            "athlete_b_id": "3893426",
+            "athlete_b": "Patrice Thorpe",
+            "shared_runs": 246,
+            "longest_streak": 16,
+            "streak_start": "06/06/2026",
+            "streak_end": "19/09/2026"
+        },
+        {
+            "athlete_a_id": "4135036",
+            "athlete_a": "Ruth Denton",
+            "athlete_b_id": "4144455",
+            "athlete_b": "Laura Price",
+            "shared_runs": 210,
+            "longest_streak": 16,
+            "streak_start": "18/03/2023",
+            "streak_end": "01/07/2023"
+        },
+        {
+            "athlete_a_id": "2182204",
+            "athlete_a": "Kellie Grady",
+            "athlete_b_id": "3653770",
+            "athlete_b": "Wayne Grady",
+            "shared_runs": 145,
+            "longest_streak": 14,
+            "streak_start": "01/09/2018",
+            "streak_end": "01/12/2018"
+        },
+        {
+            "athlete_a_id": "8201695",
+            "athlete_a": "Carole Walker",
+            "athlete_b_id": "8802420",
+            "athlete_b": "John Walker",
+            "shared_runs": 132,
+            "longest_streak": 14,
+            "streak_start": "02/09/2023",
+            "streak_end": "02/12/2023"
+        }
+    ],
+    "consecutive_excluding_couples": [
+        {
+            "athlete_a_id": "4135036",
+            "athlete_a": "Ruth Denton",
+            "athlete_b_id": "4144455",
+            "athlete_b": "Laura Price",
+            "shared_runs": 210,
+            "longest_streak": 16,
+            "streak_start": "18/03/2023",
+            "streak_end": "01/07/2023"
+        },
+        {
+            "athlete_a_id": "3572568",
+            "athlete_a": "Carol Fallon",
+            "athlete_b_id": "4363179",
+            "athlete_b": "Christine Love",
+            "shared_runs": 182,
+            "longest_streak": 13,
+            "streak_start": "01/02/2025",
+            "streak_end": "26/04/2025"
+        },
+        {
+            "athlete_a_id": "3572569",
+            "athlete_a": "Dave Fallon",
+            "athlete_b_id": "4363179",
+            "athlete_b": "Christine Love",
+            "shared_runs": 169,
+            "longest_streak": 13,
+            "streak_start": "01/02/2025",
+            "streak_end": "26/04/2025"
+        },
+        {
+            "athlete_a_id": "3823761",
+            "athlete_a": "Chris Drakard",
+            "athlete_b_id": "6059474",
+            "athlete_b": "Carol Fidge",
+            "shared_runs": 61,
+            "longest_streak": 12,
+            "streak_start": "23/01/2021",
+            "streak_end": "10/04/2021"
+        },
+        {
+            "athlete_a_id": "3559336",
+            "athlete_a": "Denise Visciglio",
+            "athlete_b_id": "3669543",
+            "athlete_b": "Lyn Chan",
+            "shared_runs": 257,
+            "longest_streak": 11,
+            "streak_start": "19/01/2019",
+            "streak_end": "30/03/2019"
+        },
+        {
+            "athlete_a_id": "3559361",
+            "athlete_a": "David Visciglio",
+            "athlete_b_id": "3669543",
+            "athlete_b": "Lyn Chan",
+            "shared_runs": 217,
+            "longest_streak": 11,
+            "streak_start": "19/01/2019",
+            "streak_end": "30/03/2019"
+        },
+        {
+            "athlete_a_id": "2703596",
+            "athlete_a": "Chris Hartwig",
+            "athlete_b_id": "3572568",
+            "athlete_b": "Carol Fallon",
+            "shared_runs": 154,
+            "longest_streak": 11,
+            "streak_start": "25/02/2023",
+            "streak_end": "06/05/2023"
+        },
+        {
+            "athlete_a_id": "2703596",
+            "athlete_a": "Chris Hartwig",
+            "athlete_b_id": "3572569",
+            "athlete_b": "Dave Fallon",
+            "shared_runs": 148,
+            "longest_streak": 11,
+            "streak_start": "25/02/2023",
+            "streak_end": "06/05/2023"
+        },
+        {
+            "athlete_a_id": "4452757",
+            "athlete_a": "Stuart Nunn",
+            "athlete_b_id": "7581821",
+            "athlete_b": "Luke Jansons",
+            "shared_runs": 98,
+            "longest_streak": 11,
+            "streak_start": "18/07/2026",
+            "streak_end": "26/09/2026"
+        },
+        {
+            "athlete_a_id": "3572568",
+            "athlete_a": "Carol Fallon",
+            "athlete_b_id": "7989897",
+            "athlete_b": "Matthew Taylor",
+            "shared_runs": 90,
+            "longest_streak": 11,
+            "streak_start": "23/08/2025",
+            "streak_end": "01/11/2025"
+        }
+    ],
+    "connected": [
+        {
+            "athlete_id": "7073810",
+            "athlete": "Kat Hill",
+            "total_runs": 237,
+            "connected_members": 136,
+            "connection_strength": 2363
+        },
+        {
+            "athlete_id": "3572569",
+            "athlete": "Dave Fallon",
+            "total_runs": 337,
+            "connected_members": 135,
+            "connection_strength": 4775
+        },
+        {
+            "athlete_id": "3866683",
+            "athlete": "Trevor Fitzgerald",
+            "total_runs": 383,
+            "connected_members": 135,
+            "connection_strength": 3720
+        },
+        {
+            "athlete_id": "606397",
+            "athlete": "Bel Nielsen",
+            "total_runs": 298,
+            "connected_members": 135,
+            "connection_strength": 3205
+        },
+        {
+            "athlete_id": "4363179",
+            "athlete": "Christine Love",
+            "total_runs": 296,
+            "connected_members": 134,
+            "connection_strength": 3921
+        },
+        {
+            "athlete_id": "7989897",
+            "athlete": "Matthew Taylor",
+            "total_runs": 201,
+            "connected_members": 134,
+            "connection_strength": 3490
+        },
+        {
+            "athlete_id": "5735302",
+            "athlete": "Katrina Long",
+            "total_runs": 235,
+            "connected_members": 134,
+            "connection_strength": 2327
+        },
+        {
+            "athlete_id": "8480541",
+            "athlete": "Ryan Bolton",
+            "total_runs": 164,
+            "connected_members": 134,
+            "connection_strength": 1926
+        },
+        {
+            "athlete_id": "3572568",
+            "athlete": "Carol Fallon",
+            "total_runs": 357,
+            "connected_members": 133,
+            "connection_strength": 4809
+        },
+        {
+            "athlete_id": "4452757",
+            "athlete": "Stuart Nunn",
+            "total_runs": 275,
+            "connected_members": 133,
+            "connection_strength": 3927
+        }
+    ],
+    "one_common_run": {
+        "min_run": 200,
+        "one_common_run": [
+            {
+                "athlete_a": "Joanna George",
+                "runs_a": 210,
+                "athlete_b": "Ben Newsome",
+                "runs_b": 202
+            },
+            {
+                "athlete_a": "Helena Carapetis",
+                "runs_a": 214,
+                "athlete_b": "Matthew Taylor",
+                "runs_b": 201
+            },
+            {
+                "athlete_a": "Joanna George",
+                "runs_a": 210,
+                "athlete_b": "Tomas Drakard",
+                "runs_b": 206
+            },
+            {
+                "athlete_a": "Helena Carapetis",
+                "runs_a": 214,
+                "athlete_b": "Tomas Drakard",
+                "runs_b": 206
+            },
+            {
+                "athlete_a": "Christine Waller",
+                "runs_a": 231,
+                "athlete_b": "Tomas Drakard",
+                "runs_b": 206
+            },
+            {
+                "athlete_a": "Christine Waller",
+                "runs_a": 231,
+                "athlete_b": "Helena Carapetis",
+                "runs_b": 214
+            },
+            {
+                "athlete_a": "Joanna George",
+                "runs_a": 210,
+                "athlete_b": "Chris Harris",
+                "runs_b": 243
+            },
+            {
+                "athlete_a": "Meredith Norman",
+                "runs_a": 256,
+                "athlete_b": "Tomas Drakard",
+                "runs_b": 206
+            },
+            {
+                "athlete_a": "Linda Champion",
+                "runs_a": 260,
+                "athlete_b": "Ben Newsome",
+                "runs_b": 202
+            },
+            {
+                "athlete_a": "Ben Kilpatrick",
+                "runs_a": 256,
+                "athlete_b": "Helena Carapetis",
+                "runs_b": 214
+            }
+        ]
+    }
+}
